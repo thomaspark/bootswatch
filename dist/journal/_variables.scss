@@ -18,7 +18,7 @@
   $yellow: #f5e625 !default,
   $green:  #22b24c !default,
   $teal:   #20c997 !default,
-  $cyan:   #369 !default,
+  $cyan:   #2466a3 !default,
   $gray:   #aaa !default,
 
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
@@ -66,7 +66,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 4%),
+      "bg": #21ab49,
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -99,7 +99,7 @@
       "base": var(--red-500),
       "fg": light-dark(var(--red-600), var(--red-400)),
       "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
-      "bg": color-mix(in oklab, var(--red-500), var(--black) 4%),
+      "bg": #ea7400,
       "bg-subtle": light-dark(var(--red-100), var(--red-900)),
       "bg-muted": light-dark(var(--red-200), var(--red-800)),
       "border": light-dark(var(--red-300), var(--red-600)),
@@ -156,5 +156,24 @@
   $menu-tokens: (
     --menu-item-hover-color: var(--fg-body),
     --menu-item-hover-bg: var(--bg-2),
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

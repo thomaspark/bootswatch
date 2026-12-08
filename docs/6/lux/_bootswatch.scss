@@ -194,4 +194,10 @@ $color-scheme: light !default;
   .table {
     font-variant-numeric: tabular-nums;
   }
+
+  // The primary color inverts in dark mode, but primary navbars stay black
+
+  .navbar.bg-primary {
+    --primary-bg: var(--gray-900);
+  }
 }

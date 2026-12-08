@@ -4193,9 +4193,9 @@
     --bs-switch-margin-block: 0.125rem;
     --bs-switch-transition-duration: var(--bs-control-transition-duration);
     --bs-switch-transition-timing: var(--bs-control-transition-timing);
-    --bs-switch-bg: var(--bs-bg-3);
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-width: var(--bs-border-width);
-    --bs-switch-border-color: var(--bs-border-color);
+    --bs-switch-border-color: var(--bs-switch-bg);
     --bs-switch-indicator-bg: var(--bs-white);
     --bs-switch-indicator-width: calc(var(--bs-switch-height) - var(--bs-switch-padding) * 2 - var(--bs-switch-border-width) * 2);
     --bs-switch-indicator-height: calc(var(--bs-switch-height) - var(--bs-switch-padding) * 2 - var(--bs-switch-border-width) * 2);
@@ -4298,7 +4298,7 @@
     --bs-range-track-width: 100%;
     --bs-range-track-height: 0.5rem;
     --bs-range-track-cursor: pointer;
-    --bs-range-track-bg: var(--bs-bg-3);
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
     --bs-range-track-border-radius: var(--bs-radius-pill);
     --bs-range-track-box-shadow: var(--bs-box-shadow-inset);
     --bs-range-track-fill-bg: var(--bs-theme-bg, var(--bs-primary-base));

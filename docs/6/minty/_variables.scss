@@ -183,5 +183,24 @@
   $form-control-tokens: (
     --control-border-color: var(--border-emphasized),
     --control-box-shadow: none,
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

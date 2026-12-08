@@ -10,13 +10,13 @@
   //
 
   $blue:   #007bff !default,
-  $indigo: #2f6fb5 !default,
-  $purple: #9b479f !default,
+  $indigo: #236ebd !default,
+  $purple: #a338a9 !default,
   $pink:   #e83e8c !default,
   $red:    #d9230f !default,
-  $orange: #d9831f !default,
+  $orange: #f28402 !default,
   $yellow: #ffc107 !default,
-  $green:  #469408 !default,
+  $green:  #30970b !default,
   $teal:   #20c997 !default,
   $cyan:   #029acf !default,
   $gray:   #adb5bd !default,
@@ -88,7 +88,7 @@
       "base": var(--orange-500),
       "fg": light-dark(var(--orange-600), var(--orange-400)),
       "fg-emphasis": light-dark(var(--orange-800), var(--orange-200)),
-      "bg": color-mix(in oklab, var(--orange-500), var(--black) 2%),
+      "bg": var(--orange-500),
       "bg-subtle": light-dark(var(--orange-100), var(--orange-900)),
       "bg-muted": light-dark(var(--orange-200), var(--orange-800)),
       "border": light-dark(var(--orange-300), var(--orange-600)),
@@ -182,5 +182,24 @@
   $form-control-tokens: (
     --control-border-color: var(--border-emphasized),
     --control-box-shadow: none,
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

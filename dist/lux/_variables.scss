@@ -10,12 +10,12 @@
   //
 
   $blue:   #007bff !default,
-  $indigo: #a8843f !default,
+  $indigo: #d6ae24 !default,
   $purple: #6f42c1 !default,
   $pink:   #e83e8c !default,
-  $red:    #d9534f !default,
+  $red:    #e74041 !default,
   $orange: #fd7e14 !default,
-  $yellow: #f0ad4e !default,
+  $yellow: #f9a927 !default,
   $green:  #4bbf73 !default,
   $teal:   #20c997 !default,
   $cyan:   #1f9bcf !default,
@@ -54,16 +54,27 @@
   ) !default,
 
   $theme-colors: (
+    "accent": (
+      "base": var(--indigo-500),
+      "fg": light-dark(var(--indigo-600), var(--indigo-400)),
+      "fg-emphasis": light-dark(var(--indigo-800), var(--indigo-200)),
+      "bg": var(--indigo-500),
+      "bg-subtle": light-dark(var(--indigo-100), var(--indigo-900)),
+      "bg-muted": light-dark(var(--indigo-200), var(--indigo-800)),
+      "border": light-dark(var(--indigo-300), var(--indigo-600)),
+      "focus-ring": color-mix(in oklch, var(--indigo-500) 50%, var(--bg-body)),
+      "contrast": var(--gray-900)
+    ),
     "primary": (
       "base": var(--gray-900),
       "fg": light-dark(var(--gray-900), var(--gray-100)),
       "fg-emphasis": light-dark(var(--black), var(--white)),
-      "bg": light-dark(var(--gray-900), #080808),
+      "bg": light-dark(var(--gray-900), var(--white)),
       "bg-subtle": light-dark(var(--gray-200), var(--gray-800)),
       "bg-muted": light-dark(var(--gray-300), var(--gray-700)),
       "border": light-dark(var(--gray-400), var(--gray-600)),
       "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": light-dark(var(--white), var(--gray-900))
     ),
     "secondary": (
       "base": var(--gray-600),
@@ -80,7 +91,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 10%),
+      "bg": #2ea85d,
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -102,7 +113,7 @@
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-700), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 15%),
+      "bg": #ec8c00,
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
@@ -144,6 +155,7 @@
     --btn-input-sm-padding-x: 1rem,
     --btn-input-lg-padding-y: 2rem,
     --btn-input-lg-padding-x: 2rem,
+    --focus-ring-color: color-mix(in oklch, var(--fg-body) 45%, var(--bg-body)),
   ) !default,
 
   $type-tokens: (
@@ -179,10 +191,12 @@
 
   $check-tokens: (
     --check-bg: light-dark(var(--gray-300), var(--gray-700)),
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
   ) !default,
 
   $radio-tokens: (
     --radio-bg: light-dark(var(--gray-300), var(--gray-700)),
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
   ) !default,
 
   // Menus
@@ -225,5 +239,14 @@
 
   $dialog-tokens: (
     --dialog-bg: light-dark(var(--bg-body), color-mix(in srgb, var(--white) 6%, var(--gray-900))),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

@@ -10,13 +10,13 @@
   //
 
   $blue:   #033c73 !default,
-  $indigo: #4f63d2 !default,
+  $indigo: #4a5ce6 !default,
   $purple: #6f42c1 !default,
   $pink:   #e83e8c !default,
   $red:    #c71c22 !default,
   $orange: #fd7e14 !default,
   $yellow: #dd5600 !default,
-  $green:  #73a839 !default,
+  $green:  #44b125 !default,
   $teal:   #20c997 !default,
   $cyan:   #2fa4e7 !default,
   $gray:   #adb5bd !default,
@@ -44,7 +44,7 @@
       "base": var(--cyan-500),
       "fg": light-dark(var(--cyan-600), var(--cyan-400)),
       "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
-      "bg": color-mix(in oklab, var(--cyan-500), var(--black) 4%),
+      "bg": #019de4,
       "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
       "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
       "border": light-dark(var(--cyan-300), var(--cyan-600)),
@@ -66,7 +66,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 3%),
+      "bg": var(--green-500),
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -160,5 +160,24 @@
   $card-tokens: (
     --card-box-shadow: var(--box-shadow-sm),
     --card-cap-bg: var(--bg-1),
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

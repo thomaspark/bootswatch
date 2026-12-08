@@ -12,7 +12,7 @@
   $blue:   #007bff !default,
   $indigo: #6610f2 !default,
   $purple: #593196 !default,
-  $violet: #a991d4 !default,
+  $violet: #ac8ce1 !default,
   $pink:   #e83e8c !default,
   $red:    #fc3939 !default,
   $orange: #fd7e14 !default,
@@ -60,7 +60,7 @@
       "base": var(--violet-500),
       "fg": light-dark(var(--violet-600), var(--violet-400)),
       "fg-emphasis": light-dark(var(--violet-800), var(--violet-200)),
-      "bg": color-mix(in oklab, var(--violet-500), var(--black) 5%),
+      "bg": #ad7cf5,
       "bg-subtle": light-dark(var(--violet-100), var(--violet-900)),
       "bg-muted": light-dark(var(--violet-200), var(--violet-800)),
       "border": light-dark(var(--violet-300), var(--violet-600)),
@@ -82,7 +82,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 6%),
+      "bg": #13ab4e,
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -104,7 +104,7 @@
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-600), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 14%),
+      "bg": #e58f2d,
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
@@ -189,5 +189,24 @@
   $form-control-tokens: (
     --control-border-color: var(--border-emphasized),
     --control-box-shadow: none,
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

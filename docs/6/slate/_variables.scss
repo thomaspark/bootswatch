@@ -13,15 +13,15 @@
   //
 
   $blue:   #007bff !default,
-  $indigo: #6b74c9 !default,
+  $indigo: #6870db !default,
   $purple: #6f42c1 !default,
   $pink:   #e83e8c !default,
   $red:    #ee5f5b !default,
   $orange: #fd7e14 !default,
   $yellow: #f89406 !default,
-  $green:  #62c462 !default,
+  $green:  #4ac84e !default,
   $teal:   #20c997 !default,
-  $cyan:   #5bc0de !default,
+  $cyan:   #44c2e5 !default,
   $gray:   #999 !default,
 
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
@@ -65,7 +65,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 12%),
+      "bg": #2dab34,
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -76,7 +76,7 @@
       "base": var(--cyan-500),
       "fg": light-dark(var(--cyan-600), var(--cyan-400)),
       "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
-      "bg": color-mix(in oklab, var(--cyan-500), var(--black) 14%),
+      "bg": #2ea1c0,
       "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
       "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
       "border": light-dark(var(--cyan-300), var(--cyan-600)),
@@ -87,7 +87,7 @@
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-600), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 11%),
+      "bg": #ec8c04,
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
@@ -143,6 +143,7 @@
     --btn-input-padding-y: .75rem,
     --btn-input-padding-x: 1rem,
     --heading-font-weight: var(--font-weight-semibold),
+    --focus-ring-color: color-mix(in oklch, var(--fg-body) 45%, var(--bg-body)),
   ) !default,
 
   // Forms
@@ -289,5 +290,14 @@
 
   $radio-tokens: (
     --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );

@@ -11,14 +11,14 @@
 
   $blue:   #2780e3 !default,
   $indigo: #6610f2 !default,
-  $purple: #613d7c !default,
+  $purple: #663588 !default,
   $pink:   #e83e8c !default,
   $red:    #ff0039 !default,
   $orange: #f0ad4e !default,
   $yellow: #ff7518 !default,
   $green:  #3fb618 !default,
   $teal:   #20c997 !default,
-  $cyan:   #9954bb !default,
+  $cyan:   #a146ca !default,
   $gray:   #adb5bd !default,
 
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
@@ -81,7 +81,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": color-mix(in oklab, var(--green-500), var(--black) 6%),
+      "bg": var(--green-500),
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -103,7 +103,7 @@
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-600), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 5%),
+      "bg": #f36b01,
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
@@ -173,5 +173,24 @@
   $menu-tokens: (
     --menu-item-hover-color: var(--fg-body),
     --menu-item-hover-bg: var(--bg-2),
+  ) !default,
+
+  // Checks, radios, switches and ranges stay visible in both color modes
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
   ) !default
 );
