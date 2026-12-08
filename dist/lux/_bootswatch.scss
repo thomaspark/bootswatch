@@ -200,4 +200,15 @@ $color-scheme: light !default;
   .navbar.bg-primary {
     --primary-bg: var(--gray-900);
   }
+
+  // Titles inside overlays keep their compact size
+
+  .dialog-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+  }
+
+  .popover-header {
+    font-size: var(--popover-header-font-size);
+  }
 }

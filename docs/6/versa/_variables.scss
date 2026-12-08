@@ -40,12 +40,12 @@
       "base": var(--gray-900),
       "fg": light-dark(var(--gray-900), var(--white)),
       "fg-emphasis": light-dark(var(--black), var(--white)),
-      "bg": var(--gray-900),
+      "bg": light-dark(var(--gray-900), var(--white)),
       "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
       "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
       "border": light-dark(var(--gray-200), rgb(255 255 255 / 8%)),
       "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": light-dark(var(--white), var(--gray-900))
     ),
     "secondary": (
       "base": var(--gray-600),

@@ -38,7 +38,7 @@ iframe {
   margin-top: 4em;
   .page-header h1 {
     padding: 2rem 0;
-    font-size: 3rem;
+    font-size: clamp(2rem, 1rem + 5vw, 3rem);
   }
 }
 
@@ -289,4 +289,11 @@ iframe {
 .bs-component > .btn-toolbar > .btn-group,
 .bs-component > .btn-group {
   margin-bottom: .25rem;
+}
+
+// Keep wide groups inside narrow screens
+
+.bs-component .btn-group,
+.bs-component .pagination {
+  flex-wrap: wrap;
 }

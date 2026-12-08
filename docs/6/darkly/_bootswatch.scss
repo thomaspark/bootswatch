@@ -107,4 +107,15 @@ $color-scheme: dark !default;
   .table {
     font-variant-numeric: tabular-nums;
   }
+
+  // Titles inside overlays keep their compact size
+
+  .dialog-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+  }
+
+  .popover-header {
+    font-size: var(--popover-header-font-size);
+  }
 }

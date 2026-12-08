@@ -172,4 +172,10 @@ $color-scheme: light !default;
   h6 {
     text-wrap: balance;
   }
+
+  // The primary color inverts in dark mode, but primary navbars stay black
+
+  .navbar.bg-primary {
+    --primary-bg: var(--gray-900);
+  }
 }

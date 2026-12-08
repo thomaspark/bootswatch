@@ -324,12 +324,12 @@
   --bs-primary-base: var(--bs-gray-900);
   --bs-primary-fg: light-dark(var(--bs-gray-900), var(--bs-white));
   --bs-primary-fg-emphasis: light-dark(var(--bs-black), var(--bs-white));
-  --bs-primary-bg: var(--bs-gray-900);
+  --bs-primary-bg: light-dark(var(--bs-gray-900), var(--bs-white));
   --bs-primary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
   --bs-primary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
   --bs-primary-border: light-dark(var(--bs-gray-200), rgba(255, 255, 255, 0.08));
   --bs-primary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
-  --bs-primary-contrast: var(--bs-white);
+  --bs-primary-contrast: light-dark(var(--bs-white), var(--bs-gray-900));
   --bs-accent-base: var(--bs-indigo-500);
   --bs-accent-fg: light-dark(var(--bs-indigo-600), color-mix(in oklch, var(--bs-indigo-400), var(--bs-indigo-300)));
   --bs-accent-fg-emphasis: light-dark(var(--bs-indigo-800), var(--bs-indigo-300));
@@ -19536,5 +19536,8 @@
   h5,
   h6 {
     text-wrap: balance;
+  }
+  .navbar.bg-primary {
+    --bs-primary-bg: var(--bs-gray-900);
   }
 }
