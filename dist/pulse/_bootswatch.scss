@@ -5,8 +5,10 @@
 
 // Variables
 
-// This theme loads no web font. The option is kept so every theme takes it.
-$web-font-path: false !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
 
 // The color scheme used when the page doesn't set `data-bs-theme`. Pulse is a
 // light theme, so it stays light even when the system prefers dark. Set to
