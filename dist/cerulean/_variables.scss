@@ -21,18 +21,22 @@
   $cyan:   #2fa4e7 !default,
   $gray:   #adb5bd !default,
 
-  // Bootstrap generates each scale from its 500 step. Pin the grays so they
-  // match the theme's own.
+  // Bootstrap generates each scale from its 500 step. Pin the grays to a
+  // set that leans toward the theme's blue.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #e9ecef,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #adb5bd,
-    --gray-600: #868e96,
-    --gray-700: #495057,
-    --gray-800: #343a40,
-    --gray-900: #212529,
+    --gray-025: #fafcfe,
+    --gray-050: #f5f9fc,
+    --gray-100: #eef4f9,
+    --gray-200: #e4ecf3,
+    --gray-300: #d5e0ea,
+    --gray-400: #bccad8,
+    --gray-500: #9aabbd,
+    --gray-600: #71849a,
+    --gray-700: #46586c,
+    --gray-800: #2b3b4e,
+    --gray-900: #1b2838,
+    --gray-950: #131e2c,
+    --gray-975: #0d1622,
   ) !default,
 
   $theme-colors: (
@@ -110,23 +114,51 @@
     "body": light-dark(var(--gray-700), var(--gray-100)),
   ) !default,
 
-  // Fonts
-
   $root-tokens: (
-    --heading-color: var(--primary-base),
+    // Headings stay cerulean, a step deeper so they read on white
+    --heading-color: light-dark(var(--cyan-600), var(--cyan-400)),
+    --heading-font-weight: var(--font-weight-semibold),
+
+    --border-color: light-dark(var(--gray-200), var(--gray-800)),
+
+    // Shadows pick up the sky
+    --shadow-color: light-dark(var(--blue-500), #000),
+
+    --btn-input-font-weight: var(--font-weight-medium),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default,
 
   // Menus
 
   $menu-tokens: (
-    --menu-item-hover-color: var(--white),
-    --menu-item-hover-bg: var(--primary-bg),
+    --menu-item-hover-color: var(--primary-fg-emphasis),
+    --menu-item-hover-bg: var(--primary-bg-subtle),
+  ) !default,
+
+  // Navs
+
+  $nav-tokens: (
+    --nav-link-hover-color: var(--primary-fg-emphasis),
+    --nav-link-hover-bg: var(--primary-bg-subtle),
   ) !default,
 
   // Navbar
 
   $navbar-dark-tokens: (
-    --navbar-color: color-mix(in oklch, var(--white) 80%, transparent),
+    --navbar-color: color-mix(in oklch, var(--white) 85%, transparent),
     --navbar-hover-color: var(--white),
+  ) !default,
+
+  // Cards
+
+  $card-tokens: (
+    --card-box-shadow: var(--box-shadow-sm),
+    --card-cap-bg: var(--bg-1),
   ) !default
 );

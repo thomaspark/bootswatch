@@ -195,19 +195,19 @@
   --bs-brown-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.12 54deg));
   --bs-brown-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.12 54deg));
   --bs-brown-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.12 54deg));
-  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, #adb5bd);
-  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, #adb5bd);
-  --bs-gray-100: #f8f9fa;
-  --bs-gray-200: #e9ecef;
-  --bs-gray-300: #dee2e6;
-  --bs-gray-400: #ced4da;
-  --bs-gray-500: #adb5bd;
-  --bs-gray-600: #868e96;
-  --bs-gray-700: #495057;
-  --bs-gray-800: #343a40;
-  --bs-gray-900: #212529;
-  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, #adb5bd);
-  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, #adb5bd);
+  --bs-gray-025: #fafcfe;
+  --bs-gray-050: #f5f9fc;
+  --bs-gray-100: #eef4f9;
+  --bs-gray-200: #e4ecf3;
+  --bs-gray-300: #d5e0ea;
+  --bs-gray-400: #bccad8;
+  --bs-gray-500: #9aabbd;
+  --bs-gray-600: #71849a;
+  --bs-gray-700: #46586c;
+  --bs-gray-800: #2b3b4e;
+  --bs-gray-900: #1b2838;
+  --bs-gray-950: #131e2c;
+  --bs-gray-975: #0d1622;
   --bs-pewter-025: color-mix(in oklch, var(--bs-white) 94%, oklch(65% 0.01 290deg));
   --bs-pewter-050: color-mix(in oklch, var(--bs-white) 90%, oklch(65% 0.01 290deg));
   --bs-pewter-100: color-mix(in oklch, var(--bs-white) 80%, oklch(65% 0.01 290deg));
@@ -233,7 +233,7 @@
   --bs-body-font-size: 1rem;
   --bs-body-font-weight: var(--bs-font-weight-normal);
   --bs-body-line-height: 1.5;
-  --bs-heading-color: var(--bs-primary-base);
+  --bs-heading-color: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-hr-border-color: var(--bs-border-color);
   --bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
   --bs-link-decoration: underline;
@@ -245,9 +245,9 @@
   --bs-border-width: 1px;
   --bs-border-width-keyline: 0.5px;
   --bs-border-style: solid;
-  --bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+  --bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
   --bs-border-color-translucent: color-mix(in oklch, var(--bs-fg-body) 15%, transparent);
-  --bs-shadow-color: #000;
+  --bs-shadow-color: light-dark(var(--bs-blue-500), #000);
   --bs-shadow-strength: 1;
   --bs-transition-timing-overlay: cubic-bezier(0.22, 1, 0.36, 1);
   --bs-spacer: 1rem;
@@ -270,7 +270,7 @@
   --bs-btn-input-padding-y: 0.375rem;
   --bs-btn-input-padding-x: 0.75rem;
   --bs-btn-input-font-size: var(--bs-body-font-size);
-  --bs-btn-input-font-weight: var(--bs-font-weight-normal);
+  --bs-btn-input-font-weight: var(--bs-font-weight-medium);
   --bs-btn-input-line-height: var(--bs-body-line-height);
   --bs-btn-input-border-radius: var(--bs-radius-5);
   --bs-btn-input-xs-gap: var(--bs-spacer-1);
@@ -294,6 +294,7 @@
   --bs-btn-input-lg-font-size: var(--bs-font-size-md);
   --bs-btn-input-lg-line-height: var(--bs-line-height-md);
   --bs-btn-input-lg-border-radius: var(--bs-radius-7);
+  --bs-heading-font-weight: var(--bs-font-weight-semibold);
   --bs-font-size-xs: 0.75rem;
   --bs-line-height-xs: 1.25;
   --bs-font-size-sm: 0.875rem;
@@ -3803,9 +3804,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -3901,9 +3902,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -7282,7 +7283,7 @@
     --bs-card-border-width: var(--bs-border-width);
     --bs-card-border-color: var(--bs-border-color);
     --bs-card-border-radius: var(--bs-radius-7);
-    --bs-card-box-shadow: none;
+    --bs-card-box-shadow: var(--bs-box-shadow-sm);
     --bs-card-inner-border-radius: calc(var(--bs-card-border-radius) - var(--bs-border-width));
     --bs-card-cap-padding-y: var(--bs-spacer-3);
     --bs-card-cap-padding-x: var(--bs-spacer-5);
@@ -7925,8 +7926,8 @@
     --bs-menu-divider-margin-y: 0.125rem;
     --bs-menu-divider-margin-x: 0.25rem;
     --bs-menu-item-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-color: var(--bs-white);
-    --bs-menu-item-hover-bg: var(--bs-primary-bg);
+    --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
     --bs-menu-item-focus-color: light-dark(var(--bs-white), var(--bs-gray-900));
     --bs-menu-item-focus-bg: light-dark(var(--bs-gray-700), var(--bs-gray-200));
     --bs-menu-item-active-color: var(--bs-primary-contrast);
@@ -8460,8 +8461,8 @@
     --bs-nav-link-padding-x: 0.75rem;
     --bs-nav-link-padding-y: 0.375rem;
     --bs-nav-link-color: var(--bs-fg-2);
-    --bs-nav-link-hover-color: var(--bs-fg-1);
-    --bs-nav-link-hover-bg: var(--bs-bg-1);
+    --bs-nav-link-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-nav-link-hover-bg: var(--bs-primary-bg-subtle);
     --bs-nav-link-active-color: var(--bs-fg-body);
     --bs-nav-link-active-bg: var(--bs-bg-2);
     --bs-nav-link-disabled-color: var(--bs-fg-4);
@@ -9068,7 +9069,7 @@
     backdrop-filter: blur(5px) saturate(180%);
   }
   .navbar[data-bs-theme=dark] {
-    --bs-navbar-color: color-mix(in oklch, var(--bs-white) 80%, transparent);
+    --bs-navbar-color: color-mix(in oklch, var(--bs-white) 85%, transparent);
     --bs-navbar-hover-color: var(--bs-white);
     --bs-navbar-disabled-color: color-mix(in oklch, var(--bs-white) 25%, transparent);
     --bs-navbar-active-color: var(--bs-white);
@@ -19431,31 +19432,23 @@
 }
 
 @layer custom {
-  .navbar[class*=bg-] {
-    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--bs-black) 6%, transparent));
+  .navbar.bg-primary {
+    background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
   }
-  .navbar-brand,
-  .nav-link {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -0.02em;
   }
-  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
-  }
-  .btn-solid {
-    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--bs-black) 6%, transparent));
-  }
-  .btn-solid:hover {
-    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 0%, transparent), transparent 0%, color-mix(in srgb, var(--bs-black) 10%, transparent));
-  }
-  .btn-solid:active, .btn-solid.active, .btn-check:checked + .btn-solid {
-    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 0%, transparent), transparent 60%, color-mix(in srgb, var(--bs-black) 10%, transparent));
-  }
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h1,
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h2,
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h3,
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h4,
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h5,
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) h6 {
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h1,
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h2,
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h3,
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h4,
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h5,
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h6 {
     color: var(--bs-white);
   }
 }

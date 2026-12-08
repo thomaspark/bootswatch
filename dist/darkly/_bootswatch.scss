@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -28,8 +28,18 @@ $color-scheme: dark !default;
   // Typography
 
   h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  h1,
   .h1 {
     font-size: var(--font-size-4xl);
+    font-weight: 900;
   }
 
   h2,
@@ -42,31 +52,25 @@ $color-scheme: dark !default;
     font-size: var(--font-size-2xl);
   }
 
-  // Forms: inputs stay white on the dark page, so text that sits on them
-  // can't follow the page's foreground color
+  // Buttons
 
-  .form-control::file-selector-button {
-    color: light-dark(var(--control-fg), var(--gray-500));
-  }
-
-  .form-floating > label {
-    color: light-dark(var(--fg-2), var(--gray-600));
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    letter-spacing: .01em;
   }
 
   // Navs
 
-  .breadcrumb {
-    --breadcrumb-padding-y: .375rem;
-    --breadcrumb-padding-x: .75rem;
-  }
-
-  .menu {
-    border: var(--border-width) solid var(--border-color);
-  }
-
   .pagination {
-    a:hover {
-      text-decoration: none;
+    gap: .25rem;
+
+    .page-link {
+      min-width: var(--pagination-min-height);
+      font-weight: var(--font-weight-bold);
+      border-radius: var(--pagination-border-radius);
+
+      &:hover {
+        text-decoration: none;
+      }
     }
   }
 

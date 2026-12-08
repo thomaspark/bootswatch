@@ -23,40 +23,24 @@ $color-scheme: light !default;
 }
 
 @layer custom {
-  // Navbar
+  // Navbar: the sky, from cerulean into a deeper blue
 
-  .navbar[class*="bg-"] {
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
-  }
-
-  .navbar-brand,
-  .nav-link {
-    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
-  }
-
-  // Buttons
-
-  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
-  }
-
-  .btn-solid {
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
-
-    &:hover {
-      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 0%, color-mix(in srgb, var(--black) 10%, transparent));
-    }
-
-    &:active,
-    &.active,
-    .btn-check:checked + & {
-      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 60%, color-mix(in srgb, var(--black) 10%, transparent));
-    }
+  .navbar.bg-primary {
+    background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--blue-500) 45%, transparent));
   }
 
   // Typography
 
-  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) {
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.02em;
+  }
+
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) {
     h1,
     h2,
     h3,
