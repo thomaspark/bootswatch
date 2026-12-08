@@ -151,17 +151,6 @@ iframe {
   background-color: $ink;
   background-image: radial-gradient(60rem 30rem at 12% 0%, rgba(24, 188, 156, .38), transparent 60%), radial-gradient(50rem 28rem at 88% 8%, rgba(88, 101, 242, .42), transparent 62%), radial-gradient(46rem 26rem at 55% 115%, rgba(231, 76, 60, .3), transparent 60%), radial-gradient(30rem 20rem at 30% 105%, rgba(243, 156, 18, .22), transparent 60%);
 
-  // A faint grid that fades out toward the edges
-  &::before {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    content: "";
-    background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
-  }
-
   .container {
     position: relative;
   }
@@ -200,13 +189,6 @@ iframe {
     color: #fff;
     text-wrap: balance;
     letter-spacing: -.03em;
-  }
-  .lead {
-    max-width: 36rem;
-    margin: 1.25rem auto 0;
-    font-size: 1.25rem;
-    color: rgba(255, 255, 255, .72);
-    text-wrap: balance;
   }
   #social {
     margin: 2em 0 3em;
