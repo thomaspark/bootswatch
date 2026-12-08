@@ -1,6 +1,7 @@
-// Cyborg 5.3.8
+// Cyborg 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,138 +10,109 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&di
   @import url("#{$web-font-path}");
 }
 
-// Navbar
+// The color scheme used when the page doesn't set `data-bs-theme`. Cyborg is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
 
-.navbar {
-  &.bg-primary {
-    border: 1px solid $gray-700;
-  }
-
-  &.bg-dark {
-    background-color: $body-bg !important;
-    border: 1px solid $gray-700;
-  }
-
-  &.bg-light {
-    background-color: $gray-500 !important;
-  }
-
-  &.fixed-top {
-    border-width: 0 0 1px;
-  }
-
-  &.fixed-bottom {
-    border-width: 1px 0 0;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Buttons
+@layer custom {
+  // Navbar
 
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+  .navbar {
+    &.bg-primary,
+    &.bg-inverse {
+      border: 1px solid light-dark(transparent, var(--gray-700));
     }
   }
-}
 
-// Forms
+  // Typography
 
-legend {
-  color: $white;
-}
-
-.form-control {
-  &:disabled,
-  &[readonly] {
-    border-color: transparent;
-  }
-}
-
-// Navs
-
-.nav-tabs,
-.nav-pills {
-  .nav-link {
-    color: $white;
-
-    &:hover {
-      background-color: $gray-700;
-    }
-
-    &.disabled,
-    &.disabled:hover {
-      color: $nav-link-disabled-color;
-      background-color: transparent;
-    }
-
-    &.active {
-      background-color: $primary;
-    }
-  }
-}
-
-.breadcrumb {
-  a {
-    color: $white;
-  }
-}
-
-.pagination {
-  a:hover {
-    text-decoration: none;
-  }
-}
-
-// Indicators
-
-.alert {
-  color: $white;
-  border: none;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
+  h1,
+  .h1 {
+    font-size: 4rem;
   }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+  h2,
+  .h2 {
+    font-size: 3rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 2.5rem;
+  }
+
+  h4,
+  .h4 {
+    font-size: 2rem;
+  }
+
+  h5,
+  .h5 {
+    font-size: 1.5rem;
+  }
+
+  // Forms: inputs stay light on the dark page, so text that sits on them
+  // can't follow the page's foreground color
+
+  .form-control::file-selector-button {
+    color: light-dark(var(--control-fg), var(--white));
+  }
+
+  .form-floating > label {
+    color: light-dark(var(--fg-2), var(--gray-600));
+  }
+
+  legend {
+    color: light-dark(inherit, var(--white));
+  }
+
+  // Navs
+
+  .nav-pills {
+    .nav-link.active {
+      color: var(--white);
+      background-color: var(--primary-bg);
     }
   }
-}
 
-.badge {
-  &.bg-dark {
-    color: $gray-900;
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
   }
-}
 
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Containers
-
-.list-group-item-action {
-
-  &:hover {
-    border-color: $primary;
+  .pagination {
+    a:hover {
+      text-decoration: none;
+    }
   }
-}
 
-.popover {
-  &-title {
-    border-bottom: none;
+  // Containers
+
+  .list-group-item-action:hover {
+    border-color: var(--primary-bg);
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
   }
 }

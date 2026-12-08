@@ -1,6 +1,7 @@
-// Sandstone 5.3.8
+// Sandstone 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,234 +10,87 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;70
   @import url("#{$web-font-path}");
 }
 
-// Navbar
+// The color scheme used when the page doesn't set `data-bs-theme`. Sandstone is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-.sandstone {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 22px;
-  text-transform: uppercase;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
 }
 
-.navbar {
-  .nav-link {
-    @extend .sandstone;
+@layer custom {
+  // Navbar
+
+  .navbar .nav-link,
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .nav-tabs .nav-link,
+  .nav-pills .nav-link,
+  .breadcrumb,
+  .pagination,
+  .menu-item,
+  .tooltip {
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    line-height: 22px;
+    text-transform: uppercase;
   }
 
-  &-form input,
-  &-form .form-control {
+  // Navs
+
+  .nav-tabs {
+    .nav-link:not(.active) {
+      background-color: light-dark(var(--gray-200), var(--gray-800));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+  }
+
+  .nav-pills {
+    .nav-link {
+      border: 1px solid transparent;
+    }
+
+    .nav-link.active,
+    .nav-link:hover,
+    .nav-link:focus {
+      background-color: light-dark(var(--gray-200), var(--gray-800));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+
+    .nav-link.disabled {
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    border: 1px solid light-dark(var(--gray-300), var(--gray-700));
+  }
+
+  .pagination {
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
     border: none;
-  }
-}
 
-// Buttons
-
-.btn {
-  @extend .sandstone;
-
-  &:hover {
-    border-color: transparent;
-  }
-
-  &-success,
-  &-warning {
-    color: $white;
-  }
-}
-
-// Tables
-
-.table {
-  .thead-dark th {
-    background-color: $dark;
-  }
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-input,
-.form-control {
-  @include box-shadow(none);
-
-  &:focus {
-    @include box-shadow(none);
-  }
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-link {
-    @extend .sandstone;
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-
-  .nav-link,
-  .nav-link:hover,
-  .nav-link:focus {
-    color: $gray-600;
-  }
-
-  .nav-link.disabled,
-  .nav-link.disabled:hover,
-  .nav-link.disabled:focus {
-    color: $nav-link-disabled-color;
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-}
-
-.nav-pills {
-  .nav-link {
-    @extend .sandstone;
-    color: $gray-600;
-    border: 1px solid transparent;
-  }
-
-  .nav-link.active,
-  .nav-link:hover,
-  .nav-link:focus {
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-
-  .nav-link.disabled,
-  .nav-link.disabled:hover {
-    color: $gray-300;
-    background-color: transparent;
-    border-color: transparent;
-  }
-}
-
-
-.breadcrumb {
-  @extend .sandstone;
-  border: 1px solid $gray-300;
-}
-
-.pagination {
-  @extend .sandstone;
-
-  a:hover {
-    text-decoration: none;
-  }
-}
-
-.dropdown-menu {
-  .dropdown-item {
-    @extend .sandstone;
-  }
-}
-
-// Indicators
-
-.alert {
-  color: $white;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  &-primary {
-    &,
-    > th,
-    > td {
-      background-color: $primary;
-    }
-  }
-
-  &-secondary {
-    &,
-    > th,
-    > td {
-      background-color: $secondary;
-    }
-  }
-
-  &-success {
-    &,
-    > th,
-    > td {
-      background-color: $success;
-    }
-  }
-
-  &-info {
-    &,
-    > th,
-    > td {
-      background-color: $info;
-    }
-  }
-
-  &-danger {
-    &,
-    > th,
-    > td {
-      background-color: $danger;
-    }
-  }
-
-  &-warning {
-    &,
-    > th,
-    > td {
-      background-color: $warning;
-    }
-  }
-
-  &-dark {
-    &,
-    > th,
-    > td {
-      background-color: $dark;
-    }
-  }
-
-  &-light {
-    &,
-    > th,
-    > td {
-      background-color: $light;
-    }
-
-    &,
-    a:not(.btn),
+    a,
     .alert-link {
-      color: $body-color;
+      color: inherit;
+      text-decoration: underline;
     }
-  }
-}
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-.tooltip {
-  @extend .sandstone;
-}
-
-// Containers
-
-.modal,
-.toast,
-.offcanvas {
-  .btn-close {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$gray-300}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>"));
   }
 }

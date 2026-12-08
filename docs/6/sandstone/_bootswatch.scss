@@ -1,0 +1,96 @@
+// Sandstone 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Sandstone is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar .nav-link,
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .nav-tabs .nav-link,
+  .nav-pills .nav-link,
+  .breadcrumb,
+  .pagination,
+  .menu-item,
+  .tooltip {
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    line-height: 22px;
+    text-transform: uppercase;
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link:not(.active) {
+      background-color: light-dark(var(--gray-200), var(--gray-800));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+  }
+
+  .nav-pills {
+    .nav-link {
+      border: 1px solid transparent;
+    }
+
+    .nav-link.active,
+    .nav-link:hover,
+    .nav-link:focus {
+      background-color: light-dark(var(--gray-200), var(--gray-800));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+
+    .nav-link.disabled {
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    border: 1px solid light-dark(var(--gray-300), var(--gray-700));
+  }
+
+  .pagination {
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}

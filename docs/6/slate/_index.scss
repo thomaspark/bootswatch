@@ -1,0 +1,14 @@
+// Slate 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Slate's variables, then
+// Slate's own rules.
+//
+//   @use "bootswatch/dist/slate";
+//
+// Override any Bootstrap or Slate variable with `with (...)`:
+//
+//   @use "bootswatch/dist/slate" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

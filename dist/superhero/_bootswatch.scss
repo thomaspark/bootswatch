@@ -1,6 +1,7 @@
-// Superhero 5.3.8
+// Superhero 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,145 +10,82 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&
   @import url("#{$web-font-path}");
 }
 
-// Buttons
+// The color scheme used when the page doesn't set `data-bs-theme`. Superhero is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
 
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Typography
+@layer custom {
+  // Typography
 
-.text-secondary {
-  color: var(--bs-secondary-color) !important;
-}
-
-.dropdown-menu {
-  font-size: $font-size-sm;
-}
-
-.dropdown-header {
-  font-size: $font-size-sm;
-}
-
-.blockquote-footer {
-  color: $body-color;
-}
-
-// Tables
-
-.table {
-  font-size: $font-size-sm;
-
-  .thead-dark th {
-    color: $white;
+  .blockquote-footer {
+    color: var(--fg-body);
   }
 
-  a:not(.btn) {
-    color: $white;
-    text-decoration: underline;
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
   }
 
-  .dropdown-menu a {
+  // Forms
+
+  label,
+  .form-label,
+  .form-text {
+    font-size: var(--font-size-sm);
+  }
+
+  // Forms: inputs stay light on the dark page, so text that sits on them
+  // can't follow the page's foreground color
+
+  .form-control::file-selector-button {
+    color: light-dark(var(--control-fg), var(--gray-100));
+  }
+
+  .form-floating > label {
+    color: light-dark(var(--fg-2), var(--gray-500));
+  }
+
+  // Navs
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+  }
+
+  .page-link:hover,
+  .page-link:focus {
     text-decoration: none;
   }
 
-  .text-muted {
-    color: $text-muted;
-  }
-}
+  // Containers
 
-// Forms
-
-label,
-.radio label,
-.checkbox label,
-.help-block {
-  font-size: $font-size-sm;
-}
-
-.form-floating {
-  > label,
-  > .form-control:focus ~ label,
-  > .form-control:not(:placeholder-shown) ~ label {
-    color: $input-placeholder-color;
-  }
-}
-
-// Navs
-
-.nav-tabs,
-.nav-pills {
-  .nav-link,
-  .nav-link:hover {
-    color: $body-color;
+  .dialog-header,
+  .dialog-footer {
+    background-color: light-dark(var(--bg-1), rgb(255 255 255 / 7.5%));
   }
 
-  .nav-link.disabled {
-    color: $nav-link-disabled-color;
-  }
-}
+  // Indicators
 
-.page-link:hover,
-.page-link:focus {
-  color: $white;
-  text-decoration: none;
-}
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
 
-// Indicators
-
-.alert {
-  color: $white;
-  border: none;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
     }
-  }
-}
-
-.badge {
-  &-warning,
-  &-info {
-    color: $white;
-  }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Popovers
-
-.popover-header {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-// Containers
-
-.modal {
-  &-header,
-  &-footer {
-    background-color: $table-hover-bg;
   }
 }

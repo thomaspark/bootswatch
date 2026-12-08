@@ -1,6 +1,7 @@
-// Zephyr 5.3.8
+// Zephyr 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,213 +10,139 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700
   @import url("#{$web-font-path}");
 }
 
-// Navbar
+// The color scheme used when the page doesn't set `data-bs-theme`. Zephyr is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-.navbar {
-  font-size: $font-size-sm;
-  font-weight: 500;
-
-  .nav-item {
-    margin-right: .5rem;
-    margin-left: .5rem;
-  }
-
-  .navbar-nav {
-    .nav-link {
-      border-radius: $border-radius;
-    }
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-.navbar-dark {
-  .navbar-nav {
+@layer custom {
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
     .nav-link {
+      border-radius: var(--radius-5);
+
       &:hover {
-        background-color: rgba(255, 255, 255, .1);
+        background-color: color-mix(in srgb, currentcolor 8%, transparent);
       }
 
       &.active {
-        background-color: rgba(0, 0, 0, .5);
+        background-color: color-mix(in srgb, currentcolor 15%, transparent);
       }
     }
   }
-}
 
-.navbar-light {
-  .navbar-nav {
+  // Buttons
+
+  .btn-solid,
+  .btn-outline {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  }
+
+  .btn-solid.theme-secondary {
+    border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg));
+  }
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
+  }
+
+  thead th {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+
+  // Forms
+
+  .form-label {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .form-control,
+  .input-group-text {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    font-weight: var(--font-weight-medium);
+
     .nav-link {
-      &:hover {
-        background-color: rgba(0, 0, 0, .03);
-      }
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      border-width: 0 0 1px;
+    }
 
-      &.active {
-        background-color: rgba(0, 0, 0, .05);
-      }
+    .nav-link.active {
+      box-shadow: inset 0 -2px 0 var(--primary-bg);
     }
   }
-}
 
-.navbar-nav {
-  --bs-nav-link-padding-x: .5rem;
-}
-
-// Buttons
-
-.btn-secondary,
-.btn-light,
-.btn-outline-secondary,
-.btn-outline-light {
-  color: $gray-900;
-
-  &:disabled,
-  &.disabled {
-    border: 1px solid shade-color($secondary, 10%);
-  }
-}
-
-.btn-secondary,
-.btn-outline-secondary {
-  border-color: shade-color($secondary, 10%);
-
-  &:hover,
-  &:active {
-    background-color: shade-color($secondary, 10%);
-    border-color: shade-color($secondary, 10%);
-  }
-}
-
-.btn-light,
-.btn-outline-light {
-  border-color: shade-color($light, 10%);
-
-  &:hover,
-  &:active {
-    background-color: shade-color($light, 10%);
-    border-color: shade-color($light, 10%);
-  }
-}
-
-// Tables
-
-.table {
-  font-size: $font-size-sm;
-  box-shadow: $box-shadow-lg;
-}
-
-thead th {
-  font-size: $font-size-sm;
-  text-transform: uppercase;
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.input-group-text {
-  box-shadow: $box-shadow;
-}
-
-// Navs
-
-.nav-tabs {
-  font-weight: 500;
-
-  .nav-link {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    border-width: 0 0 1px;
+  .nav-pills {
+    font-weight: var(--font-weight-medium);
   }
 
-  .nav-link.active,
-  .nav-item.show .nav-link {
-    box-shadow: inset 0 -2px 0 $primary;
+  .pagination {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    .page-link {
+      box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    }
   }
-}
 
-.nav-pills {
-  font-weight: 500;
-}
-
-.pagination {
-  font-size: $font-size-sm;
-  font-weight: 500;
-
-  .page-link {
-    box-shadow: $box-shadow;
+  .breadcrumb {
+    --breadcrumb-padding-y: .75rem;
+    --breadcrumb-padding-x: 1rem;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    border: 1px solid var(--bg-2);
+    border-radius: var(--radius-5);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
   }
-}
 
-.breadcrumb {
-  font-size: $font-size-sm;
-  font-weight: 500;
-  border: 1px solid var(--bs-secondary-bg);
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
+  // Containers
 
-  &-item {
-    padding: 1rem .5rem 1rem 0;
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
   }
-}
 
-.breadcrumb-item + .breadcrumb-item::before {
-  padding-right: 1rem;
-}
-
-// Indicators
-
-.alert {
-  .btn-close {
-    color: inherit;
+  .list-group {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
   }
-}
 
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $gray-900;
+  .dialog-footer {
+    background-color: var(--bg-1);
   }
-}
-
-// Containers
-
-.list-group-item,
-.card {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  .h1,
-  .h2,
-  .h3,
-  .h4,
-  .h5,
-  .h6 {
-    color: inherit;
-  }
-}
-
-.list-group {
-  box-shadow: $box-shadow-lg;
-}
-
-.card {
-  box-shadow: $box-shadow-lg;
-}
-
-.modal-footer {
-  background-color: var(--bs-tertiary-bg);
-}
-
-.modal-content {
-  box-shadow: $box-shadow-lg;
 }

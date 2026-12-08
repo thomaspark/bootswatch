@@ -1,155 +1,57 @@
-// Pulse 5.3.8
+// Pulse 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
-// Buttons
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
 
-.btn {
-  &:focus,
-  &:active,
-  &:active:focus,
-  &.active:focus {
-    outline: none;
+// The color scheme used when the page doesn't set `data-bs-theme`. Pulse is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Buttons
+
+  .btn-solid.theme-secondary {
+    border-color: light-dark(#ccc, var(--gray-600));
   }
 
-  &-secondary {
-    color: $gray-900;
-    background-color: $white;
-    border-color: #ccc;
+  // Forms
 
-    &:hover {
-      color: $gray-900;
-      background-color: $gray-300;
-      border-color: $gray-500;
+  .form-control:focus {
+    border-color: var(--primary-bg);
+    box-shadow: 0 0 5px rgb(100 65 164 / 40%);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      border-width: 0 0 1px;
     }
 
-    &.disabled {
-      color: tint-color($gray-900, 5%);
-      background-color: $white;
-      border-color: tint-color(#ccc, 5%);
+    .nav-link:hover,
+    .nav-link.active {
+      border-bottom: 1px solid var(--primary-bg);
     }
   }
 
-  &-warning {
-    color: $white;
-  }
+  // Containers
 
-  &-primary:focus {
-    box-shadow: 0 0 5px tint-color($primary, 10%);
-  }
-
-  &-secondary:focus {
-    box-shadow: 0 0 5px $gray-400;
-  }
-
-  &-success:focus {
-    box-shadow: 0 0 5px tint-color($success, 10%);
-  }
-
-  &-info:focus {
-    box-shadow: 0 0 5px tint-color($info, 10%);
-  }
-
-  &-warning:focus {
-    box-shadow: 0 0 5px tint-color($warning, 10%);
-  }
-
-  &-danger:focus {
-    box-shadow: 0 0 5px tint-color($danger, 10%);
-  }
-
-  &.disabled:focus {
-    box-shadow: none;
-  }
-}
-
-// Tables
-
-.table .thead-dark th {
-  background-color: $secondary;
-  border-color: $table-border-color;
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.form-control:focus {
-  box-shadow: 0 0 5px rgba(100, 65, 164, .4);
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-link,
-  .nav-link.active, {
-    border-width: 0 0 1px;
-  }
-
-  .nav-link:hover,
-  .nav-link.active,
-  .nav-link.active:hover,
-  .nav-link.active:focus {
-    border-bottom: 1px solid $primary;
-  }
-
-  .nav-item + .nav-item {
-    margin-left: 0;
-  }
-}
-
-.breadcrumb {
-  &-item.active {
-    color: $gray-700;
-  }
-}
-
-// Indicators
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-// Progress bars
-
-.progress {
-  height: 8px;
-}
-
-// Containers
-
-.list-group {
-  &-item {
-    color: rgba(255, 255, 255, .8);
-
-    &.active,
-    &:hover,
-    &:focus {
-      color: $white;
-    }
-
-    &.active {
-      font-weight: 700;
-
-      &:hover {
-        background-color: $list-group-hover-bg;
-      }
-    }
-
-    &.disabled:hover {
-      color: $list-group-disabled-color;
-    }
+  .list-group-item.active {
+    font-weight: var(--font-weight-bold);
   }
 }

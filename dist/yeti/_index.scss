@@ -1,0 +1,14 @@
+// Yeti 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Yeti's variables, then
+// Yeti's own rules.
+//
+//   @use "bootswatch/dist/yeti";
+//
+// Override any Bootstrap or Yeti variable with `with (...)`:
+//
+//   @use "bootswatch/dist/yeti" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

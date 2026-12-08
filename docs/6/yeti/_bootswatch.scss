@@ -1,0 +1,115 @@
+// Yeti 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Yeti is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    font-weight: var(--font-weight-light);
+  }
+
+  // Buttons
+
+  .btn-solid {
+    border-color: color-mix(in srgb, var(--black) 10%, var(--btn-bg));
+  }
+
+  // Typography
+
+  .blockquote-footer {
+    color: var(--gray-600);
+  }
+
+  // Tables
+
+  table {
+    font-size: var(--font-size-sm);
+  }
+
+  // Forms
+
+  label,
+  .form-label,
+  .form-text {
+    font-size: var(--font-size-sm);
+  }
+
+  // Navs
+
+  .menu-item {
+    font-weight: var(--font-weight-light);
+  }
+
+  .nav-pills {
+    .nav-link.active {
+      border: 1px solid color-mix(in srgb, var(--black) 10%, var(--nav-pills-link-active-bg));
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-light);
+    text-transform: uppercase;
+    border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+    border-radius: 3px;
+  }
+
+  .pagination {
+    font-weight: var(--font-weight-light);
+
+    .page-link {
+      margin-right: .1em;
+      margin-left: .1em;
+      border-radius: 3px;
+
+      &:hover,
+      &:focus {
+        text-decoration: none;
+      }
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-light);
+
+    .alert-link {
+      font-weight: var(--font-weight-normal);
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .list-group {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-light);
+  }
+}

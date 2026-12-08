@@ -1,0 +1,172 @@
+// Lumen 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Lumen is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    border-color: color-mix(in srgb, var(--black) 10%, var(--bg, var(--bg-body)));
+    border-style: solid;
+    border-width: 0 1px 4px;
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-transform: uppercase;
+  }
+
+  .btn-solid {
+    border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg));
+    border-style: solid;
+    border-width: 0 1px 4px;
+
+    &:not(.disabled):hover {
+      margin-top: 1px;
+      background-color: var(--theme-bg);
+      border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg));
+      border-bottom-width: 3px;
+    }
+
+    &:not(.disabled):active {
+      margin-top: 2px;
+      border-bottom-width: 2px;
+    }
+  }
+
+  .btn-group-vertical > .btn-solid + .btn-solid {
+    &:hover,
+    &:active {
+      margin-top: 0;
+    }
+  }
+
+  // Typography
+
+  .blockquote-footer {
+    color: var(--gray-600);
+  }
+
+  // Forms
+
+  .form-control {
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 7.5%);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      margin-top: 6px;
+      color: var(--fg-body);
+      border-color: var(--nav-tabs-border-color);
+      transition: padding-bottom .2s ease-in-out, margin-top .2s ease-in-out, border-bottom .2s ease-in-out;
+
+      &:not(.disabled):hover,
+      &:not(.disabled):focus,
+      &.active {
+        padding-bottom: calc(var(--nav-link-padding-y) + 6px);
+        margin-top: 0;
+        color: var(--fg-body);
+        border-bottom-color: transparent;
+      }
+    }
+  }
+
+  .menu {
+    border-color: var(--border-color);
+    border-style: solid;
+    border-width: 1px 1px 4px;
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    border-color: var(--border-color);
+    border-style: solid;
+    border-width: 0 1px 4px;
+  }
+
+  .pagination {
+    .page-link {
+      position: relative;
+      top: 0;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      border-style: solid;
+      border-width: 0 1px 4px;
+
+      &:hover,
+      &:focus {
+        top: 1px;
+        text-decoration: none;
+        border-bottom-width: 3px;
+      }
+
+      &:active {
+        top: 2px;
+        border-bottom-width: 2px;
+      }
+    }
+
+    .disabled > .page-link,
+    .page-link.disabled {
+      top: 0;
+      border-bottom-width: 4px;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg, var(--alert-bg)));
+    border-style: solid;
+    border-width: 0 1px 4px;
+
+    a,
+    .alert-link {
+      font-weight: var(--font-weight-normal);
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .card,
+  .dialog,
+  .popover,
+  .toast {
+    border-style: solid;
+    border-width: 1px 1px 4px;
+  }
+
+  .list-group-item:last-child {
+    border-bottom-width: 4px;
+  }
+}

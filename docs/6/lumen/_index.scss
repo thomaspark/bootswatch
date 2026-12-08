@@ -1,0 +1,14 @@
+// Lumen 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Lumen's variables, then
+// Lumen's own rules.
+//
+//   @use "bootswatch/dist/lumen";
+//
+// Override any Bootstrap or Lumen variable with `with (...)`:
+//
+//   @use "bootswatch/dist/lumen" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

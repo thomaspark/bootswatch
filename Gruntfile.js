@@ -42,22 +42,33 @@ const SWATCHES = [
 const PORTED = [
   'cerulean',
   'cosmo',
+  'cyborg',
   'darkly',
   'flatly',
   'journal',
   'litera',
+  'lumen',
   'minty',
+  'pulse',
+  'sandstone',
   'simplex',
+  'slate',
   'solar',
   'spacelab',
-  'united'
+  'superhero',
+  'united',
+  'yeti',
+  'zephyr'
 ];
 
 // Ported themes that are dark by design. Their preview pages use the dark
 // color scheme for menus that open from the navbar.
 const DARK = [
+  'cyborg',
   'darkly',
-  'solar'
+  'slate',
+  'solar',
+  'superhero'
 ];
 
 const DIST_DIR = 'dist/';

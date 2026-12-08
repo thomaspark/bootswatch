@@ -1,0 +1,14 @@
+// Sandstone 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Sandstone's variables, then
+// Sandstone's own rules.
+//
+//   @use "bootswatch/dist/sandstone";
+//
+// Override any Bootstrap or Sandstone variable with `with (...)`:
+//
+//   @use "bootswatch/dist/sandstone" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

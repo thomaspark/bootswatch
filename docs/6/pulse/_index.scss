@@ -1,0 +1,14 @@
+// Pulse 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Pulse's variables, then
+// Pulse's own rules.
+//
+//   @use "bootswatch/dist/pulse";
+//
+// Override any Bootstrap or Pulse variable with `with (...)`:
+//
+//   @use "bootswatch/dist/pulse" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

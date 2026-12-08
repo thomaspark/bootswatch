@@ -1,0 +1,181 @@
+// Slate 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Slate is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 20%);
+    border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
+
+    .nav-link {
+      padding: 1rem;
+      border-right: 1px solid rgb(0 0 0 / 20%);
+      border-left: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0;
+
+      &:hover {
+        background-color: transparent;
+        background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+      }
+
+      &:active,
+      &.active {
+        background-color: transparent;
+        background-image: linear-gradient(rgb(0 0 0 / 36%), rgb(0 0 0 / 30%) 40%, rgb(0 0 0 / 26%));
+      }
+    }
+  }
+
+  .navbar-brand {
+    padding: .75rem 1rem;
+    margin-right: 0;
+    border-right: 1px solid rgb(0 0 0 / 20%);
+  }
+
+  @media (width < 992px) {
+    .navbar {
+      .navbar-brand,
+      .nav-link {
+        border: none;
+      }
+    }
+  }
+
+  // Buttons
+
+  .btn-solid {
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+    border-color: light-dark(var(--border-color), rgb(0 0 0 / 60%));
+
+    &:not(:disabled, .disabled):hover {
+      background-color: var(--btn-bg);
+      background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+      border-color: light-dark(var(--border-color), rgb(0 0 0 / 60%));
+    }
+
+    &:not(:disabled, .disabled):active,
+    &:not(:disabled, .disabled).active,
+    .btn-check:checked + & {
+      background-color: var(--btn-bg);
+      background-image: linear-gradient(rgb(0 0 0 / 36%), rgb(0 0 0 / 30%) 40%, rgb(0 0 0 / 26%));
+      border-color: light-dark(var(--border-color), rgb(0 0 0 / 60%));
+    }
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 30%);
+  }
+
+  // Forms: inputs stay light on the dark page, so text that sits on them
+  // can't follow the page's foreground color
+
+  .form-control::file-selector-button {
+    color: light-dark(var(--control-fg), var(--gray-500));
+  }
+
+  .form-floating > label {
+    color: light-dark(var(--fg-2), var(--gray-600));
+  }
+
+  legend {
+    color: light-dark(inherit, var(--white));
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+      border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
+
+      &:not(.disabled):hover,
+      &:not(.disabled):focus,
+      &.active {
+        background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+      }
+    }
+  }
+
+  .nav-pills {
+    .nav-link {
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+      background-color: var(--nav-pills-link-active-bg);
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+      border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
+    }
+
+    .nav-link.active,
+    .nav-link:not(.disabled):hover {
+      background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+    }
+  }
+
+  .pagination {
+    .page-link {
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+
+      &:hover,
+      &.active {
+        text-decoration: none;
+        background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+      }
+    }
+
+    .active > .page-link {
+      background-image: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 10%) 40%, rgb(0 0 0 / 6%));
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+    border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}
