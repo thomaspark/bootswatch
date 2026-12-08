@@ -15,7 +15,7 @@
   $pink:    #e83e8c !default,
   $red:     #e74c3c !default,
   $orange:  #fd7e14 !default,
-  $yellow:  #f39c12 !default,
+  $yellow:  #e67e22 !default,
   $green:   #18bc9c !default,
   $teal:    #20c997 !default,
   $cyan:    #3498db !default,
@@ -41,10 +41,10 @@
 
   $theme-colors: (
     "primary": (
-      "base": light-dark(var(--blue-500), var(--blue-400)),
+      "base": var(--blue-500),
       "fg": light-dark(var(--blue-500), var(--blue-200)),
       "fg-emphasis": light-dark(var(--blue-700), var(--blue-100)),
-      "bg": light-dark(var(--blue-500), var(--blue-400)),
+      "bg": var(--blue-500),
       "bg-subtle": light-dark(var(--blue-100), var(--blue-800)),
       "bg-muted": light-dark(var(--blue-200), var(--blue-700)),
       "border": light-dark(var(--blue-300), var(--blue-400)),
@@ -82,7 +82,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--gray-900)
+      "contrast": var(--white)
     ),
     "info": (
       "base": var(--cyan-500),

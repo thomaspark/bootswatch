@@ -29,6 +29,18 @@ $color-scheme: light !default;
     background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--blue-500) 45%, transparent));
   }
 
+  // Buttons: a faint sheen, without the old bevel
+
+  .btn-solid {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 14%, transparent), transparent);
+
+    &:active,
+    &.active,
+    .btn-check:checked + & {
+      background-image: none;
+    }
+  }
+
   // Typography
 
   h1,

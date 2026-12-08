@@ -19435,6 +19435,12 @@
   .navbar.bg-primary {
     background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
   }
+  .btn-solid {
+    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 14%, transparent), transparent);
+  }
+  .btn-solid:active, .btn-solid.active, .btn-check:checked + .btn-solid {
+    background-image: none;
+  }
   h1,
   .h1,
   h2,
