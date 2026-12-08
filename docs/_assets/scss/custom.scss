@@ -1,6 +1,6 @@
 // stylelint-disable selector-max-id
 
-$ink: #0d1524 !default;
+$gradient: linear-gradient(145deg, #375ee3 0%, #6543e0 80%) !default;
 
 body {
   padding-top: 120px;
@@ -20,32 +20,14 @@ iframe {
 #home,
 #help {
   .navbar {
-    background-color: color-mix(in srgb, var(--bs-bg-body) 82%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
+    background: $gradient;
   }
   .navbar-brand {
-    font-weight: 600;
-
     .nav-link {
       display: inline-block;
       margin-right: -30px;
     }
   }
-}
-
-.logo-on-light,
-.logo-on-dark {
-  display: inline-block;
-}
-
-.logo-on-dark,
-[data-bs-theme="dark"] .logo-on-light {
-  display: none;
-}
-
-[data-bs-theme="dark"] .logo-on-dark {
-  display: inline-block;
 }
 
 #home {
@@ -167,49 +149,20 @@ iframe {
 
 .splash {
   position: relative;
-  padding: 11em 0 6em;
-  overflow: hidden;
-  color: light-dark($ink, #fff);
+  padding: 12em 0 6em;
+  color: #fff;
   text-align: center;
-  background-color: light-dark(#fff, $ink);
-  background-image: radial-gradient(60rem 30rem at 12% 0%, light-dark(rgba(24, 188, 156, .22), rgba(24, 188, 156, .38)), transparent 60%), radial-gradient(50rem 28rem at 88% 8%, light-dark(rgba(88, 101, 242, .22), rgba(88, 101, 242, .42)), transparent 62%), radial-gradient(46rem 26rem at 55% 115%, light-dark(rgba(231, 76, 60, .16), rgba(231, 76, 60, .3)), transparent 60%), radial-gradient(30rem 20rem at 30% 105%, light-dark(rgba(243, 156, 18, .18), rgba(243, 156, 18, .22)), transparent 60%);
-  border-bottom: 1px solid color-mix(in srgb, var(--bs-fg-body) 8%, transparent);
+  background-color: #375ee3;
+  background-image: url("../img/splash.svg"), $gradient;
+  background-repeat: no-repeat;
+  background-size: cover;
 
-  .release {
-    display: inline-flex;
-    gap: .5rem;
-    align-items: center;
-    padding: .375rem .875rem .375rem .375rem;
-    margin-bottom: 1.5rem;
-    font-size: .875rem;
-    color: light-dark(rgba(13, 21, 36, .8), rgba(255, 255, 255, .85));
-    text-decoration: none;
-    background-color: light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .08));
-    border: 1px solid light-dark(rgba(13, 21, 36, .12), rgba(255, 255, 255, .16));
-    border-radius: 50rem;
-    transition: background-color .15s;
-
-    &:hover {
-      color: light-dark($ink, #fff);
-      background-color: light-dark(#fff, rgba(255, 255, 255, .14));
-    }
-    .tag {
-      padding: .125rem .5rem;
-      font-size: .75rem;
-      font-weight: 600;
-      color: light-dark(#fff, $ink);
-      background-color: light-dark($ink, #18bc9c);
-      border-radius: 50rem;
-    }
+  .logo {
+    width: 160px;
   }
   h1 {
-    margin: 0 auto;
-    font-size: clamp(2.25rem, 1rem + 5vw, 4rem);
-    font-weight: 700;
-    line-height: 1.05;
-    color: inherit;
-    text-wrap: balance;
-    letter-spacing: -.03em;
+    font-size: 3em;
+    color: #fff;
   }
   #social {
     margin: 2em 0 3em;
@@ -219,27 +172,27 @@ iframe {
     border: none;
   }
   .sponsor a {
-    color: inherit;
+    color: #fff;
   }
 }
 
 .section-tout {
   padding: 6em 0 1em;
   text-align: center;
-  background-color: #fff;
+  background-color: #eaf1f1;
   border-bottom: 1px solid rgba(0, 0, 0, .05);
   .icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 64px;
-    height: 64px;
+    width: 80px;
+    height: 80px;
     margin: 0 auto 1rem;
-    font-size: 1.625rem;
+    font-size: 2rem;
     line-height: 1;
-    color: #fff;
-    background: $ink;
-    border-radius: 1rem;
+    color: rgba(255, 255, 255, .9);
+    background: $gradient;
+    border-radius: 50%;
   }
   p {
     margin-bottom: 5em;
@@ -252,7 +205,7 @@ iframe {
   .preview {
     margin-bottom: 4em;
     overflow: hidden;
-    background-color: #f3f5f8;
+    background-color: #eaf1f1;
     border: none;
 
     .image {
@@ -278,14 +231,6 @@ iframe {
         align-items: center;
       }
       .btn-solid {
-        --bs-theme-bg: #{$ink};
-        --bs-theme-contrast: #fff;
-        --bs-btn-hover-bg: #1c2740;
-        --bs-btn-hover-border-color: #1c2740;
-        --bs-btn-hover-color: #fff;
-        --bs-btn-active-bg: #263352;
-        --bs-btn-active-border-color: #263352;
-        --bs-btn-active-color: #fff;
         height: 2.5rem;
         min-height: 0;
         padding-block: 0;
@@ -324,31 +269,24 @@ iframe {
 [data-bs-theme="dark"] {
   .section-tout {
     background-color: #111;
+  }
 
-    .icon {
-      background: rgba(255, 255, 255, .1);
+  .section-preview {
+    .preview {
+      background-color: #2b3036;
     }
-  }
-
-  .preview {
-    background-color: #2b3036;
-  }
-
-  .preview .options .btn-solid {
-    --bs-theme-bg: #fff;
-    --bs-theme-contrast: #{$ink};
-    --bs-btn-hover-bg: #e3e7ee;
-    --bs-btn-hover-border-color: #e3e7ee;
-    --bs-btn-hover-color: #{$ink};
-    --bs-btn-active-bg: #d3d9e3;
-    --bs-btn-active-border-color: #d3d9e3;
-    --bs-btn-active-color: #{$ink};
   }
 }
 
 @media (max-width: 767px) {
   .splash {
     padding-top: 8em;
+    .logo {
+      width: 100px;
+    }
+    h1 {
+      font-size: 2em;
+    }
   }
   #banner {
     margin-bottom: 2em;
@@ -357,10 +295,8 @@ iframe {
 }
 
 @media (min-width: 992px) {
-  .navbar.navbar-transparent {
+  .navbar-transparent {
     background: none !important;
-    backdrop-filter: none !important;
-    border-bottom-color: transparent !important;
   }
 }
 
