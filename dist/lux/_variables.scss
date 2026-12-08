@@ -102,12 +102,12 @@
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-700), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": var(--yellow-500),
+      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 15%),
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--gray-900)
+      "contrast": var(--white)
     ),
     "danger": (
       "base": var(--red-500),
