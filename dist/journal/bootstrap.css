@@ -6,7 +6,7 @@
  * Based on Bootstrap
 */
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap");
 /*!
   * Bootstrap  v6.0.0-alpha.2 (https://getbootstrap.com/)
   * Copyright 2011-2026 The Bootstrap Authors
@@ -491,13 +491,13 @@
 :root,
 :host {
   --bs-heading-margin-bottom: var(--bs-spacer-2);
-  --bs-heading-font-family: 'News Cycle', 'Arial Narrow Bold', sans-serif;
+  --bs-heading-font-family: Newsreader, Georgia, 'Times New Roman', serif;
   --bs-heading-line-height: 1.1;
   --bs-paragraph-margin-bottom: var(--bs-spacer);
   --bs-legend-margin-bottom: var(--bs-spacer-2);
   --bs-legend-font-size: 1.5rem;
   --bs-list-padding-x: var(--bs-spacer-7);
-  --bs-heading-font-weight: var(--bs-font-weight-bold);
+  --bs-heading-font-weight: var(--bs-font-weight-semibold);
 }
 
 @layer reboot {
@@ -19435,7 +19435,7 @@
 
 @layer custom {
   .navbar {
-    font-family: var(--bs-heading-font-family);
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
     font-size: 18px;
     font-weight: var(--bs-font-weight-bold);
   }
@@ -19443,7 +19443,7 @@
     text-transform: uppercase;
   }
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    font-family: var(--bs-heading-font-family);
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
   }
   .pagination a:hover {
     text-decoration: none;

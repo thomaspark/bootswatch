@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -28,7 +28,7 @@ $color-scheme: light !default;
   // Navbar
 
   .navbar {
-    font-family: var(--heading-font-family);
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
     font-size: 18px;
     font-weight: var(--font-weight-bold);
   }
@@ -40,7 +40,7 @@ $color-scheme: light !default;
   // Buttons
 
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    font-family: var(--heading-font-family);
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
   }
 
   // Navs
