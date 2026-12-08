@@ -112,9 +112,6 @@ module.exports = grunt => {
           dest: 'docs/_vendor/prismjs/'
         }, {
           expand: true,
-          // Bootstrap 6 sits beside the Bootstrap 5 copy in docs/_vendor/bootstrap/
-          // until the pages that still use v5 markup (home, help, themes not
-          // ported yet) are moved over.
           cwd: 'node_modules/bootstrap',
           src: ['dist/**'],
           dest: 'docs/_vendor/bootstrap-6/'
@@ -332,11 +329,12 @@ module.exports = grunt => {
     ]);
   });
 
-  // Generate the preview page of each ported theme, and of plain Bootstrap,
-  // from build/html/preview.html.
-  grunt.registerTask('pages', 'build the theme preview pages', () => {
+  // Generate the home page, the help page, and the preview page of each
+  // theme and of plain Bootstrap, from the templates in build/html/.
+  grunt.registerTask('pages', 'build the site pages', () => {
     const template = grunt.file.read('build/html/preview.html');
-    const api = grunt.file.readJSON('docs/api/5.json');
+    const navbarTemplate = grunt.file.read('build/html/_navbar.html');
+    const api = grunt.file.readJSON('docs/api/6.json');
     const themes = api.themes.map(theme => ({
       name: theme.name,
       slug: theme.name.toLowerCase(),
@@ -344,6 +342,25 @@ module.exports = grunt => {
     }));
     const colors = ['Primary', 'Accent', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Inverse']
       .map(name => ({name, slug: name.toLowerCase()}));
+    const files = [
+      ['bootstrap.css', 'bootstrap.min.css'],
+      ['_index.scss', '_variables.scss', '_bootswatch.scss']
+    ];
+    const navbar = options => grunt.template.process(navbarTemplate, {
+      data: Object.assign({
+        themes,
+        root: '../',
+        scheme: 'light',
+        logo: false,
+        transparent: false,
+        downloads: null,
+        name: ''
+      }, options)
+    });
+    const write = (dest, html) => {
+      grunt.file.write(dest, html);
+      grunt.log.writeln(`File ${dest} created.`);
+    };
 
     const pages = themes
       .filter(theme => PORTED.includes(theme.slug))
@@ -353,10 +370,7 @@ module.exports = grunt => {
         return Object.assign({}, theme, {
           css: `${dir}bootstrap.css`,
           scheme: DARK.includes(theme.slug) ? 'dark' : 'light',
-          downloads: [
-            ['bootstrap.css', 'bootstrap.min.css'],
-            ['_index.scss', '_variables.scss', '_bootswatch.scss']
-          ].map(group => group.map(file => ({label: file, href: dir + file})))
+          downloads: files.map(group => group.map(file => ({label: file, href: dir + file})))
         });
       });
 
@@ -374,12 +388,27 @@ module.exports = grunt => {
 
     pages.forEach(page => {
       const html = grunt.template.process(template, {
-        data: Object.assign({themes, colors}, page)
+        data: Object.assign({themes, colors, navbar: navbar(page)}, page)
       });
 
-      grunt.file.write(`docs/${page.slug}/index.html`, html);
-      grunt.log.writeln(`File docs/${page.slug}/index.html created.`);
+      write(`docs/${page.slug}/index.html`, html);
     });
+
+    write('docs/index.html', grunt.template.process(grunt.file.read('build/html/home.html'), {
+      data: {
+        themes,
+        version: api.version,
+        downloads: files,
+        navbar: navbar({root: './', logo: true, transparent: true})
+      }
+    }));
+
+    write('docs/help/index.html', grunt.template.process(grunt.file.read('build/html/help.html'), {
+      data: {
+        version: api.version,
+        navbar: navbar({logo: true})
+      }
+    }));
   });
 
   grunt.registerTask('swatch', 'build a theme from scss ', theme => {

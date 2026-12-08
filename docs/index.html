@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>Bootswatch: Free themes for Bootstrap</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="./5/zephyr/bootstrap.css">
+    <link rel="stylesheet" href="./6/zephyr/bootstrap.css">
     <link rel="stylesheet" href="./_vendor/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="./_assets/css/custom.min.css">
     <!-- Global Site Tag (gtag.js) - Google Analytics -->
@@ -18,136 +18,102 @@
     </script>
   </head>
   <body id="home">
-    <div class="navbar navbar-expand-lg fixed-top bg-primary navbar-transparent" data-bs-theme="dark">
+    <nav class="navbar lg:navbar-expand fixed-top bg-primary navbar-transparent" data-bs-theme="dark">
       <div class="container">
-        <a href="./" class="navbar-brand">
-          <img class="d-inline-block mx-2" src="_assets/img/logo.svg" alt="" width="30" height="28">
-          Bootswatch
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
+        <a href="./" class="navbar-brand"><img class="d-inline-block mx-2" src="./_assets/img/logo.svg" alt="" width="30" height="28">Bootswatch</a>
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav">
-            <li class="nav-item dropdown" data-bs-theme="light">
-              <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="themes">Themes</a>
-              <div class="dropdown-menu" aria-labelledby="themes">
-                <a class="dropdown-item" href="./default/">Default</a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="./brite/">Brite</a>
-                <a class="dropdown-item" href="./cerulean/">Cerulean</a>
-                <a class="dropdown-item" href="./cosmo/">Cosmo</a>
-                <a class="dropdown-item" href="./cyborg/">Cyborg</a>
-                <a class="dropdown-item" href="./darkly/">Darkly</a>
-                <a class="dropdown-item" href="./flatly/">Flatly</a>
-                <a class="dropdown-item" href="./journal/">Journal</a>
-                <a class="dropdown-item" href="./litera/">Litera</a>
-                <a class="dropdown-item" href="./lumen/">Lumen</a>
-                <a class="dropdown-item" href="./lux/">Lux</a>
-                <a class="dropdown-item" href="./materia/">Materia</a>
-                <a class="dropdown-item" href="./minty/">Minty</a>
-                <a class="dropdown-item" href="./morph/">Morph</a>
-                <a class="dropdown-item" href="./pulse/">Pulse</a>
-                <a class="dropdown-item" href="./quartz/">Quartz</a>
-                <a class="dropdown-item" href="./sandstone/">Sandstone</a>
-                <a class="dropdown-item" href="./simplex/">Simplex</a>
-                <a class="dropdown-item" href="./sketchy/">Sketchy</a>
-                <a class="dropdown-item" href="./slate/">Slate</a>
-                <a class="dropdown-item" href="./solar/">Solar</a>
-                <a class="dropdown-item" href="./spacelab/">Spacelab</a>
-                <a class="dropdown-item" href="./superhero/">Superhero</a>
-                <a class="dropdown-item" href="./united/">United</a>
-                <a class="dropdown-item" href="./vapor/">Vapor</a>
-                <a class="dropdown-item" href="./versa/">Versa</a>
-                <a class="dropdown-item" href="./yeti/">Yeti</a>
-                <a class="dropdown-item" href="./zephyr/">Zephyr</a>
-              </div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./help/">Help</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="https://blog.bootswatch.com/">Blog</a>
-            </li>
-          </ul>
-          <ul class="navbar-nav ms-md-auto">
-            <li class="nav-item">
-              <a target="_blank" rel="noopener" class="nav-link" href="https://github.com/thomaspark/bootswatch/"><i class="bi bi-github"></i><span class="d-lg-none ms-2">GitHub</span></a>
-            </li>
-            <li class="nav-item">
-              <a target="_blank" rel="noopener" class="nav-link" href="https://twitter.com/bootswatch"><i class="bi bi-twitter"></i><span class="d-lg-none ms-2">Twitter</span></a>
-            </li>
-            <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
-              <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
-              <hr class="d-lg-none my-2 text-white-50">
-            </li>
-            <li class="nav-item dropdown" data-bs-theme="light">
-              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="version-menu" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme">
-                <span class="d-lg-none me-2">Bootstrap </span>
-                <span>v5.3</span>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                  <a href="https://bootswatch.com/" class="dropdown-item d-flex align-items-center justify-content-between" aria-current="true">
-                    <span class="ms-2">v5.3.x</span><i class="bi bi-check"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://bootswatch.com/4/" class="dropdown-item d-flex align-items-center justify-content-between">
-                    <span class="ms-2">v4.6.2</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://bootswatch.com/3/" class="dropdown-item d-flex align-items-center justify-content-between">
-                    <span class="ms-2">v3.4.1</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://bootswatch.com/2/" class="dropdown-item d-flex align-items-center justify-content-between">
-                    <span class="ms-2">v2.3.2</span>
-                  </a>
-                </li>
-                <li>
-                  <hr class="dropdown-divider">
-                </li>
-                <li>
-                  <a href="https://github.com/thomaspark/bootswatch/tags" class="dropdown-item d-flex align-items-center justify-content-between">
-                    <span class="ms-2">All versions</span>
-                  </a>
-                </li>
-              </ul>
-            </li>
-            <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
-              <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
-              <hr class="d-lg-none my-2 text-white-50">
-            </li>
-            <li class="nav-item dropdown" data-bs-theme="light">
-              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="theme-menu" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme">
-                <i class="bi bi-circle-half"></i>
-                <span class="d-lg-none ms-2">Toggle theme</span>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-                    <i class="bi bi-sun-fill"></i><span class="ms-2">Light</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="true">
-                    <i class="bi bi-moon-stars-fill"></i><span class="ms-2">Dark</span>
-                  </button>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
+        <dialog class="drawer drawer-end" id="navbarResponsive" aria-labelledby="navbarResponsiveLabel">
+          <div class="drawer-header">
+            <h5 class="drawer-title" id="navbarResponsiveLabel">Bootswatch</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="themes">Themes</button>
+                <div class="menu" aria-labelledby="themes" data-bs-theme="light">
+                  <a class="menu-item" href="./default/">Default</a>
+                  <hr class="menu-divider">
+                  <a class="menu-item" href="./brite/">Brite</a>
+                  <a class="menu-item" href="./cerulean/">Cerulean</a>
+                  <a class="menu-item" href="./cosmo/">Cosmo</a>
+                  <a class="menu-item" href="./cyborg/">Cyborg</a>
+                  <a class="menu-item" href="./darkly/">Darkly</a>
+                  <a class="menu-item" href="./flatly/">Flatly</a>
+                  <a class="menu-item" href="./journal/">Journal</a>
+                  <a class="menu-item" href="./litera/">Litera</a>
+                  <a class="menu-item" href="./lumen/">Lumen</a>
+                  <a class="menu-item" href="./lux/">Lux</a>
+                  <a class="menu-item" href="./materia/">Materia</a>
+                  <a class="menu-item" href="./minty/">Minty</a>
+                  <a class="menu-item" href="./morph/">Morph</a>
+                  <a class="menu-item" href="./pulse/">Pulse</a>
+                  <a class="menu-item" href="./quartz/">Quartz</a>
+                  <a class="menu-item" href="./sandstone/">Sandstone</a>
+                  <a class="menu-item" href="./simplex/">Simplex</a>
+                  <a class="menu-item" href="./sketchy/">Sketchy</a>
+                  <a class="menu-item" href="./slate/">Slate</a>
+                  <a class="menu-item" href="./solar/">Solar</a>
+                  <a class="menu-item" href="./spacelab/">Spacelab</a>
+                  <a class="menu-item" href="./superhero/">Superhero</a>
+                  <a class="menu-item" href="./united/">United</a>
+                  <a class="menu-item" href="./vapor/">Vapor</a>
+                  <a class="menu-item" href="./versa/">Versa</a>
+                  <a class="menu-item" href="./yeti/">Yeti</a>
+                  <a class="menu-item" href="./zephyr/">Zephyr</a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./help/">Help</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://blog.bootswatch.com/">Blog</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav lg:ms-auto">
+              <li class="nav-item">
+                <a target="_blank" rel="noopener" class="nav-link" href="https://github.com/thomaspark/bootswatch/"><i class="bi bi-github"></i><span class="lg:d-none">GitHub</span></a>
+              </li>
+              <li class="nav-item">
+                <a target="_blank" rel="noopener" class="nav-link" href="https://twitter.com/bootswatch"><i class="bi bi-twitter"></i><span class="lg:d-none">Twitter</span></a>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" id="version-menu" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Bootstrap version">
+                  <span class="lg:d-none">Bootstrap </span>
+                  <span>v6.0</span>
+                </button>
+                <div class="menu" aria-labelledby="version-menu" data-bs-theme="light">
+                  <a href="https://bootswatch.com/6/" class="menu-item justify-content-between" aria-current="true">v6.0.x <i class="bi bi-check"></i></a>
+                  <a href="https://bootswatch.com/" class="menu-item">v5.3.x</a>
+                  <a href="https://bootswatch.com/4/" class="menu-item">v4.6.2</a>
+                  <a href="https://bootswatch.com/3/" class="menu-item">v3.4.1</a>
+                  <a href="https://bootswatch.com/2/" class="menu-item">v2.3.2</a>
+                  <hr class="menu-divider">
+                  <a href="https://github.com/thomaspark/bootswatch/tags" class="menu-item">All versions</a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" id="theme-menu" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Toggle color mode">
+                  <i class="bi bi-circle-half"></i>
+                  <span class="lg:d-none">Toggle color mode</span>
+                </button>
+                <div class="menu" aria-labelledby="theme-menu" data-bs-theme="light">
+                  <button type="button" class="menu-item" data-bs-theme-value="light"><i class="bi bi-sun-fill"></i> Light</button>
+                  <button type="button" class="menu-item" data-bs-theme-value="dark"><i class="bi bi-moon-stars-fill"></i> Dark</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </dialog>
       </div>
-    </div>
+    </nav>
 
     <div class="splash">
       <div class="container">
         <div class="row">
-          <div class="col-lg-12">
+          <div class="col-12">
             <h1>Free themes for Bootstrap</h1>
             <div id="social">
               <span>
@@ -156,7 +122,7 @@
               </span>
             </div>
             <div class="row">
-              <div class="col-md-6 mx-auto">
+              <div class="col-12 md:col-6 mx-auto">
                 <div class="sponsor">
                   <script async src="https://cdn.carbonads.com/carbon.js?serve=CKYIE23N&placement=bootswatchcom" id="_carbonads_js"></script>
                 </div>
@@ -170,32 +136,32 @@
     <div class="section-tout">
       <div class="container">
         <div class="row">
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-file-earmark"></i></div>
             <h4>Easy to Install</h4>
             <p>Simply download a CSS file and replace the one in Bootstrap. No messing around with hex values.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-gear-wide"></i></div>
             <h4>Customizable</h4>
-            <p>Changes are contained in just two SASS files, enabling further customization and ensuring forward compatibility.</p>
+            <p>Changes are contained in just two Sass files, enabling further customization and ensuring forward compatibility.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-wrench"></i></div>
-            <h4>Tuned for 5.3.8</h4>
-            <p>Themes are built for the latest version of Bootstrap. <a href="4/">Version 4</a>, <a href="3/">version 3</a>, <a href="2/">version 2</a>, and <a target="_blank" rel="noopener" href="https://github.com/thomaspark/bootswatch/tags">other releases</a> are also available to download.</p>
+            <h4>Tuned for 6.0.0-alpha.2</h4>
+            <p>Themes are built for the latest version of Bootstrap. <a href="https://bootswatch.com/">Version 5</a>, <a href="4/">version 4</a>, <a href="3/">version 3</a>, <a href="2/">version 2</a>, and <a target="_blank" rel="noopener" href="https://github.com/thomaspark/bootswatch/tags">other releases</a> are also available to download.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-github"></i></div>
             <h4>Open Source</h4>
             <p>Bootstrap themes are released under the MIT License and maintained by the community on <a target="_blank" rel="noopener" href="https://github.com/thomaspark/bootswatch">GitHub</a>.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-plug-fill"></i></div>
             <h4>Get Plugged In</h4>
             <p>An <a href="./help/#api">API</a> is available for integrating with your platform. In use by <a href="https://nodebb.org/" target="_blank" rel="noopener">NodeBB</a> and many more.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="icon"><i class="bi bi-send"></i></div>
             <h4>Stay Updated</h4>
             <p>Be notified about updates by following via <a href="https://blog.bootswatch.com/rss/">RSS feed</a>, <a href="https://twitter.com/bootswatch">Twitter</a>, or <a href="https://blog.bootswatch.com/">blog</a>.</p>
@@ -207,7 +173,7 @@
     <div class="section-preview">
       <div class="container">
         <div class="row">
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="brite/">
@@ -217,26 +183,29 @@
               <div class="options">
                 <h3>Brite</h3>
                 <p>Neobrutalist form</p>
-                <div class="btn-group"><a class="btn btn-primary" href="brite/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/brite/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/brite/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/brite/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/brite/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/brite/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/brite/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/brite/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="brite/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Brite">
+                    <a class="btn-solid theme-primary" href="6/brite/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/brite/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/brite/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/brite/_index.scss" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/brite/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/brite/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'brite', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="cerulean/">
@@ -246,26 +215,29 @@
               <div class="options">
                 <h3>Cerulean</h3>
                 <p>A calm blue sky</p>
-                <div class="btn-group"><a class="btn btn-primary" href="cerulean/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/cerulean/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/cerulean/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/cerulean/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cerulean/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/cerulean/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cerulean/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/cerulean/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="cerulean/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Cerulean">
+                    <a class="btn-solid theme-primary" href="6/cerulean/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/cerulean/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/cerulean/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/cerulean/_index.scss" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/cerulean/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/cerulean/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cerulean', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="cosmo/">
@@ -275,26 +247,29 @@
               <div class="options">
                 <h3>Cosmo</h3>
                 <p>An ode to Metro</p>
-                <div class="btn-group"><a class="btn btn-primary" href="cosmo/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/cosmo/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/cosmo/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/cosmo/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cosmo/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/cosmo/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cosmo/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/cosmo/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="cosmo/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Cosmo">
+                    <a class="btn-solid theme-primary" href="6/cosmo/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/cosmo/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/cosmo/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/cosmo/_index.scss" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/cosmo/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/cosmo/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cosmo', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="cyborg/">
@@ -304,26 +279,29 @@
               <div class="options">
                 <h3>Cyborg</h3>
                 <p>Jet black and electric blue</p>
-                <div class="btn-group"><a class="btn btn-primary" href="cyborg/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/cyborg/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/cyborg/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/cyborg/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cyborg/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/cyborg/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/cyborg/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/cyborg/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="cyborg/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Cyborg">
+                    <a class="btn-solid theme-primary" href="6/cyborg/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/cyborg/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/cyborg/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/cyborg/_index.scss" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/cyborg/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/cyborg/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'cyborg', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="darkly/">
@@ -333,26 +311,29 @@
               <div class="options">
                 <h3>Darkly</h3>
                 <p>Flatly in night mode</p>
-                <div class="btn-group"><a class="btn btn-primary" href="darkly/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/darkly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/darkly/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/darkly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/darkly/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/darkly/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/darkly/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/darkly/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="darkly/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Darkly">
+                    <a class="btn-solid theme-primary" href="6/darkly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/darkly/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/darkly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/darkly/_index.scss" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/darkly/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/darkly/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'darkly', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="flatly/">
@@ -362,24 +343,29 @@
               <div class="options">
                 <h3>Flatly</h3>
                 <p>Flat and modern</p>
-                <div class="btn-group"><a class="btn btn-primary" href="flatly/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/flatly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/flatly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/flatly/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/flatly/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/flatly/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="flatly/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Flatly">
+                    <a class="btn-solid theme-primary" href="6/flatly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/flatly/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/flatly/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/flatly/_index.scss" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/flatly/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/flatly/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'flatly', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="journal/">
@@ -389,26 +375,29 @@
               <div class="options">
                 <h3>Journal</h3>
                 <p>Crisp like a new sheet of paper</p>
-                <div class="btn-group"><a class="btn btn-primary" href="journal/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/journal/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/journal/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/journal/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/journal/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/journal/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/journal/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/journal/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="journal/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Journal">
+                    <a class="btn-solid theme-primary" href="6/journal/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/journal/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/journal/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/journal/_index.scss" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/journal/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/journal/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'journal', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="litera/">
@@ -418,26 +407,29 @@
               <div class="options">
                 <h3>Litera</h3>
                 <p>The medium is the message</p>
-                <div class="btn-group"><a class="btn btn-primary" href="litera/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/litera/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/litera/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/litera/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/litera/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/litera/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/litera/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/litera/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="litera/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Litera">
+                    <a class="btn-solid theme-primary" href="6/litera/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/litera/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/litera/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/litera/_index.scss" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/litera/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/litera/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'litera', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="lumen/">
@@ -447,26 +439,29 @@
               <div class="options">
                 <h3>Lumen</h3>
                 <p>Light and shadow</p>
-                <div class="btn-group"><a class="btn btn-primary" href="lumen/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/lumen/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/lumen/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/lumen/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/lumen/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/lumen/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/lumen/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/lumen/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="lumen/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Lumen">
+                    <a class="btn-solid theme-primary" href="6/lumen/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/lumen/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/lumen/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/lumen/_index.scss" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/lumen/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/lumen/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'lumen', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="lux/">
@@ -476,26 +471,29 @@
               <div class="options">
                 <h3>Lux</h3>
                 <p>A touch of class</p>
-                <div class="btn-group"><a class="btn btn-primary" href="lux/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/lux/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/lux/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/lux/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/lux/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/lux/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/lux/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/lux/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="lux/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Lux">
+                    <a class="btn-solid theme-primary" href="6/lux/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/lux/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/lux/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/lux/_index.scss" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/lux/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/lux/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'lux', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="materia/">
@@ -505,26 +503,29 @@
               <div class="options">
                 <h3>Materia</h3>
                 <p>Material is the metaphor</p>
-                <div class="btn-group"><a class="btn btn-primary" href="materia/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/materia/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/materia/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/materia/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/materia/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/materia/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/materia/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/materia/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="materia/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Materia">
+                    <a class="btn-solid theme-primary" href="6/materia/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/materia/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/materia/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/materia/_index.scss" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/materia/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/materia/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'materia', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="minty/">
@@ -534,26 +535,29 @@
               <div class="options">
                 <h3>Minty</h3>
                 <p>A fresh feel</p>
-                <div class="btn-group"><a class="btn btn-primary" href="minty/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/minty/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/minty/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/minty/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/minty/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/minty/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/minty/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/minty/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="minty/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Minty">
+                    <a class="btn-solid theme-primary" href="6/minty/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/minty/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/minty/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/minty/_index.scss" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/minty/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/minty/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'minty', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="morph/">
@@ -563,26 +567,29 @@
               <div class="options">
                 <h3>Morph</h3>
                 <p>A neumorphic layer</p>
-                <div class="btn-group"><a class="btn btn-primary" href="morph/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/morph/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/morph/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/morph/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/morph/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/morph/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/morph/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/morph/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="morph/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Morph">
+                    <a class="btn-solid theme-primary" href="6/morph/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/morph/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/morph/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/morph/_index.scss" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/morph/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/morph/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'morph', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="pulse/">
@@ -592,26 +599,29 @@
               <div class="options">
                 <h3>Pulse</h3>
                 <p>A trace of purple</p>
-                <div class="btn-group"><a class="btn btn-primary" href="pulse/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/pulse/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/pulse/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/pulse/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/pulse/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/pulse/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/pulse/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/pulse/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="pulse/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Pulse">
+                    <a class="btn-solid theme-primary" href="6/pulse/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/pulse/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/pulse/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/pulse/_index.scss" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/pulse/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/pulse/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'pulse', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="quartz/">
@@ -621,26 +631,29 @@
               <div class="options">
                 <h3>Quartz</h3>
                 <p>A glassmorphic layer</p>
-                <div class="btn-group"><a class="btn btn-primary" href="quartz/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/quartz/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/quartz/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/quartz/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/quartz/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/quartz/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/quartz/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/quartz/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="quartz/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Quartz">
+                    <a class="btn-solid theme-primary" href="6/quartz/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/quartz/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/quartz/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/quartz/_index.scss" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/quartz/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/quartz/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'quartz', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="sandstone/">
@@ -650,26 +663,29 @@
               <div class="options">
                 <h3>Sandstone</h3>
                 <p>A touch of warmth</p>
-                <div class="btn-group"><a class="btn btn-primary" href="sandstone/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/sandstone/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/sandstone/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/sandstone/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/sandstone/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/sandstone/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/sandstone/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/sandstone/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="sandstone/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Sandstone">
+                    <a class="btn-solid theme-primary" href="6/sandstone/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/sandstone/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/sandstone/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/sandstone/_index.scss" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/sandstone/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/sandstone/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'sandstone', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="simplex/">
@@ -679,26 +695,29 @@
               <div class="options">
                 <h3>Simplex</h3>
                 <p>Mini and minimalist</p>
-                <div class="btn-group"><a class="btn btn-primary" href="simplex/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/simplex/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/simplex/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/simplex/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/simplex/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/simplex/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/simplex/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/simplex/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="simplex/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Simplex">
+                    <a class="btn-solid theme-primary" href="6/simplex/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/simplex/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/simplex/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/simplex/_index.scss" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/simplex/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/simplex/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'simplex', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="sketchy/">
@@ -708,26 +727,29 @@
               <div class="options">
                 <h3>Sketchy</h3>
                 <p>A hand-drawn look for mockups and mirth</p>
-                <div class="btn-group"><a class="btn btn-primary" href="sketchy/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/sketchy/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/sketchy/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/sketchy/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/sketchy/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/sketchy/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/sketchy/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/sketchy/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="sketchy/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Sketchy">
+                    <a class="btn-solid theme-primary" href="6/sketchy/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/sketchy/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/sketchy/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/sketchy/_index.scss" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/sketchy/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/sketchy/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'sketchy', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="slate/">
@@ -737,26 +759,29 @@
               <div class="options">
                 <h3>Slate</h3>
                 <p>Shades of gunmetal gray</p>
-                <div class="btn-group"><a class="btn btn-primary" href="slate/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/slate/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/slate/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/slate/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/slate/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/slate/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/slate/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/slate/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="slate/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Slate">
+                    <a class="btn-solid theme-primary" href="6/slate/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/slate/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/slate/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/slate/_index.scss" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/slate/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/slate/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'slate', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="solar/">
@@ -766,26 +791,29 @@
               <div class="options">
                 <h3>Solar</h3>
                 <p>A spin on Solarized</p>
-                <div class="btn-group"><a class="btn btn-primary" href="solar/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/solar/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/solar/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/solar/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/solar/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/solar/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/solar/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/solar/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="solar/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Solar">
+                    <a class="btn-solid theme-primary" href="6/solar/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/solar/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/solar/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/solar/_index.scss" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/solar/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/solar/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'solar', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="spacelab/">
@@ -795,26 +823,29 @@
               <div class="options">
                 <h3>Spacelab</h3>
                 <p>Silvery and sleek</p>
-                <div class="btn-group"><a class="btn btn-primary" href="spacelab/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/spacelab/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/spacelab/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/spacelab/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/spacelab/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/spacelab/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/spacelab/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/spacelab/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="spacelab/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Spacelab">
+                    <a class="btn-solid theme-primary" href="6/spacelab/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/spacelab/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/spacelab/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/spacelab/_index.scss" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/spacelab/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/spacelab/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'spacelab', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="superhero/">
@@ -824,26 +855,29 @@
               <div class="options">
                 <h3>Superhero</h3>
                 <p>The brave and the blue</p>
-                <div class="btn-group"><a class="btn btn-primary" href="superhero/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/superhero/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/superhero/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/superhero/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/superhero/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/superhero/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/superhero/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/superhero/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="superhero/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Superhero">
+                    <a class="btn-solid theme-primary" href="6/superhero/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/superhero/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/superhero/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/superhero/_index.scss" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/superhero/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/superhero/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'superhero', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="united/">
@@ -853,26 +887,29 @@
               <div class="options">
                 <h3>United</h3>
                 <p>Ubuntu orange and unique font</p>
-                <div class="btn-group"><a class="btn btn-primary" href="united/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/united/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/united/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/united/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/united/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/united/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/united/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/united/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="united/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download United">
+                    <a class="btn-solid theme-primary" href="6/united/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/united/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/united/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/united/_index.scss" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/united/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/united/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'united', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="vapor/">
@@ -882,26 +919,29 @@
               <div class="options">
                 <h3>Vapor</h3>
                 <p>A cyberpunk aesthetic</p>
-                <div class="btn-group"><a class="btn btn-primary" href="vapor/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/vapor/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/vapor/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/vapor/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/vapor/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/vapor/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/vapor/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/vapor/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="vapor/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Vapor">
+                    <a class="btn-solid theme-primary" href="6/vapor/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/vapor/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/vapor/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/vapor/_index.scss" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/vapor/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/vapor/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'vapor', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="versa/">
@@ -910,27 +950,30 @@
               </div>
               <div class="options">
                 <h3>Versa</h3>
-                <p>A salute to Shadcn</p>
-                <div class="btn-group"><a class="btn btn-primary" href="versa/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/versa/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/versa/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/versa/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/versa/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/versa/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/versa/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/versa/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <p>Versatile modern</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="versa/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Versa">
+                    <a class="btn-solid theme-primary" href="6/versa/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/versa/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/versa/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/versa/_index.scss" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/versa/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/versa/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'versa', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="yeti/">
@@ -940,26 +983,29 @@
               <div class="options">
                 <h3>Yeti</h3>
                 <p>A friendly foundation</p>
-                <div class="btn-group"><a class="btn btn-primary" href="yeti/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/yeti/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/yeti/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/yeti/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/yeti/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/yeti/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/yeti/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/yeti/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="yeti/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Yeti">
+                    <a class="btn-solid theme-primary" href="6/yeti/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/yeti/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/yeti/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/yeti/_index.scss" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/yeti/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/yeti/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'yeti', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="zephyr/">
@@ -969,36 +1015,36 @@
               <div class="options">
                 <h3>Zephyr</h3>
                 <p>Breezy and beautiful</p>
-                <div class="btn-group"><a class="btn btn-primary" href="zephyr/">Preview</a></div>
-                <div class="btn-group">
-                  <a class="btn btn-primary" href="5/zephyr/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.min.css'});" download>Download</a>
-                  <a class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" href="#"></a>
-                  <div class="dropdown-menu">
-                    <a class="dropdown-item" href="5/zephyr/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
-                    <a class="dropdown-item" href="5/zephyr/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/zephyr/bootstrap.rtl.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.rtl.css'});" download>bootstrap.rtl.css</a>
-                    <a class="dropdown-item" href="5/zephyr/bootstrap.rtl.min.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.rtl.min.css'});" download>bootstrap.rtl.min.css</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="5/zephyr/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': '_variables.scss'});" download>_variables.scss</a>
-                    <a class="dropdown-item" href="5/zephyr/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a class="btn-solid theme-primary" href="zephyr/">Preview</a>
+                  <div class="btn-group" role="group" aria-label="Download Zephyr">
+                    <a class="btn-solid theme-primary" href="6/zephyr/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.min.css'});" download>Download</a>
+                    <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      <span class="visually-hidden">More downloads</span>
+                    </button>
+                    <div class="menu">
+                      <a class="menu-item" href="6/zephyr/bootstrap.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.css'});" download>bootstrap.css</a>
+                      <a class="menu-item" href="6/zephyr/bootstrap.min.css" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': 'bootstrap.min.css'});" download>bootstrap.min.css</a>
+                      <hr class="menu-divider">
+                      <a class="menu-item" href="6/zephyr/_index.scss" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': '_index.scss'});" download>_index.scss</a>
+                      <a class="menu-item" href="6/zephyr/_variables.scss" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': '_variables.scss'});" download>_variables.scss</a>
+                      <a class="menu-item" href="6/zephyr/_bootswatch.scss" onclick="gtag('event', 'download', {'event_category': 'zephyr', 'event_label': '_bootswatch.scss'});" download>_bootswatch.scss</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
-      </div>
 
-      <div class="container">
         <div class="row">
-          <div class="col-lg-12">
+          <div class="col-12">
             <h1>Want more?</h1>
-            <p class="lead">Check out these premium templates from <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299" title="Marketplace for premium Bootstrap templates" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': '3rdwave'});">3rd Wave Media</a>.</p>
+            <p class="fs-lg fw-light">Check out these premium templates from <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299" title="Marketplace for premium Bootstrap templates" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': '3rdwave'});">3rd Wave Media</a>.</p>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/iIBsVb" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'launch'});">
@@ -1009,13 +1055,13 @@
                 <h3>Launch</h3>
                 <p>A template for SaaS businesses</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/iIBsVb" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'launch'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/iIBsVb" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'launch'});">View Details</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/hexdK" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'instance'});">
@@ -1026,13 +1072,13 @@
                 <h3>Instance</h3>
                 <p>A personal portfolio template for developers</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/hexdK" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'instance'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/hexdK" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'instance'});">View Details</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/crzys" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'momentum'});">
@@ -1043,13 +1089,13 @@
                 <h3>Momentum</h3>
                 <p>A Bootstrap template for tech products</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/crzys" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'momentum'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/crzys" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'momentum'});">View Details</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/XPCxW" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'coderpro'});">
@@ -1060,13 +1106,13 @@
                 <h3>CoderPro</h3>
                 <p>Startup template for software projects</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/XPCxW" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'coderpro'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/XPCxW" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'coderpro'});">View Details</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/nJtGd" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'novapro'});">
@@ -1077,13 +1123,13 @@
                 <h3>Nova Pro</h3>
                 <p>The best way to promote your mobile app</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/nJtGd" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'novapro'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/nJtGd" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'novapro'});">View Details</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/fYvEc" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'devcard'});">
@@ -1094,7 +1140,7 @@
                 <h3>Dev Card</h3>
                 <p>A portfolio template for developers</p>
                 <div>
-                  <a class="btn btn-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/fYvEc" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'devcard'});">View Details</a>
+                  <a class="btn-solid theme-primary" rel="noopener" target="_blank" href="https://gumroad.com/a/392541299/fYvEc" onclick="gtag('event', 'outbound', {'event_category': '3rdwave', 'event_label': 'devcard'});">View Details</a>
                 </div>
               </div>
             </div>
@@ -1102,11 +1148,11 @@
         </div>
 
         <div class="row">
-          <div class="col-lg-12">
+          <div class="col-12">
             <h1>Still looking?</h1>
-            <p class="lead">Learn to code your own themes with these books from <a rel="noopener nofollow" target="_blank" href="https://www.amazon.com/?tag=bootswatch-20">Amazon</a>. As an associate, we earn a cut of each sale.</p>
+            <p class="fs-lg fw-light">Learn to code your own themes with these books from <a rel="noopener nofollow" target="_blank" href="https://www.amazon.com/?tag=bootswatch-20">Amazon</a>. As an associate, we earn a cut of each sale.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'htmlandcss'});" href="https://www.amazon.com/gp/product/1118907442/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1118907442" rel="noopener nofollow" target="_blank">
@@ -1118,13 +1164,13 @@
                 <p>Jon Duckett</p>
                 <div>
                   <div class="btn-group">
-                    <a class="btn btn-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'htmlandcss'});" href="https://www.amazon.com/gp/product/1118907442/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1118907442" rel="noopener nofollow" target="_blank">Buy Now</a>
+                    <a class="btn-solid theme-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'htmlandcss'});" href="https://www.amazon.com/gp/product/1118907442/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1118907442" rel="noopener nofollow" target="_blank">Buy Now</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'eloquentjavascript'});" href="https://www.amazon.com/gp/product/1593279507/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1593279507" rel="noopener nofollow" target="_blank">
@@ -1136,13 +1182,13 @@
                 <p>Marijn Haverbeke</p>
                 <div>
                   <div class="btn-group">
-                    <a class="btn btn-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'eloquentjavascript'});" href="https://www.amazon.com/gp/product/1593279507/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1593279507" rel="noopener nofollow" target="_blank">Buy Now</a>
+                    <a class="btn-solid theme-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'eloquentjavascript'});" href="https://www.amazon.com/gp/product/1593279507/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1593279507" rel="noopener nofollow" target="_blank">Buy Now</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'csssecrets'});" href="https://www.amazon.com/gp/product/1449372635/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1449372635" rel="noopener nofollow" target="_blank">
@@ -1154,7 +1200,7 @@
                 <p>Lea Verou</p>
                 <div>
                   <div class="btn-group">
-                    <a class="btn btn-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'csssecrets'});" href="https://www.amazon.com/gp/product/1449372635/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1449372635" rel="noopener nofollow" target="_blank">Buy Now</a>
+                    <a class="btn-solid theme-primary" onclick="gtag('event', 'outbound', {'event_category': 'amazon', 'event_label': 'csssecrets'});" href="https://www.amazon.com/gp/product/1449372635/ref=as_li_tf_tl?ie=UTF8&amp;tag=bootswatch-20&amp;linkCode=as2&amp;camp=1789&amp;creative=9325&amp;creativeASIN=1449372635" rel="noopener nofollow" target="_blank">Buy Now</a>
                   </div>
                 </div>
               </div>
@@ -1163,11 +1209,11 @@
         </div>
 
         <div class="row">
-          <div class="col-lg-12">
+          <div class="col-12">
             <h1>Good luck have fun!</h1>
-            <p class="lead">Or learn to code by playing games with <a rel="noopener" target="_blank" href="https://codepip.com">Codepip</a>.</p>
+            <p class="fs-lg fw-light">Or learn to code by playing games with <a rel="noopener" target="_blank" href="https://codepip.com">Codepip</a>.</p>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="https://codepip.com/games/flexbox-froggy/" rel="noopener" target="_blank">
@@ -1178,12 +1224,12 @@
                 <h3>Flexbox Froggy</h3>
                 <p>A game for learning CSS Flexbox</p>
                 <div>
-                  <div class="btn-group"><a class="btn btn-primary" href="https://codepip.com/games/flexbox-froggy/" rel="noopener" target="_blank">Play Now</a></div>
+                  <div><a class="btn-solid theme-primary" href="https://codepip.com/games/flexbox-froggy/" rel="noopener" target="_blank">Play Now</a></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="https://codepip.com/games/grid-garden/" rel="noopener" target="_blank">
@@ -1194,12 +1240,12 @@
                 <h3>Grid Garden</h3>
                 <p>A game for learning CSS Grid</p>
                 <div>
-                  <div class="btn-group"><a class="btn btn-primary" href="https://codepip.com/games/grid-garden/" rel="noopener" target="_blank">Play Now</a></div>
+                  <div><a class="btn-solid theme-primary" href="https://codepip.com/games/grid-garden/" rel="noopener" target="_blank">Play Now</a></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-sm-6">
+          <div class="col-12 sm:col-6 lg:col-4">
             <div class="card preview">
               <div class="image">
                 <a href="https://codepip.com/games/code-crunchers/" rel="noopener" target="_blank">
@@ -1210,7 +1256,7 @@
                 <h3>Code Crunchers</h3>
                 <p>A game for learning JavaScript Math</p>
                 <div>
-                  <div class="btn-group"><a class="btn btn-primary" href="https://codepip.com/games/code-crunchers/" rel="noopener" target="_blank">Play Now</a></div>
+                  <div><a class="btn-solid theme-primary" href="https://codepip.com/games/code-crunchers/" rel="noopener" target="_blank">Play Now</a></div>
                 </div>
               </div>
             </div>
@@ -1222,9 +1268,9 @@
     <div class="container">
       <footer id="footer">
         <div class="row">
-          <div class="col-lg-12">
+          <div class="col-12">
             <ul class="list-unstyled">
-              <li class="float-lg-right"><a href="#top">Back to top</a></li>
+              <li class="float-end"><a href="#top">Back to top</a></li>
               <li><a href="https://blog.bootswatch.com/">Blog</a></li>
               <li><a href="https://blog.bootswatch.com/rss/">RSS</a></li>
               <li><a href="https://twitter.com/bootswatch">Twitter</a></li>
@@ -1233,14 +1279,18 @@
               <li><a href="./help/#donate">Donate</a></li>
             </ul>
             <p>Made by <a href="https://thomaspark.co/">Thomas Park</a>.</p>
-            <p>Code released under the <a href="https://github.com/thomaspark/bootswatch/blob/master/LICENSE">MIT License</a>.</p>
+            <p>Code released under the <a href="https://github.com/thomaspark/bootswatch/blob/v6/LICENSE">MIT License</a>.</p>
             <p>Based on <a href="https://getbootstrap.com/" rel="nofollow">Bootstrap</a>. Icons from <a href="https://icons.getbootstrap.com/" rel="nofollow">Bootstrap Icons</a>. Web fonts from <a href="https://fonts.google.com/" rel="nofollow">Google</a>.</p>
           </div>
         </div>
       </footer>
     </div>
 
-    <script src="./_vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./_assets/js/custom.js"></script>
+    <script type="module">
+      import * as bootstrap from './_vendor/bootstrap-6/dist/js/bootstrap.bundle.min.js';
+
+      window.bootstrap = bootstrap;
+    </script>
+    <script type="module" src="./_assets/js/custom.js"></script>
   </body>
 </html>

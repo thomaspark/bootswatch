@@ -32,9 +32,6 @@ iframe {
 
 #home {
   padding-top: 0;
-  .btn {
-    padding: .5rem .9rem;
-  }
 }
 
 .bs-docs-section {
@@ -45,21 +42,6 @@ iframe {
   }
 }
 
-.dropdown-menu.show[aria-labelledby="themes"] {
-  display: flex;
-  flex-wrap: wrap;
-  width: 420px;
-
-  .dropdown-item {
-    width: 33.333333%;
-
-    &:first-child {
-      width: 100%;
-    }
-  }
-}
-
-// Bootstrap 6 pages
 .menu.show[aria-labelledby="themes"] {
   flex-flow: row wrap;
   width: 420px;
@@ -240,10 +222,11 @@ iframe {
       }
     }
   }
-  .dropdown-menu {
+  .menu {
     text-align: left;
+    white-space: nowrap;
   }
-  .lead {
+  .fs-lg {
     margin-bottom: 2em;
   }
 }
@@ -304,7 +287,6 @@ iframe {
 
 .bs-component > .btn,
 .bs-component > .btn-toolbar > .btn-group,
-.bs-component > .btn-group,
-#home .section-preview .card .btn-group {
+.bs-component > .btn-group {
   margin-bottom: .25rem;
 }
