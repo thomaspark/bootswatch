@@ -330,14 +330,14 @@
   --bs-primary-border: light-dark(var(--bs-pink-300), var(--bs-pink-600));
   --bs-primary-focus-ring: color-mix(in oklch, var(--bs-pink-500) 50%, var(--bs-bg-body));
   --bs-primary-contrast: var(--bs-white);
-  --bs-accent-base: var(--bs-indigo-500);
-  --bs-accent-fg: light-dark(var(--bs-indigo-600), color-mix(in oklch, var(--bs-indigo-400), var(--bs-indigo-300)));
-  --bs-accent-fg-emphasis: light-dark(var(--bs-indigo-800), var(--bs-indigo-300));
-  --bs-accent-bg: var(--bs-indigo-500);
-  --bs-accent-bg-subtle: light-dark(var(--bs-indigo-100), var(--bs-indigo-900));
-  --bs-accent-bg-muted: light-dark(var(--bs-indigo-200), var(--bs-indigo-800));
-  --bs-accent-border: light-dark(var(--bs-indigo-300), var(--bs-indigo-600));
-  --bs-accent-focus-ring: light-dark(color-mix(in oklch, var(--bs-indigo-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-indigo-500) 75%, var(--bs-bg-body)));
+  --bs-accent-base: var(--bs-purple-500);
+  --bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  --bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+  --bs-accent-bg: var(--bs-purple-500);
+  --bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+  --bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+  --bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+  --bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
   --bs-accent-contrast: var(--bs-white);
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-200));
@@ -13452,7 +13452,7 @@
     text-decoration-color: var(--bs-underline-color);
   }
   .underline-accent {
-    --bs-underline-color: light-dark(var(--bs-indigo-600), color-mix(in oklch, var(--bs-indigo-400), var(--bs-indigo-300)));
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
     text-decoration-color: var(--bs-underline-color);
   }
   .underline-success {
@@ -19515,5 +19515,9 @@
   }
   .table {
     font-variant-numeric: tabular-nums;
+  }
+  .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
 }

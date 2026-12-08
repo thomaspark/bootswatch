@@ -96,13 +96,13 @@ $color-scheme: dark !default;
   // Indicators
 
   .alert {
-    color: var(--white);
+    color: var(--theme-contrast, var(--white));
     background-color: var(--theme-bg, var(--primary-bg));
     box-shadow: 0 0 2rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 8rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent);
 
     a,
     .alert-link {
-      color: var(--white);
+      color: inherit;
     }
   }
 
@@ -141,5 +141,12 @@ $color-scheme: dark !default;
 
   .table {
     font-variant-numeric: tabular-nums;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

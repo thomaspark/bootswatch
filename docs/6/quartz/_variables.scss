@@ -39,6 +39,17 @@
   ) !default,
 
   $theme-colors: (
+    "accent": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-200)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
     "primary": (
       "base": var(--pink-500),
       "fg": light-dark(var(--pink-600), var(--pink-200)),
