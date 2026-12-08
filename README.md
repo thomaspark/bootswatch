@@ -17,6 +17,19 @@
   <a href="https://blog.bootswatch.com/">Blog</a>
 </p>
 
+## Bootstrap 6
+
+This branch is Bootswatch for [Bootstrap 6](https://v6.getbootstrap.com/),
+currently `6.0.0-alpha.2`. All 27 themes have been rebuilt on Bootstrap 6's Sass
+modules and design tokens, with light and dark color modes, and refreshed along
+the way with cleaner colors, better contrast and a few new typefaces. As a
+pre-release it is published under the `next` tag, and details may still change
+as Bootstrap 6 does.
+
+Looking for Bootstrap 5? See the
+[`v5` branch](https://github.com/thomaspark/bootswatch/tree/v5) and
+[bootswatch.com/5](https://bootswatch.com/5/).
+
 ## Usage
 
 There are a few different ways you can integrate Bootswatch into your project.
@@ -25,11 +38,16 @@ There are a few different ways you can integrate Bootswatch into your project.
 
 Download the `bootstrap.min.css` file associated with a theme and replace
 Bootstrap's default stylesheet. You must still include Bootstrap's JavaScript
-file to have functional dropdowns, modals, etc.
+file to have functional menus, dialogs, etc.
 
 ### Via CDN
 
 You can use the themes via CDN at [jsDelivr](https://www.jsdelivr.com/package/npm/bootswatch).
+While Bootstrap 6 is in pre-release, use the `next` tag or an exact version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@next/dist/[theme]/bootstrap.min.css">
+```
 
 ### Via Sass
 
@@ -71,18 +89,17 @@ Each theme takes two options of its own: `$web-font-path`, which can be set to
 when the page doesn't set `data-bs-theme` (`light` or `dark` depending on the
 theme; set it to `light dark` to follow the system).
 
-> **Bootstrap 6 support is in progress.** Only themes that have been ported
-> can be used this way so far. See `PORTED` in `Gruntfile.js` for the list.
-
 ### Via npm
 
-You can install as a package with the command `npm install bootswatch`.
+You can install as a package with the command `npm install bootswatch@next`.
+(Plain `npm install bootswatch` installs the latest Bootstrap 5 release until
+Bootstrap 6 is stable.)
 
 #### React Users (`create-react-app`, or similar bundler)
 
 Modern JavaScript bundlers (webpack, parcel, rollup) support `import`ing CSS from JS files. This can make it easier to deploy various 1st and 3rd party assets predictably. Note: _There are tradeoffs to the following method, research your tooling before deploying to production._
 
-Before continuing, ensure you've run `npm install bootswatch` in your local project folder. (Use either `npm` or `yarn`.)
+Before continuing, ensure you've run `npm install bootswatch@next` in your local project folder. (Use either `npm` or `yarn`.)
 
 Add the following `import` to your top-level `index.js` (or `App.js`) file. Add it **before** any other `.css` imports.
 
@@ -170,6 +187,6 @@ Thomas Park
 
 ## Copyright and License
 
-Copyright 2014-2023 Thomas Park
+Copyright 2014-2026 Thomas Park
 
 Code released under the [MIT License](LICENSE).
