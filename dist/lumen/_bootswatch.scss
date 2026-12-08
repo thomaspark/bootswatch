@@ -30,30 +30,32 @@ $color-scheme: light !default;
   .navbar {
     border-color: color-mix(in srgb, var(--black) 10%, var(--bg, var(--bg-body)));
     border-style: solid;
-    border-width: 0 1px 4px;
+    border-width: 0 1px 3px;
   }
 
   // Buttons
 
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-size: .875em;
     text-transform: uppercase;
+    letter-spacing: .04em;
   }
 
   .btn-solid {
     border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg));
     border-style: solid;
-    border-width: 0 1px 4px;
+    border-width: 0 1px 3px;
 
     &:not(.disabled):hover {
       margin-top: 1px;
       background-color: var(--theme-bg);
       border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg));
-      border-bottom-width: 3px;
+      border-bottom-width: 2px;
     }
 
     &:not(.disabled):active {
       margin-top: 2px;
-      border-bottom-width: 2px;
+      border-bottom-width: 1px;
     }
   }
 
@@ -73,7 +75,7 @@ $color-scheme: light !default;
   // Forms
 
   .form-control {
-    box-shadow: inset 0 2px 0 rgb(0 0 0 / 7.5%);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 5%);
   }
 
   // Navs
@@ -96,18 +98,12 @@ $color-scheme: light !default;
     }
   }
 
-  .menu {
-    border-color: var(--border-color);
-    border-style: solid;
-    border-width: 1px 1px 4px;
-  }
-
   .breadcrumb {
     --breadcrumb-padding-y: .375rem;
     --breadcrumb-padding-x: .75rem;
     border-color: var(--border-color);
     border-style: solid;
-    border-width: 0 1px 4px;
+    border-width: 0 1px 3px;
   }
 
   .pagination {
@@ -117,25 +113,25 @@ $color-scheme: light !default;
       font-weight: var(--font-weight-bold);
       text-transform: uppercase;
       border-style: solid;
-      border-width: 0 1px 4px;
+      border-width: 0 1px 3px;
 
       &:hover,
       &:focus {
         top: 1px;
         text-decoration: none;
-        border-bottom-width: 3px;
+        border-bottom-width: 2px;
       }
 
       &:active {
         top: 2px;
-        border-bottom-width: 2px;
+        border-bottom-width: 1px;
       }
     }
 
     .disabled > .page-link,
     .page-link.disabled {
       top: 0;
-      border-bottom-width: 4px;
+      border-bottom-width: 3px;
     }
   }
 
@@ -146,7 +142,7 @@ $color-scheme: light !default;
     background-color: var(--theme-bg, var(--alert-bg));
     border-color: color-mix(in srgb, var(--black) 10%, var(--theme-bg, var(--alert-bg)));
     border-style: solid;
-    border-width: 0 1px 4px;
+    border-width: 0 1px 3px;
 
     a,
     .alert-link {
@@ -156,17 +152,21 @@ $color-scheme: light !default;
     }
   }
 
-  // Containers
+  // Headings
 
-  .card,
-  .dialog,
-  .popover,
-  .toast {
-    border-style: solid;
-    border-width: 1px 1px 4px;
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
   }
 
-  .list-group-item:last-child {
-    border-bottom-width: 4px;
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

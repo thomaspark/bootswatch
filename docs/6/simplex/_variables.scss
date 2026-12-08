@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #ddd,
-    --gray-300: #ccc,
+    --gray-025: #fbfbfb,
+    --gray-050: #f7f7f7,
+    --gray-100: #f2f2f2,
+    --gray-200: #e5e5e5,
+    --gray-300: #d4d4d4,
     --gray-400: #bbb,
-    --gray-500: #adb5bd,
+    --gray-500: #a4a4a4,
     --gray-600: #777,
     --gray-700: #444,
-    --gray-800: #373a3c,
-    --gray-900: #212529,
+    --gray-800: #383838,
+    --gray-900: #242424,
+    --gray-950: #181818,
+    --gray-975: #0f0f0f,
   ) !default,
 
   $theme-colors: (
@@ -114,19 +118,21 @@
 
   $root-tokens: (
     --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --heading-font-weight: var(--font-weight-semibold),
+    --btn-input-font-weight: var(--font-weight-semibold),
   ) !default,
 
   // Menus
 
   $menu-tokens: (
-    --menu-item-hover-color: var(--white),
-    --menu-item-hover-bg: var(--primary-bg),
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default,
 
   // Navs
 
   $nav-tokens: (
-    --nav-link-padding-y: .9rem,
+    --nav-link-padding-y: .625rem,
     --nav-link-disabled-color: var(--gray-400),
   ) !default,
 
@@ -138,9 +144,9 @@
 
   $pagination-tokens: (
     --pagination-border-color: light-dark(#eee, var(--gray-700)),
-    --pagination-hover-color: var(--white),
-    --pagination-hover-bg: var(--primary-bg),
-    --pagination-hover-border-color: var(--primary-bg),
+    --pagination-hover-color: var(--primary-fg-emphasis),
+    --pagination-hover-bg: var(--primary-bg-subtle),
+    --pagination-hover-border-color: light-dark(#eee, var(--gray-700)),
     --pagination-disabled-color: var(--gray-400),
     --pagination-disabled-border-color: light-dark(#eee, var(--gray-700)),
   ) !default,
@@ -169,5 +175,12 @@
   $list-group-tokens: (
     --list-group-border-color: light-dark(#eee, var(--gray-700)),
     --list-group-disabled-bg: light-dark(#eee, var(--gray-700)),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default
 );

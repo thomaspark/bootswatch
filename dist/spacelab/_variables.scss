@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #eee,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #999,
-    --gray-600: #777,
-    --gray-700: #495057,
-    --gray-800: #333,
-    --gray-900: #2d2d2d,
+    --gray-025: #f9fbfe,
+    --gray-050: #f5f7f9,
+    --gray-100: #f0f2f4,
+    --gray-200: #eceef1,
+    --gray-300: #d7dbe0,
+    --gray-400: #c1c4c9,
+    --gray-500: #a0a5ab,
+    --gray-600: #767b81,
+    --gray-700: #51565b,
+    --gray-800: #35383c,
+    --gray-900: #212428,
+    --gray-950: #16191c,
+    --gray-975: #0d1013,
   ) !default,
 
   $theme-colors: (
@@ -107,7 +111,7 @@
   // Body
 
   $theme-fgs: (
-    "body": light-dark(var(--gray-600), var(--gray-300)),
+    "body": light-dark(var(--gray-700), var(--gray-300)),
   ) !default,
 
   // Fonts and links
@@ -115,14 +119,29 @@
   $root-tokens: (
     --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
     --heading-color: light-dark(var(--gray-900), var(--gray-050)),
-    --link-color: var(--info-base),
+    --link-color: light-dark(var(--cyan-600), var(--cyan-400)),
+    --heading-font-weight: var(--font-weight-semibold),
   ) !default,
 
   // Navbar
 
   $navbar-tokens: (
-    --navbar-hover-color: var(--info-base),
-    --navbar-active-color: var(--info-base),
-    --navbar-brand-hover-color: var(--info-base),
+    --navbar-hover-color: light-dark(var(--cyan-600), var(--cyan-400)),
+    --navbar-active-color: light-dark(var(--cyan-600), var(--cyan-400)),
+    --navbar-brand-hover-color: light-dark(var(--cyan-600), var(--cyan-400)),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default
 );

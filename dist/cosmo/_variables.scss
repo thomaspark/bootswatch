@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #e9ecef,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #adb5bd,
-    --gray-600: #868e96,
-    --gray-700: #495057,
-    --gray-800: #373a3c,
-    --gray-900: #212529,
+    --gray-025: #f9fbfe,
+    --gray-050: #f5f7f9,
+    --gray-100: #f0f2f4,
+    --gray-200: #e4e8ed,
+    --gray-300: #d7dbe0,
+    --gray-400: #c0c5c9,
+    --gray-500: #a0a5ab,
+    --gray-600: #767b80,
+    --gray-700: #51565b,
+    --gray-800: #35383c,
+    --gray-900: #212428,
+    --gray-950: #16191c,
+    --gray-975: #0d1013,
   ) !default,
 
   // Options
@@ -128,11 +132,13 @@
   // Fonts
 
   $root-tokens: (
-    --body-font-family: "'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --body-font-family: "'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --btn-input-font-weight: var(--font-weight-semibold),
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
   ) !default,
 
   $type-tokens: (
-    --heading-font-weight: var(--font-weight-normal),
+    --heading-font-weight: var(--font-weight-semibold),
   ) !default,
 
   // Navbar
@@ -153,5 +159,19 @@
     --progress-height: .5rem,
     --progress-font-size: 8px,
     --progress-box-shadow: none,
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default
 );

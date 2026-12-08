@@ -6,7 +6,7 @@
  * Based on Bootstrap
 */
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap");
 /*!
   * Bootstrap  v6.0.0-alpha.2 (https://getbootstrap.com/)
   * Copyright 2011-2026 The Bootstrap Authors
@@ -196,19 +196,19 @@
   --bs-brown-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.12 54deg));
   --bs-brown-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.12 54deg));
   --bs-brown-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.12 54deg));
-  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, #adb5bd);
-  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, #adb5bd);
-  --bs-gray-100: #f8f9fa;
-  --bs-gray-200: #e9ecef;
-  --bs-gray-300: #dee2e6;
-  --bs-gray-400: #ced4da;
-  --bs-gray-500: #adb5bd;
-  --bs-gray-600: #868e96;
-  --bs-gray-700: #495057;
-  --bs-gray-800: #373a3c;
-  --bs-gray-900: #212529;
-  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, #adb5bd);
-  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, #adb5bd);
+  --bs-gray-025: #f9fbfe;
+  --bs-gray-050: #f5f7f9;
+  --bs-gray-100: #f0f2f4;
+  --bs-gray-200: #e4e8ed;
+  --bs-gray-300: #d7dbe0;
+  --bs-gray-400: #c0c5c9;
+  --bs-gray-500: #a0a5ab;
+  --bs-gray-600: #767b80;
+  --bs-gray-700: #51565b;
+  --bs-gray-800: #35383c;
+  --bs-gray-900: #212428;
+  --bs-gray-950: #16191c;
+  --bs-gray-975: #0d1013;
   --bs-pewter-025: color-mix(in oklch, var(--bs-white) 94%, oklch(65% 0.01 290deg));
   --bs-pewter-050: color-mix(in oklch, var(--bs-white) 90%, oklch(65% 0.01 290deg));
   --bs-pewter-100: color-mix(in oklch, var(--bs-white) 80%, oklch(65% 0.01 290deg));
@@ -230,13 +230,13 @@
   --bs-black: #000;
   --bs-white: #fff;
   --bs-gradient: linear-gradient(180deg, color-mix(var(--bs-white) 15%, transparent), color-mix(var(--bs-white) 0%, transparent));
-  --bs-body-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --bs-body-font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   --bs-body-font-size: 1rem;
   --bs-body-font-weight: var(--bs-font-weight-normal);
   --bs-body-line-height: 1.5;
   --bs-heading-color: inherit;
   --bs-hr-border-color: var(--bs-border-color);
-  --bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
+  --bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
   --bs-link-decoration: underline;
   --bs-link-underline-offset: 0.2em;
   --bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, #000);
@@ -271,7 +271,7 @@
   --bs-btn-input-padding-y: 0.375rem;
   --bs-btn-input-padding-x: 0.75rem;
   --bs-btn-input-font-size: var(--bs-body-font-size);
-  --bs-btn-input-font-weight: var(--bs-font-weight-normal);
+  --bs-btn-input-font-weight: var(--bs-font-weight-semibold);
   --bs-btn-input-line-height: var(--bs-body-line-height);
   --bs-btn-input-border-radius: var(--bs-radius-5);
   --bs-btn-input-xs-gap: var(--bs-spacer-1);
@@ -496,7 +496,7 @@
   --bs-legend-margin-bottom: var(--bs-spacer-2);
   --bs-legend-font-size: 1.5rem;
   --bs-list-padding-x: var(--bs-spacer-7);
-  --bs-heading-font-weight: var(--bs-font-weight-normal);
+  --bs-heading-font-weight: var(--bs-font-weight-semibold);
 }
 
 @layer reboot {
@@ -3802,9 +3802,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -3900,9 +3900,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -7711,8 +7711,8 @@
     --bs-menu-divider-margin-y: 0.125rem;
     --bs-menu-divider-margin-x: 0.25rem;
     --bs-menu-item-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-bg: var(--bs-bg-1);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
     --bs-menu-item-focus-color: light-dark(var(--bs-white), var(--bs-gray-900));
     --bs-menu-item-focus-bg: light-dark(var(--bs-gray-700), var(--bs-gray-200));
     --bs-menu-item-active-color: var(--bs-primary-contrast);
@@ -19122,5 +19122,16 @@
   }
   .progress-bar {
     line-height: 8px;
+  }
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -0.015em;
+  }
+  .alert {
+    border-inline-start: 0.25rem solid var(--bs-theme-bg, var(--bs-border-emphasized));
   }
 }

@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -25,12 +25,6 @@ $color-scheme: light !default;
 }
 
 @layer custom {
-  // Navbar
-
-  .navbar {
-    font-weight: var(--font-weight-light);
-  }
-
   // Buttons
 
   .btn-solid {
@@ -59,10 +53,6 @@ $color-scheme: light !default;
 
   // Navs
 
-  .menu-item {
-    font-weight: var(--font-weight-light);
-  }
-
   .nav-pills {
     .nav-link.active {
       border: 1px solid color-mix(in srgb, var(--black) 10%, var(--nav-pills-link-active-bg));
@@ -73,19 +63,15 @@ $color-scheme: light !default;
     --breadcrumb-padding-y: .375rem;
     --breadcrumb-padding-x: .75rem;
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-light);
     text-transform: uppercase;
     border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
-    border-radius: 3px;
   }
 
   .pagination {
-    font-weight: var(--font-weight-light);
 
     .page-link {
       margin-right: .1em;
       margin-left: .1em;
-      border-radius: 3px;
 
       &:hover,
       &:focus {
@@ -98,7 +84,6 @@ $color-scheme: light !default;
 
   .alert {
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-light);
 
     .alert-link {
       font-weight: var(--font-weight-normal);
@@ -110,6 +95,16 @@ $color-scheme: light !default;
 
   .list-group {
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-light);
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
   }
 }

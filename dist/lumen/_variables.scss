@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
+    --gray-025: #fafbfc,
+    --gray-050: #f6f7f8,
     --gray-100: #f6f6f6,
     --gray-200: #f0f0f0,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #adb5bd,
-    --gray-600: #999,
-    --gray-700: #555,
-    --gray-800: #333,
-    --gray-900: #222,
+    --gray-300: #d9dbdd,
+    --gray-400: #c3c4c6,
+    --gray-500: #a3a5a7,
+    --gray-600: #797a7c,
+    --gray-700: #545557,
+    --gray-800: #373839,
+    --gray-900: #232425,
+    --gray-950: #17181a,
+    --gray-975: #0e0f11,
   ) !default,
 
   $theme-colors: (
@@ -108,6 +112,7 @@
 
   $root-tokens: (
     --body-font-family: "'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --link-color: light-dark(var(--blue-600), var(--cyan-400)),
   ) !default,
 
   // Buttons
@@ -120,7 +125,9 @@
 
   $menu-tokens: (
     --menu-item-color: var(--fg-2),
-    --menu-box-shadow: none,
+    --menu-box-shadow: var(--box-shadow),
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default,
 
   // Navs
@@ -145,5 +152,17 @@
 
   $breadcrumb-tokens: (
     --breadcrumb-bg: var(--bg-1),
+  ) !default,
+
+  // Cards
+
+  $card-tokens: (
+    --card-box-shadow: var(--box-shadow-sm),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
   ) !default
 );

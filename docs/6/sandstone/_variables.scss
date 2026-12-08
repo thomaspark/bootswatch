@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
+    --gray-025: #fdfbf7,
+    --gray-050: #f9f6f2,
+    --gray-100: #f4f1ed,
     --gray-200: #f8f5f0,
     --gray-300: #dfd7ca,
-    --gray-400: #ced4da,
+    --gray-400: #c8c4bc,
     --gray-500: #98978b,
     --gray-600: #8e8c84,
-    --gray-700: #495057,
+    --gray-700: #59554c,
     --gray-800: #3e3f3a,
-    --gray-900: #212529,
+    --gray-900: #27241e,
+    --gray-950: #1b1812,
+    --gray-975: #120f09,
   ) !default,
 
   $theme-colors: (
@@ -114,11 +118,11 @@
 
   $root-tokens: (
     --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
-    --link-color: light-dark(var(--green-600), var(--green-400)),
+    --link-color: light-dark(var(--green-700), var(--green-400)),
   ) !default,
 
   $type-tokens: (
-    --heading-font-weight: var(--font-weight-normal),
+    --heading-font-weight: var(--font-weight-medium),
   ) !default,
 
   // Menus
@@ -214,5 +218,12 @@
 
   $breadcrumb-tokens: (
     --breadcrumb-bg: light-dark(var(--gray-200), var(--gray-800)),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default
 );

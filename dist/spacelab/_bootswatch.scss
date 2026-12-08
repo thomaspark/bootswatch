@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -30,22 +30,20 @@ $color-scheme: light !default;
   .navbar {
     .nav-link,
     .navbar-brand {
-      text-shadow: -1px -1px 0 rgb(0 0 0 / 5%);
       transition: color ease-in-out .2s;
     }
 
     &[class*="bg-"] {
-      background-image: linear-gradient(color-mix(in srgb, var(--white) 24%, transparent), transparent 50%, color-mix(in srgb, var(--black) 8%, transparent));
-      border: 1px solid color-mix(in srgb, var(--black) 20%, var(--bg, transparent));
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 70%);
+      border: 1px solid color-mix(in srgb, var(--black) 12%, var(--bg, transparent));
     }
   }
 
   // Buttons
 
   .btn-solid {
-    text-shadow: -1px -1px 0 rgb(0 0 0 / 10%);
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 24%, transparent), transparent 50%, color-mix(in srgb, var(--black) 8%, transparent));
-    border-color: color-mix(in srgb, var(--black) 20%, var(--btn-bg));
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 70%);
+    border-color: color-mix(in srgb, var(--black) 12%, var(--btn-bg));
   }
 
   // Containers
@@ -60,5 +58,23 @@ $color-scheme: light !default;
     h6 {
       color: inherit;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

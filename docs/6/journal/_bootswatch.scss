@@ -50,4 +50,28 @@ $color-scheme: light !default;
       text-decoration: none;
     }
   }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.01em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
+  }
+
+  // Buttons
+
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    letter-spacing: .01em;
+  }
 }

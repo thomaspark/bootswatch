@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -34,7 +34,6 @@ $color-scheme: light !default;
   // Buttons
 
   .btn-solid {
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 6%, transparent), transparent 6%, color-mix(in srgb, var(--black) 6%, transparent));
     border-color: color-mix(in srgb, var(--black) 13%, var(--btn-bg));
   }
 
@@ -50,5 +49,23 @@ $color-scheme: light !default;
     a:hover {
       text-decoration: none;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

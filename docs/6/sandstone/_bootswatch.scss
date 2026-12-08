@@ -39,6 +39,7 @@ $color-scheme: light !default;
     font-weight: var(--font-weight-medium);
     line-height: 22px;
     text-transform: uppercase;
+    letter-spacing: .03em;
   }
 
   // Navs
@@ -92,5 +93,23 @@ $color-scheme: light !default;
       color: inherit;
       text-decoration: underline;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

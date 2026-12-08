@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #eee,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #aaa,
-    --gray-600: #777,
-    --gray-700: #495057,
-    --gray-800: #333,
-    --gray-900: #222,
+    --gray-025: #fdfbf9,
+    --gray-050: #f8f6f4,
+    --gray-100: #f3f1ef,
+    --gray-200: #ebe7e3,
+    --gray-300: #dedad6,
+    --gray-400: #c7c3bf,
+    --gray-500: #a8a49f,
+    --gray-600: #7e7975,
+    --gray-700: #595450,
+    --gray-800: #3a3734,
+    --gray-900: #262320,
+    --gray-950: #1a1815,
+    --gray-975: #110f0c,
   ) !default,
 
   $theme-colors: (
@@ -89,7 +93,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "danger": (
       "base": var(--red-500),
@@ -116,6 +120,8 @@
 
   $root-tokens: (
     --btn-input-padding-x: 1rem,
+    --link-color: light-dark(var(--blue-700), var(--blue-400)),
+    --link-hover-color: light-dark(var(--blue-800), var(--blue-300)),
   ) !default,
 
   $button-tokens: (
@@ -132,8 +138,23 @@
   // Pagination
 
   $pagination-tokens: (
-    --pagination-hover-color: var(--white),
-    --pagination-hover-bg: var(--primary-bg),
-    --pagination-hover-border-color: var(--primary-bg),
+    --pagination-hover-color: var(--primary-fg-emphasis),
+    --pagination-hover-bg: var(--primary-bg-subtle),
+    --pagination-hover-border-color: var(--border-color),
+    --pagination-color: var(--fg-1),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default
 );
