@@ -10,7 +10,7 @@
   //
 
   $blue:   #158cba !default,
-  $indigo: #6610f2 !default,
+  $indigo: #6f5bd0 !default,
   $purple: #6f42c1 !default,
   $pink:   #e83e8c !default,
   $red:    #ff4136 !default,
@@ -66,7 +66,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": var(--green-500),
+      "bg": color-mix(in oklab, var(--green-500), var(--black) 5%),
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -82,13 +82,13 @@
       "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
       "border": light-dark(var(--cyan-300), var(--cyan-600)),
       "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "warning": (
       "base": var(--yellow-500),
       "fg": light-dark(var(--yellow-600), var(--yellow-400)),
       "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
-      "bg": var(--yellow-500),
+      "bg": color-mix(in oklab, var(--yellow-500), var(--black) 9%),
       "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),

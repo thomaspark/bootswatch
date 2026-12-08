@@ -332,19 +332,19 @@
   --bs-primary-border: light-dark(var(--bs-orange-300), var(--bs-orange-600));
   --bs-primary-focus-ring: color-mix(in oklch, var(--bs-orange-500) 50%, var(--bs-bg-body));
   --bs-primary-contrast: var(--bs-white);
-  --bs-accent-base: var(--bs-indigo-500);
-  --bs-accent-fg: light-dark(var(--bs-indigo-600), color-mix(in oklch, var(--bs-indigo-400), var(--bs-indigo-300)));
-  --bs-accent-fg-emphasis: light-dark(var(--bs-indigo-800), var(--bs-indigo-300));
-  --bs-accent-bg: var(--bs-indigo-500);
-  --bs-accent-bg-subtle: light-dark(var(--bs-indigo-100), var(--bs-indigo-900));
-  --bs-accent-bg-muted: light-dark(var(--bs-indigo-200), var(--bs-indigo-800));
-  --bs-accent-border: light-dark(var(--bs-indigo-300), var(--bs-indigo-600));
-  --bs-accent-focus-ring: light-dark(color-mix(in oklch, var(--bs-indigo-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-indigo-500) 75%, var(--bs-bg-body)));
+  --bs-accent-base: var(--bs-blue-500);
+  --bs-accent-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400));
+  --bs-accent-fg-emphasis: light-dark(var(--bs-blue-800), var(--bs-blue-200));
+  --bs-accent-bg: color-mix(in oklab, var(--bs-blue-500), var(--bs-black) 2%);
+  --bs-accent-bg-subtle: light-dark(var(--bs-blue-100), var(--bs-blue-900));
+  --bs-accent-bg-muted: light-dark(var(--bs-blue-200), var(--bs-blue-800));
+  --bs-accent-border: light-dark(var(--bs-blue-300), var(--bs-blue-600));
+  --bs-accent-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
   --bs-accent-contrast: var(--bs-white);
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
   --bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
-  --bs-success-bg: var(--bs-green-500);
+  --bs-success-bg: color-mix(in oklab, var(--bs-green-500), var(--bs-black) 8%);
   --bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
@@ -376,7 +376,7 @@
   --bs-info-bg-muted: light-dark(var(--bs-cyan-200), var(--bs-cyan-800));
   --bs-info-border: light-dark(var(--bs-cyan-300), var(--bs-cyan-600));
   --bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
-  --bs-info-contrast: var(--bs-white);
+  --bs-info-contrast: var(--bs-gray-900);
   --bs-inverse-base: var(--bs-gray-900);
   --bs-inverse-fg: light-dark(var(--bs-gray-900), var(--bs-gray-200));
   --bs-inverse-fg-emphasis: light-dark(var(--bs-gray-975), var(--bs-white));
@@ -13453,7 +13453,7 @@
     text-decoration-color: var(--bs-underline-color);
   }
   .underline-accent {
-    --bs-underline-color: light-dark(var(--bs-indigo-600), color-mix(in oklch, var(--bs-indigo-400), var(--bs-indigo-300)));
+    --bs-underline-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
     text-decoration-color: var(--bs-underline-color);
   }
   .underline-success {
@@ -19438,6 +19438,7 @@
   }
   .table {
     font-size: var(--bs-font-size-sm);
+    font-variant-numeric: tabular-nums;
   }
   label,
   .form-label,
@@ -19477,5 +19478,13 @@
   .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 }

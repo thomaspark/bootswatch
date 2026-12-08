@@ -27,19 +27,19 @@
   --bs-blue-900: color-mix(in oklch, var(--bs-black) 64%, #b58900);
   --bs-blue-950: color-mix(in oklch, var(--bs-black) 70%, #b58900);
   --bs-blue-975: color-mix(in oklch, var(--bs-black) 76%, #b58900);
-  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #6610f2);
-  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #6610f2);
-  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #6610f2);
-  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #6610f2);
-  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #6610f2);
-  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #6610f2);
-  --bs-indigo-500: #6610f2;
-  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #6610f2);
-  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #6610f2);
-  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #6610f2);
-  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #6610f2);
-  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #6610f2);
-  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #6610f2);
+  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #6c71c4);
+  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #6c71c4);
+  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #6c71c4);
+  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #6c71c4);
+  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #6c71c4);
+  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #6c71c4);
+  --bs-indigo-500: #6c71c4;
+  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #6c71c4);
+  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #6c71c4);
+  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #6c71c4);
+  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #6c71c4);
+  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #6c71c4);
+  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #6c71c4);
   --bs-violet-025: color-mix(in oklch, var(--bs-white) 94%, oklch(56% 0.24 300deg));
   --bs-violet-050: color-mix(in oklch, var(--bs-white) 90%, oklch(56% 0.24 300deg));
   --bs-violet-100: color-mix(in oklch, var(--bs-white) 80%, oklch(56% 0.24 300deg));
@@ -19458,5 +19458,16 @@
   .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

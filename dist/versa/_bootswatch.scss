@@ -32,6 +32,7 @@ $color-scheme: light !default;
 
   .table {
     font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   th {
@@ -159,5 +160,16 @@ $color-scheme: light !default;
 
   .vr {
     background-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 }

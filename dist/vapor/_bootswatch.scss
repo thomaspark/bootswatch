@@ -127,4 +127,19 @@ $color-scheme: dark !default;
   .card[class*="border-"] {
     box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
   }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  .table {
+    font-variant-numeric: tabular-nums;
+  }
 }

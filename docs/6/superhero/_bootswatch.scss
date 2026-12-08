@@ -35,6 +35,7 @@ $color-scheme: dark !default;
 
   .table {
     font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   // Forms
@@ -94,5 +95,16 @@ $color-scheme: dark !default;
   .nav-pills-vertical {
     --nav-pills-border-radius: var(--radius-7);
     --nav-pills-link-border-radius: var(--radius-5);
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 }

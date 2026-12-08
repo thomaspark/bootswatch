@@ -27,19 +27,19 @@
   --bs-blue-900: color-mix(in oklch, var(--bs-black) 64%, #eb6864);
   --bs-blue-950: color-mix(in oklch, var(--bs-black) 70%, #eb6864);
   --bs-blue-975: color-mix(in oklch, var(--bs-black) 76%, #eb6864);
-  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #6610f2);
-  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #6610f2);
-  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #6610f2);
-  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #6610f2);
-  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #6610f2);
-  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #6610f2);
-  --bs-indigo-500: #6610f2;
-  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #6610f2);
-  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #6610f2);
-  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #6610f2);
-  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #6610f2);
-  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #6610f2);
-  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #6610f2);
+  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #2a9d8f);
+  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #2a9d8f);
+  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #2a9d8f);
+  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #2a9d8f);
+  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #2a9d8f);
+  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #2a9d8f);
+  --bs-indigo-500: #2a9d8f;
+  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #2a9d8f);
+  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #2a9d8f);
+  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #2a9d8f);
+  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #2a9d8f);
+  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #2a9d8f);
+  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #2a9d8f);
   --bs-violet-025: color-mix(in oklch, var(--bs-white) 94%, oklch(56% 0.24 300deg));
   --bs-violet-050: color-mix(in oklch, var(--bs-white) 90%, oklch(56% 0.24 300deg));
   --bs-violet-100: color-mix(in oklch, var(--bs-white) 80%, oklch(56% 0.24 300deg));
@@ -343,7 +343,7 @@
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
   --bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
-  --bs-success-bg: var(--bs-green-500);
+  --bs-success-bg: color-mix(in oklab, var(--bs-green-500), var(--bs-black) 4%);
   --bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
@@ -352,7 +352,7 @@
   --bs-danger-base: var(--bs-red-500);
   --bs-danger-fg: light-dark(var(--bs-red-600), var(--bs-red-400));
   --bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
-  --bs-danger-bg: var(--bs-red-500);
+  --bs-danger-bg: color-mix(in oklab, var(--bs-red-500), var(--bs-black) 4%);
   --bs-danger-bg-subtle: light-dark(var(--bs-red-100), var(--bs-red-900));
   --bs-danger-bg-muted: light-dark(var(--bs-red-200), var(--bs-red-800));
   --bs-danger-border: light-dark(var(--bs-red-300), var(--bs-red-600));
@@ -388,7 +388,7 @@
   --bs-secondary-base: var(--bs-gray-500);
   --bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
   --bs-secondary-fg-emphasis: light-dark(var(--bs-gray-800), var(--bs-gray-200));
-  --bs-secondary-bg: var(--bs-gray-500);
+  --bs-secondary-bg: var(--bs-gray-600);
   --bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
   --bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
   --bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
@@ -19462,5 +19462,16 @@
   }
   :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
     letter-spacing: 0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

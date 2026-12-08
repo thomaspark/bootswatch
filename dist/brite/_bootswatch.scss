@@ -26,6 +26,7 @@ $color-scheme: light !default;
   // Tables
 
   .table {
+    font-variant-numeric: tabular-nums;
     border: 2px solid var(--border-color);
   }
 
@@ -186,5 +187,16 @@ $color-scheme: light !default;
   .vr {
     width: 2px;
     background-color: var(--border-color);
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 }

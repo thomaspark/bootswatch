@@ -90,6 +90,7 @@ $color-scheme: light !default;
   h5,
   h6 {
     text-transform: uppercase;
+    text-wrap: balance;
     letter-spacing: .12em;
   }
 
@@ -186,5 +187,11 @@ $color-scheme: light !default;
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
   th {
     letter-spacing: .08em;
+  }
+
+  // Typography
+
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

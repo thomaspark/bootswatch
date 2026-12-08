@@ -348,7 +348,7 @@
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
   --bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
-  --bs-success-contrast: var(--bs-white);
+  --bs-success-contrast: var(--bs-gray-900);
   --bs-danger-base: var(--bs-red-500);
   --bs-danger-fg: light-dark(var(--bs-red-600), var(--bs-red-400));
   --bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
@@ -366,11 +366,11 @@
   --bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
   --bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
   --bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
-  --bs-warning-contrast: var(--bs-white);
+  --bs-warning-contrast: var(--bs-gray-900);
   --bs-info-base: var(--bs-blue-500);
   --bs-info-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400));
   --bs-info-fg-emphasis: light-dark(var(--bs-blue-800), var(--bs-blue-200));
-  --bs-info-bg: var(--bs-blue-500);
+  --bs-info-bg: color-mix(in oklab, var(--bs-blue-500), var(--bs-black) 4%);
   --bs-info-bg-subtle: light-dark(var(--bs-blue-100), var(--bs-blue-900));
   --bs-info-bg-muted: light-dark(var(--bs-blue-200), var(--bs-blue-800));
   --bs-info-border: light-dark(var(--bs-blue-300), var(--bs-blue-600));
@@ -19508,5 +19508,16 @@
   .card[class*=theme-],
   .card[class*=border-] {
     box-shadow: 0 0 2px color-mix(in srgb, var(--bs-theme-bg, var(--bs-primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--bs-theme-bg, var(--bs-primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--bs-theme-bg, var(--bs-primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--bs-theme-bg, var(--bs-primary-bg)) 10%, transparent);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

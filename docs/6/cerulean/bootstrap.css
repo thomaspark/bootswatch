@@ -26,19 +26,19 @@
   --bs-blue-900: color-mix(in oklch, var(--bs-black) 64%, #033c73);
   --bs-blue-950: color-mix(in oklch, var(--bs-black) 70%, #033c73);
   --bs-blue-975: color-mix(in oklch, var(--bs-black) 76%, #033c73);
-  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #6610f2);
-  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #6610f2);
-  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #6610f2);
-  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #6610f2);
-  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #6610f2);
-  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #6610f2);
-  --bs-indigo-500: #6610f2;
-  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #6610f2);
-  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #6610f2);
-  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #6610f2);
-  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #6610f2);
-  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #6610f2);
-  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #6610f2);
+  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, #4f63d2);
+  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, #4f63d2);
+  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, #4f63d2);
+  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, #4f63d2);
+  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, #4f63d2);
+  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, #4f63d2);
+  --bs-indigo-500: #4f63d2;
+  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, #4f63d2);
+  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, #4f63d2);
+  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, #4f63d2);
+  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, #4f63d2);
+  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, #4f63d2);
+  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, #4f63d2);
   --bs-violet-025: color-mix(in oklch, var(--bs-white) 94%, oklch(56% 0.24 300deg));
   --bs-violet-050: color-mix(in oklch, var(--bs-white) 90%, oklch(56% 0.24 300deg));
   --bs-violet-100: color-mix(in oklch, var(--bs-white) 80%, oklch(56% 0.24 300deg));
@@ -325,7 +325,7 @@
   --bs-primary-base: var(--bs-cyan-500);
   --bs-primary-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-primary-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
-  --bs-primary-bg: var(--bs-cyan-500);
+  --bs-primary-bg: color-mix(in oklab, var(--bs-cyan-500), var(--bs-black) 4%);
   --bs-primary-bg-subtle: light-dark(var(--bs-cyan-100), var(--bs-cyan-900));
   --bs-primary-bg-muted: light-dark(var(--bs-cyan-200), var(--bs-cyan-800));
   --bs-primary-border: light-dark(var(--bs-cyan-300), var(--bs-cyan-600));
@@ -343,7 +343,7 @@
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
   --bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
-  --bs-success-bg: var(--bs-green-500);
+  --bs-success-bg: color-mix(in oklab, var(--bs-green-500), var(--bs-black) 3%);
   --bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
@@ -19456,5 +19456,16 @@
   :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h5,
   :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h6 {
     color: var(--bs-white);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

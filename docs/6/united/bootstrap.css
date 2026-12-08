@@ -344,7 +344,7 @@
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
   --bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
-  --bs-success-bg: var(--bs-green-500);
+  --bs-success-bg: color-mix(in oklab, var(--bs-green-500), var(--bs-black) 5%);
   --bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
@@ -389,7 +389,7 @@
   --bs-secondary-base: var(--bs-gray-500);
   --bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
   --bs-secondary-fg-emphasis: light-dark(var(--bs-gray-800), var(--bs-gray-200));
-  --bs-secondary-bg: var(--bs-gray-500);
+  --bs-secondary-bg: var(--bs-gray-600);
   --bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
   --bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
   --bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
@@ -19444,5 +19444,16 @@
   .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

@@ -366,7 +366,7 @@
   --bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
   --bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
   --bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
-  --bs-warning-contrast: var(--bs-white);
+  --bs-warning-contrast: var(--bs-gray-900);
   --bs-info-base: var(--bs-cyan-500);
   --bs-info-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
@@ -19550,5 +19550,16 @@
   }
   .img-thumbnail {
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }

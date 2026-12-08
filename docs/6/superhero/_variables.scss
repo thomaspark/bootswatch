@@ -43,6 +43,17 @@
   $radius: .25rem !default,
 
   $theme-colors: (
+    "accent": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": color-mix(in oklab, var(--blue-500), var(--black) 2%),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
     "primary": (
       "base": var(--orange-500),
       "fg": light-dark(var(--orange-600), var(--orange-400)),
@@ -69,7 +80,7 @@
       "base": var(--green-500),
       "fg": light-dark(var(--green-600), var(--green-400)),
       "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
-      "bg": var(--green-500),
+      "bg": color-mix(in oklab, var(--green-500), var(--black) 8%),
       "bg-subtle": light-dark(var(--green-100), var(--green-900)),
       "bg-muted": light-dark(var(--green-200), var(--green-800)),
       "border": light-dark(var(--green-300), var(--green-600)),
@@ -85,7 +96,7 @@
       "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
       "border": light-dark(var(--cyan-300), var(--cyan-600)),
       "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "warning": (
       "base": var(--yellow-500),

@@ -10,7 +10,7 @@
   //
 
   $blue:   #007bff !default,
-  $indigo: #6610f2 !default,
+  $indigo: #2f6fb5 !default,
   $purple: #9b479f !default,
   $pink:   #e83e8c !default,
   $red:    #d9230f !default,
@@ -88,7 +88,7 @@
       "base": var(--orange-500),
       "fg": light-dark(var(--orange-600), var(--orange-400)),
       "fg-emphasis": light-dark(var(--orange-800), var(--orange-200)),
-      "bg": var(--orange-500),
+      "bg": color-mix(in oklab, var(--orange-500), var(--black) 2%),
       "bg-subtle": light-dark(var(--orange-100), var(--orange-900)),
       "bg-muted": light-dark(var(--orange-200), var(--orange-800)),
       "border": light-dark(var(--orange-300), var(--orange-600)),

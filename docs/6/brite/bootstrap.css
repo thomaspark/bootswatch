@@ -19435,6 +19435,7 @@
 
 @layer custom {
   .table {
+    font-variant-numeric: tabular-nums;
     border: 2px solid var(--bs-border-color);
   }
   .navbar {
@@ -19558,5 +19559,13 @@
   .vr {
     width: 2px;
     background-color: var(--bs-border-color);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 }

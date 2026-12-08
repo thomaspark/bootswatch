@@ -334,7 +334,7 @@
   --bs-accent-base: var(--bs-violet-500);
   --bs-accent-fg: light-dark(var(--bs-violet-600), var(--bs-violet-400));
   --bs-accent-fg-emphasis: light-dark(var(--bs-violet-800), var(--bs-violet-200));
-  --bs-accent-bg: var(--bs-violet-500);
+  --bs-accent-bg: color-mix(in oklab, var(--bs-violet-500), var(--bs-black) 5%);
   --bs-accent-bg-subtle: light-dark(var(--bs-violet-100), var(--bs-violet-900));
   --bs-accent-bg-muted: light-dark(var(--bs-violet-200), var(--bs-violet-800));
   --bs-accent-border: light-dark(var(--bs-violet-300), var(--bs-violet-600));
@@ -343,7 +343,7 @@
   --bs-success-base: var(--bs-green-500);
   --bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
   --bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
-  --bs-success-bg: var(--bs-green-500);
+  --bs-success-bg: color-mix(in oklab, var(--bs-green-500), var(--bs-black) 6%);
   --bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
   --bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
   --bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
@@ -366,7 +366,7 @@
   --bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
   --bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
   --bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
-  --bs-warning-contrast: var(--bs-white);
+  --bs-warning-contrast: var(--bs-gray-900);
   --bs-info-base: var(--bs-cyan-500);
   --bs-info-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
@@ -19459,5 +19459,16 @@
   .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  .table {
+    font-variant-numeric: tabular-nums;
   }
 }
