@@ -1,6 +1,7 @@
-// Minty 5.3.8
+// Minty 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,118 +10,61 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;50
   @import url("#{$web-font-path}");
 }
 
-// Navbar
+// The color scheme used when the page doesn't set `data-bs-theme`. Minty is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-.navbar {
-  font-family: $headings-font-family;
-}
-
-// Buttons
-
-.btn {
-  font-family: $headings-font-family;
-
-  &,
-  &:hover {
-    color: $white;
-  }
-
-  &-light,
-  &-light:hover {
-    color: $gray-700;
-  }
-
-  &-link,
-  &-link:hover {
-    color: $primary;
-  }
-
-  &-link.disabled:hover {
-    color: $gray-600;
-  }
-
-  &-outline-primary {
-    color: $primary;
-  }
-
-  &-outline-secondary {
-    color: $secondary;
-  }
-
-  &-outline-success {
-    color: $success;
-  }
-
-  &-outline-info {
-    color: $info;
-  }
-
-  &-outline-warning {
-    color: $warning;
-  }
-
-  &-outline-danger {
-    color: $danger;
-  }
-
-  &-outline-dark {
-    color: $dark;
-  }
-
-  &-outline-light {
-    color: $light;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Tables
+@layer custom {
+  // Navbar
 
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-legend {
-  font-family: $headings-font-family;
-}
-
-// Navs
-
-.dropdown-menu {
-  font-family: $font-family-sans-serif;
-}
-
-.breadcrumb {
-  a {
-    color: $navbar-dark-color;
+  .navbar {
+    font-family: var(--heading-font-family);
   }
 
-  a:hover {
-    color: $white;
-    text-decoration: none;
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-family: var(--heading-font-family);
   }
-}
 
-// Indicators
+  // Forms
 
-.badge {
-  color: $white;
-
-  &.bg-light {
-    color: $gray-700;
+  legend {
+    font-family: var(--heading-font-family);
   }
-}
 
-// Containers
+  // Navs
 
-.card,
-.list-group-item {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: inherit;
+  .menu {
+    font-family: var(--body-font-family);
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+  }
+
+  // Containers
+
+  .card,
+  .list-group-item {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
   }
 }

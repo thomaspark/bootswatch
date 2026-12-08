@@ -1,6 +1,7 @@
-// United 5.3.8
+// United 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,22 +10,16 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&di
   @import url("#{$web-font-path}");
 }
 
-// Indicators
+// The color scheme used when the page doesn't set `data-bs-theme`. United is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-.badge {
-  &.bg-light {
-    color: $body-color;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
-}
-
-// Tables
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
 }

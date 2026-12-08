@@ -1,98 +1,105 @@
-// Litera 5.3.8
+// Litera 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
-// Navbar
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
 
-.navbar {
-  font-size: $font-size-sm;
+// The color scheme used when the page doesn't set `data-bs-theme`. Litera is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
 }
 
-// Typography
+@layer custom {
+  // Navbar
 
-p {
-  font-family: $font-family-serif;
-}
+  .navbar {
+    font-size: var(--font-size-sm);
+  }
 
-blockquote {
-  font-style: italic;
-}
+  // Buttons
 
-footer {
-  font-size: $font-size-sm;
-}
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --btn-border-radius: var(--radius-pill);
+    font-family: var(--body-font-family);
+  }
 
-.lead {
-  font-family: $font-family-sans-serif;
-  color: $gray-600;
-}
+  .btn-group > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .btn-group-vertical > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --btn-border-radius: 1.078em;
+  }
 
-// Tables
+  // Typography
 
-table,
-.table {
-  font-size: $font-size-sm;
-}
-
-// Navs
-
-.nav,
-.breadcrumb,
-.pagination {
-  font-size: $font-size-sm;
-}
-
-.dropdown-menu {
-  font-size: $font-size-sm;
-}
-
-// Indicators
-
-.alert {
-  font-size: $font-size-sm;
-  color: $white;
-
-  &,
   p {
-    font-family: $font-family-sans-serif;
+    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
-  a,
-  .alert-link {
-    font-weight: 400;
-    color: $white;
-    text-decoration: underline;
+  blockquote {
+    font-style: italic;
   }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient($value, mix($body-bg, $value, 15%)) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
+  footer {
+    font-size: var(--font-size-sm);
   }
 
-  &-light {
+  .lead {
+    font-family: var(--body-font-family);
+    color: var(--gray-600);
+  }
+
+  // Tables
+
+  table,
+  .table {
+    font-size: var(--font-size-sm);
+  }
+
+  // Navs
+
+  .nav,
+  .breadcrumb,
+  .pagination,
+  .menu {
+    font-size: var(--font-size-sm);
+  }
+
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
     &,
+    p {
+      font-family: var(--body-font-family);
+    }
+
     a,
     .alert-link {
-      color: $body-color;
+      font-weight: var(--font-weight-normal);
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
 
-.badge {
-  &.bg-light {
-    color: $dark;
+  // Containers
+
+  .list-group {
+    font-size: var(--font-size-sm);
   }
-}
-
-// Containers
-
-.list-group {
-  font-size: $font-size-sm;
 }

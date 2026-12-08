@@ -1,6 +1,7 @@
-// Journal 5.3.8
+// Journal 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,49 +10,44 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;70
   @import url("#{$web-font-path}");
 }
 
-// Tables
+// The color scheme used when the page doesn't set `data-bs-theme`. Journal is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Navbar
-
-.navbar {
-  font-family: $headings-font-family;
-  font-size: 18px;
-  font-weight: $headings-font-weight;
-}
-
-.navbar-brand {
-  padding-top: .5rem;
-  font-size: inherit;
-  font-weight: $headings-font-weight;
-  text-transform: uppercase;
-}
-
-// Buttons
-
-.btn {
-  font-family: $headings-font-family;
-  font-weight: $headings-font-weight;
-
-  &-secondary,
-  &-warning {
-    color: $white;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Navs
+@layer custom {
+  // Navbar
 
-.pagination {
-  a:hover {
-    text-decoration: none;
+  .navbar {
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .navbar-brand {
+    text-transform: uppercase;
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-family: var(--heading-font-family);
+  }
+
+  // Navs
+
+  .pagination {
+    a:hover {
+      text-decoration: none;
+    }
   }
 }

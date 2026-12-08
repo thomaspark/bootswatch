@@ -1,0 +1,64 @@
+// Spacelab 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Spacelab is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    .nav-link,
+    .navbar-brand {
+      text-shadow: -1px -1px 0 rgb(0 0 0 / 5%);
+      transition: color ease-in-out .2s;
+    }
+
+    &[class*="bg-"] {
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 24%, transparent), transparent 50%, color-mix(in srgb, var(--black) 8%, transparent));
+      border: 1px solid color-mix(in srgb, var(--black) 20%, var(--bg, transparent));
+    }
+  }
+
+  // Buttons
+
+  .btn-solid {
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 10%);
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 24%, transparent), transparent 50%, color-mix(in srgb, var(--black) 8%, transparent));
+    border-color: color-mix(in srgb, var(--black) 20%, var(--btn-bg));
+  }
+
+  // Containers
+
+  .card,
+  .list-group-item {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+  }
+}

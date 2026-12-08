@@ -1,73 +1,157 @@
-// Cosmo 5.3.8
+// Cosmo 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "cosmo" !default;
-
 //
-// Color system
-//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #868e96 !default;
-$gray-700: #495057 !default;
-$gray-800: #373a3c !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
 
-$blue:    #2780e3 !default;
-$indigo:  #6610f2 !default;
-$purple:  #613d7c !default;
-$pink:    #e83e8c !default;
-$red:     #ff0039 !default;
-$orange:  #f0ad4e !default;
-$yellow:  #ff7518 !default;
-$green:   #3fb618 !default;
-$teal:    #20c997 !default;
-$cyan:    #9954bb !default;
+  $blue:   #2780e3 !default,
+  $indigo: #6610f2 !default,
+  $purple: #613d7c !default,
+  $pink:   #e83e8c !default,
+  $red:    #ff0039 !default,
+  $orange: #f0ad4e !default,
+  $yellow: #ff7518 !default,
+  $green:  #3fb618 !default,
+  $teal:   #20c997 !default,
+  $cyan:   #9954bb !default,
+  $gray:   #adb5bd !default,
 
-$primary:       $blue !default;
-$secondary:     $gray-800 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-800 !default;
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #868e96,
+    --gray-700: #495057,
+    --gray-800: #373a3c,
+    --gray-900: #212529,
+  ) !default,
 
-$min-contrast-ratio:   2.6 !default;
+  // Options
 
-// Options
+  $enable-rounded: false !default,
 
-$enable-rounded: false !default;
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "accent": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-200)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--gray-200)),
+      "bg": var(--gray-800),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-// Body
+  // Body
 
-$body-color:    $gray-800 !default;
+  $theme-fgs: (
+    "body": light-dark(var(--gray-800), var(--gray-050)),
+  ) !default,
 
-// Fonts
+  // Fonts
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:    "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-$headings-font-weight:      400 !default;
+  $root-tokens: (
+    --body-font-family: "'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+  ) !default,
 
-// Tables
+  $type-tokens: (
+    --heading-font-weight: var(--font-weight-normal),
+  ) !default,
 
-$table-color:               initial !default;
+  // Navbar
 
-// Navbar
+  $navbar-dark-tokens: (
+    --navbar-hover-color: var(--white),
+  ) !default,
 
-$navbar-dark-hover-color:       rgba($white, 1) !default;
-$navbar-light-hover-color:      rgba($black, .9) !default;
+  // Alerts
 
-// Alerts
+  $alert-tokens: (
+    --alert-border-width: 0,
+  ) !default,
 
-$alert-border-width:            0 !default;
+  // Progress bars
 
-// Progress bars
-
-$progress-height:               .5rem !default;
+  $progress-tokens: (
+    --progress-height: .5rem,
+    --progress-font-size: 8px,
+    --progress-box-shadow: none,
+  ) !default
+);

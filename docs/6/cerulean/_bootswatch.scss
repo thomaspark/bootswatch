@@ -1,0 +1,69 @@
+// Cerulean 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Cerulean is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar[class*="bg-"] {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
+  }
+
+  .navbar-brand,
+  .nav-link {
+    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
+  }
+
+  .btn-solid {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
+
+    &:hover {
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 0%, color-mix(in srgb, var(--black) 10%, transparent));
+    }
+
+    &:active,
+    &.active,
+    .btn-check:checked + & {
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 60%, color-mix(in srgb, var(--black) 10%, transparent));
+    }
+  }
+
+  // Typography
+
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--white);
+    }
+  }
+}

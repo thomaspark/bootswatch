@@ -40,14 +40,24 @@ const SWATCHES = [
 // Themes that have been ported to Bootstrap 6. `grunt swatch` only builds
 // these; the rest still hold their Bootstrap 5 source until they are ported.
 const PORTED = [
+  'cerulean',
+  'cosmo',
   'darkly',
-  'flatly'
+  'flatly',
+  'journal',
+  'litera',
+  'minty',
+  'simplex',
+  'solar',
+  'spacelab',
+  'united'
 ];
 
 // Ported themes that are dark by design. Their preview pages use the dark
 // color scheme for menus that open from the navbar.
 const DARK = [
-  'darkly'
+  'darkly',
+  'solar'
 ];
 
 const DIST_DIR = 'dist/';

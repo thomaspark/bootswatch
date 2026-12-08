@@ -1,6 +1,7 @@
-// Solar 5.3.8
+// Solar 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,58 +10,50 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@4
   @import url("#{$web-font-path}");
 }
 
-// Buttons
+// The color scheme used when the page doesn't set `data-bs-theme`. Solar is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
 
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Indicators
+@layer custom {
+  // Forms: inputs are light gray on the dark page, so text that sits on them
+  // can't follow the page's foreground color
 
-.alert {
-  color: $white;
-  border: none;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
+  .form-control::file-selector-button {
+    color: light-dark(var(--control-fg), var(--gray-600));
   }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
+  .form-floating > label {
+    color: light-dark(var(--fg-2), var(--gray-700));
   }
 
-  &-light {
-    &,
-    a:not(.btn),
+  // Navs
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    a,
     .alert-link {
-      color: $body-bg;
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
 }

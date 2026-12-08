@@ -1,0 +1,14 @@
+// United 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with United's variables, then
+// United's own rules.
+//
+//   @use "bootswatch/dist/united";
+//
+// Override any Bootstrap or United variable with `with (...)`:
+//
+//   @use "bootswatch/dist/united" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

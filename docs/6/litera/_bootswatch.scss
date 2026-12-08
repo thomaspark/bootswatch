@@ -1,0 +1,105 @@
+// Litera 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Litera is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-sm);
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --btn-border-radius: var(--radius-pill);
+    font-family: var(--body-font-family);
+  }
+
+  .btn-group > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .btn-group-vertical > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --btn-border-radius: 1.078em;
+  }
+
+  // Typography
+
+  p {
+    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+
+  blockquote {
+    font-style: italic;
+  }
+
+  footer {
+    font-size: var(--font-size-sm);
+  }
+
+  .lead {
+    font-family: var(--body-font-family);
+    color: var(--gray-600);
+  }
+
+  // Tables
+
+  table,
+  .table {
+    font-size: var(--font-size-sm);
+  }
+
+  // Navs
+
+  .nav,
+  .breadcrumb,
+  .pagination,
+  .menu {
+    font-size: var(--font-size-sm);
+  }
+
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    &,
+    p {
+      font-family: var(--body-font-family);
+    }
+
+    a,
+    .alert-link {
+      font-weight: var(--font-weight-normal);
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .list-group {
+    font-size: var(--font-size-sm);
+  }
+}

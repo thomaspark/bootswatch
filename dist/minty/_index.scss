@@ -1,0 +1,14 @@
+// Minty 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Minty's variables, then
+// Minty's own rules.
+//
+//   @use "bootswatch/dist/minty";
+//
+// Override any Bootstrap or Minty variable with `with (...)`:
+//
+//   @use "bootswatch/dist/minty" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

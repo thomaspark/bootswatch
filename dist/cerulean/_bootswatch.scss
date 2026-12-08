@@ -1,116 +1,69 @@
-// Cerulean 5.3.8
+// Cerulean 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
-$text-shadow: 0 1px 0 rgba(0, 0, 0, .05) !default;
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
 
-// Mixins
+// The color scheme used when the page doesn't set `data-bs-theme`. Cerulean is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-@mixin btn-shadow($color){
-  @include gradient-y-three-colors(tint-color($color, 16%), $color, 60%, shade-color($color, 6%));
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
 }
 
-@mixin btn-shadow-hover($color){
-  @include gradient-y-three-colors($color, shade-color($color, 5%), 60%, shade-color($color, 15%));
-}
+@layer custom {
+  // Navbar
 
-@mixin btn-shadow-active($color){
-  @include gradient-y-three-colors(shade-color($color, 20%), shade-color($color, 20%), 60%, shade-color($color, 30%));
-}
+  .navbar[class*="bg-"] {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
+  }
 
-// Tables
+  .navbar-brand,
+  .nav-link {
+    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
+  }
 
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
+  // Buttons
 
-// Navbar
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-shadow: 0 1px 0 rgb(0 0 0 / 5%);
+  }
 
-.navbar {
-  @each $color, $value in $theme-colors {
-    &.bg-#{$color} {
-      @include btn-shadow($value);
+  .btn-solid {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 16%, transparent), transparent 60%, color-mix(in srgb, var(--black) 6%, transparent));
+
+    &:hover {
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 0%, color-mix(in srgb, var(--black) 10%, transparent));
+    }
+
+    &:active,
+    &.active,
+    .btn-check:checked + & {
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 0%, transparent), transparent 60%, color-mix(in srgb, var(--black) 10%, transparent));
     }
   }
-}
 
-.navbar-brand,
-.nav-link {
-  text-shadow: $text-shadow;
-}
+  // Typography
 
-// Buttons
-
-.btn {
-  text-shadow: $text-shadow;
-}
-
-.btn-secondary,
-.btn-outline-secondary {
-  color: $gray-700;
-}
-
-@each $color, $value in $theme-colors {
-  .btn-#{$color} {
-    @include btn-shadow($value);
-  }
-
-  .btn-#{$color}:hover {
-    @include btn-shadow-hover($value);
-  }
-
-  .btn-#{$color}:active {
-    @include btn-shadow-active($value);
-  }
-
-  .btn-check:checked + .btn-#{$color} {
-    @include btn-shadow-active($value);
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-500 !important;
-}
-
-.bg-primary,
-.bg-success,
-.bg-info,
-.bg-warning,
-.bg-danger,
-.bg-dark {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: $white;
-  }
-}
-
-// Navs
-
-.dropdown-menu {
-  .dropdown-header {
-    color: $gray-600;
-  }
-}
-
-// Indicators
-
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $dark;
+  :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--white);
+    }
   }
 }

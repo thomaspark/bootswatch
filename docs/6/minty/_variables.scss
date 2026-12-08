@@ -1,0 +1,161 @@
+// Minty 6.0.0-alpha.2
+// Bootswatch
+//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
+
+  $blue:   #007bff !default,
+  $indigo: #6610f2 !default,
+  $purple: #6f42c1 !default,
+  $pink:   #f3969a !default,
+  $red:    #ff7851 !default,
+  $orange: #fd7e14 !default,
+  $yellow: #ffce67 !default,
+  $green:  #56cc9d !default,
+  $teal:   #78c2ad !default,
+  $cyan:   #6cc3d5 !default,
+  $gray:   #aaa !default,
+
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #f7f7f9,
+    --gray-300: #eceeef,
+    --gray-400: #ced4da,
+    --gray-500: #aaa,
+    --gray-600: #888,
+    --gray-700: #5a5a5a,
+    --gray-800: #343a40,
+    --gray-900: #212529,
+  ) !default,
+
+  // Components
+
+  $radius: .4rem !default,
+
+  $theme-colors: (
+    "primary": (
+      "base": var(--teal-500),
+      "fg": light-dark(var(--teal-500), var(--teal-400)),
+      "fg-emphasis": light-dark(var(--teal-800), var(--teal-200)),
+      "bg": var(--teal-500),
+      "bg-subtle": light-dark(var(--teal-100), var(--teal-900)),
+      "bg-muted": light-dark(var(--teal-200), var(--teal-800)),
+      "border": light-dark(var(--teal-300), var(--teal-600)),
+      "focus-ring": color-mix(in oklch, var(--teal-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--pink-500),
+      "fg": light-dark(var(--pink-500), var(--pink-400)),
+      "fg-emphasis": light-dark(var(--pink-800), var(--pink-200)),
+      "bg": var(--pink-500),
+      "bg-subtle": light-dark(var(--pink-100), var(--pink-900)),
+      "bg-muted": light-dark(var(--pink-200), var(--pink-800)),
+      "border": light-dark(var(--pink-300), var(--pink-600)),
+      "focus-ring": color-mix(in oklch, var(--pink-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-500), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-500), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-500), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-500), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Body
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-600), var(--gray-300)),
+  ) !default,
+
+  // Fonts
+
+  $root-tokens: (
+    --heading-color: light-dark(var(--gray-700), var(--gray-100)),
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-family: "Montserrat, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-item-hover-color: var(--white),
+    --menu-item-hover-bg: var(--secondary-bg),
+  ) !default,
+
+  // Pagination
+
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: var(--primary-bg),
+    --pagination-border-color: var(--primary-bg),
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: var(--secondary-bg),
+    --pagination-hover-border-color: var(--secondary-bg),
+    --pagination-active-color: var(--white),
+    --pagination-active-bg: var(--secondary-bg),
+    --pagination-active-border-color: var(--secondary-bg),
+    --pagination-disabled-color: var(--white),
+    --pagination-disabled-bg: #cce8e0,
+    --pagination-disabled-border-color: #cce8e0,
+  ) !default,
+
+  // Breadcrumbs
+
+  $breadcrumb-tokens: (
+    --breadcrumb-bg: var(--primary-bg),
+    --breadcrumb-link-color: color-mix(in oklch, var(--white) 60%, transparent),
+    --breadcrumb-link-hover-color: var(--white),
+    --breadcrumb-link-hover-bg: transparent,
+    --breadcrumb-link-active-color: var(--white),
+    --breadcrumb-divider-color: var(--white),
+  ) !default
+);

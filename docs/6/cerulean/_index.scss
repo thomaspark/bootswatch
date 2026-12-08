@@ -1,0 +1,14 @@
+// Cerulean 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Cerulean's variables, then
+// Cerulean's own rules.
+//
+//   @use "bootswatch/dist/cerulean";
+//
+// Override any Bootstrap or Cerulean variable with `with (...)`:
+//
+//   @use "bootswatch/dist/cerulean" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

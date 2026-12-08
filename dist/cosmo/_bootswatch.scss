@@ -1,6 +1,7 @@
-// Cosmo 5.3.8
+// Cosmo 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,45 +10,30 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@3
   @import url("#{$web-font-path}");
 }
 
-// Typography
+// The color scheme used when the page doesn't set `data-bs-theme`. Cosmo is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-body {
-  -webkit-font-smoothing: antialiased;
-}
-
-// Tables
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.form-range::-moz-range-thumb {
-  border-radius: inherit;
-}
-
-// Indicators
-
-.badge {
-  &.bg-light {
-    color: $dark;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Progress bars
+@layer custom {
+  // Typography
 
-.progress {
-  @include box-shadow(none);
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  // Progress bars
 
   .progress-bar {
-    font-size: 8px;
     line-height: 8px;
   }
 }

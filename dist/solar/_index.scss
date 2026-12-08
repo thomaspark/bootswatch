@@ -1,0 +1,14 @@
+// Solar 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Solar's variables, then
+// Solar's own rules.
+//
+//   @use "bootswatch/dist/solar";
+//
+// Override any Bootstrap or Solar variable with `with (...)`:
+//
+//   @use "bootswatch/dist/solar" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

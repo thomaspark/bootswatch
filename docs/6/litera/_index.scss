@@ -1,0 +1,14 @@
+// Litera 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Litera's variables, then
+// Litera's own rules.
+//
+//   @use "bootswatch/dist/litera";
+//
+// Override any Bootstrap or Litera variable with `with (...)`:
+//
+//   @use "bootswatch/dist/litera" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

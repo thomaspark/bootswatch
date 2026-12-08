@@ -1,0 +1,14 @@
+// Cosmo 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Cosmo's variables, then
+// Cosmo's own rules.
+//
+//   @use "bootswatch/dist/cosmo";
+//
+// Override any Bootstrap or Cosmo variable with `with (...)`:
+//
+//   @use "bootswatch/dist/cosmo" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;
