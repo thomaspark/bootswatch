@@ -234,7 +234,7 @@
   --bs-body-font-size: 1rem;
   --bs-body-font-weight: var(--bs-font-weight-normal);
   --bs-body-line-height: 1.5;
-  --bs-heading-color: light-dark(inherit, var(--bs-white));
+  --bs-heading-color: light-dark(var(--bs-fg-1), var(--bs-white));
   --bs-hr-border-color: var(--bs-border-color);
   --bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
   --bs-link-decoration: underline;
@@ -19463,7 +19463,7 @@
     color: light-dark(var(--bs-fg-2), var(--bs-gray-600));
   }
   legend {
-    color: light-dark(inherit, var(--bs-white));
+    color: light-dark(var(--bs-fg-body), var(--bs-white));
   }
   .nav-pills .nav-link.active {
     color: var(--bs-white);

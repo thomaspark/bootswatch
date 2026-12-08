@@ -1,0 +1,14 @@
+// Sketchy 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Sketchy's variables, then
+// Sketchy's own rules.
+//
+//   @use "bootswatch/dist/sketchy";
+//
+// Override any Bootstrap or Sketchy variable with `with (...)`:
+//
+//   @use "bootswatch/dist/sketchy" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

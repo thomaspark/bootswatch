@@ -40,6 +40,7 @@ const SWATCHES = [
 // Themes that have been ported to Bootstrap 6. `grunt swatch` only builds
 // these; the rest still hold their Bootstrap 5 source until they are ported.
 const PORTED = [
+  'brite',
   'cerulean',
   'cosmo',
   'cyborg',
@@ -48,15 +49,22 @@ const PORTED = [
   'journal',
   'litera',
   'lumen',
+  'lux',
+  'materia',
   'minty',
+  'morph',
   'pulse',
+  'quartz',
   'sandstone',
   'simplex',
+  'sketchy',
   'slate',
   'solar',
   'spacelab',
   'superhero',
   'united',
+  'vapor',
+  'versa',
   'yeti',
   'zephyr'
 ];
@@ -66,9 +74,11 @@ const PORTED = [
 const DARK = [
   'cyborg',
   'darkly',
+  'quartz',
   'slate',
   'solar',
-  'superhero'
+  'superhero',
+  'vapor'
 ];
 
 const DIST_DIR = 'dist/';

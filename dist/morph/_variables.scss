@@ -1,223 +1,288 @@
-// Morph 5.3.8
+// Morph 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "morph" !default;
-
 //
-// Color system
-//
-
-$white:    #fff !default;
-$gray-100: #f0f5fa !default;
-$gray-200: #d9e3f1 !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #bed1e6 !default;
-$gray-500: #adb5bd !default;
-$gray-600: #7f8a99 !default;
-$gray-700: #7b8ab8 !default;
-$gray-800: #444b40 !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
-
-$blue:    #378dfc !default;
-$indigo:  #6610f2 !default;
-$purple:  #5b62f4 !default;
-$pink:    #d63384 !default;
-$red:     #e52527 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #43cc29 !default;
-$teal:    #20c997 !default;
-$cyan:    #0dcaf0 !default;
-
-$primary:       $blue !default;
-$secondary:     $gray-200 !default;
-$success:       $green !default;
-$info:          $purple !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-900 !default;
-
-$min-contrast-ratio:   1.5 !default;
-
-$enable-shadows:              true !default;
-
-// Body
-
-$body-bg:                   $gray-200 !default;
-$body-color:                $gray-700 !default;
-
-// Links
-
-$link-color: darken($body-color, 20%) !default;
-
-// Components
-
-$border-width:                0 !default;
-$border-color:                rgba(darken($body-bg, 50%), .1) !default;
-
-$border-radius-pill:          50rem !default;
-
-$box-shadow:                  5px 5px 10px rgba(darken($body-bg, 50%), .2), -5px -5px 10px rgba($white, .4) !default;
-$box-shadow-sm:               0 .125rem .25rem rgba(darken($body-bg, 50%), .2) !default;
-$box-shadow-lg:               8px 8px 40px rgba(darken($body-bg, 90%), .15) !default;
-$box-shadow-inset:            inset 2px 2px 8px rgba(darken($body-bg, 50%), .3), inset -3px -2px 5px rgba($white, .8) !default;
-
-// Fonts
-
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-
-$headings-color:              $link-color !default;
-
-$text-muted:                  lighten($body-color, 15%) !default;
-
-// Tables
-
-$table-color:                 initial !default;
-
-// Buttons + Forms
-
-$input-btn-padding-y:         1rem !default;
-$input-btn-padding-x:         1.5rem !default;
-
-// Buttons
-
-$btn-font-weight:             600 !default;
-
-$btn-padding-y-lg:            1.5rem !default;
-$btn-padding-x-lg:            2.25rem !default;
-
-$btn-box-shadow:              $box-shadow !default;
-
-$btn-border-radius:           $border-radius-pill !default;
-$btn-border-radius-sm:        $border-radius-pill !default;
-$btn-border-radius-lg:        $border-radius-pill !default;
-
-// Forms
-
-$form-label-font-weight:                $btn-font-weight !default;
-
-$input-bg:                              $gray-100 !default;
-
-$input-placeholder-color:               $text-muted !default;
-
-$form-switch-color:               $white !default;
-$form-switch-focus-color:         $form-switch-color !default;
-
-$form-select-indicator-color:       $body-color !default;
-$form-select-box-shadow:          $box-shadow-inset !default;
-
-$form-range-track-bg:             rgba(darken($body-bg, 50%), .15) !default;
-$form-range-thumb-bg:                      $gray-100 !default;
-$form-range-thumb-active-bg:               $form-range-thumb-bg !default;
-$form-range-thumb-disabled-bg:             $gray-200 !default;
-
-// Navs
-
-$nav-link-color:                    $body-color !default;
-$nav-link-hover-color:              $nav-link-color !default;
-$nav-link-disabled-color:           $text-muted !default;
-
-$nav-tabs-border-radius:            0 !default;
-$nav-tabs-link-active-color:        $white !default;
-$nav-tabs-link-active-bg:           $primary !default;
-
-// Navbar
-
-$navbar-dark-color:                 rgba($white, .75) !default;
-$navbar-dark-hover-color:           $white !default;
-$navbar-dark-active-color:          $navbar-dark-hover-color !default;
-$navbar-dark-disabled-color:        rgba($white, .25) !default;
-
-$navbar-light-color:                $body-color !default;
-$navbar-light-hover-color:          $link-color !default;
-$navbar-light-active-color:         $navbar-light-hover-color !default;
-$navbar-light-disabled-color:       $text-muted !default;
-
-// Dropdowns
-
-$dropdown-bg:                       rgba($gray-100, .8) !default;
-$dropdown-border-color:             transparent !default;
-$dropdown-box-shadow:               $box-shadow-lg, inset 1px 1px 3px rgba($white, .5), inset -5px -5px 20px rgba($black, .05) !default;
-
-$dropdown-link-color:               $gray-700 !default;
-$dropdown-link-hover-color:         $gray-800 !default;
-$dropdown-link-hover-bg:            transparent !default;
-
-// Pagination
-
-$pagination-padding-y:              1rem !default;
-$pagination-padding-x:              .75rem !default;
-$pagination-padding-y-sm:           .5rem !default;
-$pagination-padding-y-lg:           1.5rem !default;
-
-$pagination-color:                  $gray-700 !default;
-$pagination-bg:                     transparent !default;
-
-$pagination-active-color:           darken($pagination-color, 20%) !default;
-$pagination-active-bg:              transparent !default;
-
-$pagination-disabled-color:         $text-muted !default;
-
-$pagination-disabled-bg:            $pagination-bg !default;
-
-// Cards
-
-$card-spacer-y:                     1.5rem !default;
-$card-spacer-x:                     1.5rem !default;
-$card-cap-bg:                       transparent !default;
-
-// Tooltips
-
-$tooltip-color:                     $body-color !default;
-
-// Popovers
-
-$popover-header-bg:                 transparent !default;
-
-$popover-arrow-width:               0 !default;
-
-// Toasts
-
-$toast-border-width:                0 !default;
-
-$toast-header-color:                $body-color !default;
-$toast-header-background-color:     transparent !default;
-
-// Badges
-
-$badge-padding-y:                   .75em !default;
-$badge-padding-x:                   1.25em !default;
-
-// Modals
-
-// Progress bars
-
-$progress-height:                   1.5rem !default;
-$progress-border-radius:            $border-radius-pill !default;
-
-// List groups
-
-$list-group-hover-bg:               transparent !default;
-$list-group-active-color:           $link-color !default;
-$list-group-active-bg:              transparent !default;
-
-$list-group-disabled-color:         $text-muted !default;
-$list-group-disabled-bg:            transparent !default;
-
-$list-group-action-active-color:    $link-color !default;
-$list-group-action-active-bg:       transparent !default;
-
-// Breadcrumbs
-
-$breadcrumb-padding-y:              $pagination-padding-y !default;
-$breadcrumb-padding-x:              $pagination-padding-x !default;
-
-$breadcrumb-divider-color:          $text-muted !default;
-$breadcrumb-active-color:           $link-color !default;
-
-// Close
-
-$btn-close-color:            $headings-color !default;
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
+
+  $blue:   #378dfc !default,
+  $indigo: #6610f2 !default,
+  $purple: #5b62f4 !default,
+  $pink:   #d63384 !default,
+  $red:    #e52527 !default,
+  $orange: #fd7e14 !default,
+  $yellow: #ffc107 !default,
+  $green:  #43cc29 !default,
+  $teal:   #20c997 !default,
+  $cyan:   #0dcaf0 !default,
+  $gray:   #adb5bd !default,
+
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f0f5fa,
+    --gray-200: #d9e3f1,
+    --gray-300: #dee2e6,
+    --gray-400: #bed1e6,
+    --gray-500: #adb5bd,
+    --gray-600: #7f8a99,
+    --gray-700: #7b8ab8,
+    --gray-800: #444b40,
+    --gray-900: #212529,
+  ) !default,
+
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--gray-200),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--gray-200)),
+      "bg": var(--gray-200),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--gray-700)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-200)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Body
+
+  $theme-bgs: (
+    "body": light-dark(var(--gray-200), var(--gray-900)),
+    "1": light-dark(color-mix(in srgb, var(--gray-100) 40%, var(--gray-200)), color-mix(in srgb, var(--white) 3%, var(--gray-900))),
+    "2": light-dark(var(--gray-100), color-mix(in srgb, var(--white) 6%, var(--gray-900))),
+    "3": light-dark(color-mix(in srgb, var(--gray-400) 50%, var(--gray-200)), var(--gray-800)),
+    "4": light-dark(var(--gray-400), var(--gray-700)),
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), rgb(255 255 255 / 75%)),
+    "1": light-dark(#626e93, var(--white)),
+    "2": light-dark(var(--gray-700), rgb(255 255 255 / 75%)),
+    "3": light-dark(#a9b3d2, rgb(255 255 255 / 50%)),
+  ) !default,
+
+  $root-tokens: (
+    // Fonts and links
+    --body-font-family: "Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --heading-color: light-dark(#626e93, var(--white)),
+    --link-color: light-dark(#626e93, var(--white)),
+
+    // Shapes come from shadows, not borders
+    --border-width: 0,
+    --border-color: light-dark(rgb(74 103 146 / 10%), rgb(255 255 255 / 10%)),
+
+    // Buttons and inputs
+    --btn-input-bg: light-dark(var(--gray-100), color-mix(in srgb, var(--black) 10%, var(--gray-900))),
+    --btn-input-padding-y: 1rem,
+    --btn-input-padding-x: 1.5rem,
+    --btn-input-lg-padding-y: 1.5rem,
+    --btn-input-lg-padding-x: 2.25rem,
+  ) !default,
+
+  // Buttons
+
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-semibold),
+    --btn-border-radius: var(--radius-pill),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-placeholder-color: light-dark(#a9b3d2, rgb(255 255 255 / 40%)),
+    --control-box-shadow: "inset 2px 2px 8px rgb(74 103 146 / 30%), inset -3px -2px 5px rgb(255 255 255 / 80%)",
+  ) !default,
+
+  // Navs
+
+  $nav-tokens: (
+    --nav-link-color: var(--fg-body),
+    --nav-link-hover-color: var(--fg-body),
+    --nav-link-disabled-color: var(--fg-3),
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-radius: 0,
+    --nav-tabs-link-active-color: var(--white),
+    --nav-tabs-link-active-bg: var(--primary-bg),
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-bg: transparent,
+  ) !default,
+
+  // Navbar
+
+  $navbar-tokens: (
+    --navbar-color: var(--fg-body),
+    --navbar-hover-color: var(--fg-1),
+    --navbar-active-color: var(--fg-1),
+    --navbar-disabled-color: var(--fg-3),
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: rgb(255 255 255 / 75%),
+    --navbar-hover-color: var(--white),
+    --navbar-active-color: var(--white),
+    --navbar-disabled-color: rgb(255 255 255 / 25%),
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-bg: light-dark(color-mix(in srgb, var(--gray-100) 80%, transparent), color-mix(in srgb, var(--gray-800) 80%, transparent)),
+    --menu-box-shadow: "8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%)",
+    --menu-item-color: light-dark(var(--gray-700), rgb(255 255 255 / 75%)),
+    --menu-item-hover-color: light-dark(var(--gray-800), var(--white)),
+    --menu-item-hover-bg: transparent,
+  ) !default,
+
+  // Pagination
+
+  $pagination-tokens: (
+    --pagination-padding-y: 1rem,
+    --pagination-padding-x: .75rem,
+    --pagination-color: var(--fg-body),
+    --pagination-bg: transparent,
+    --pagination-hover-color: var(--fg-1),
+    --pagination-hover-bg: transparent,
+    --pagination-active-color: var(--fg-1),
+    --pagination-active-bg: transparent,
+    --pagination-disabled-color: var(--fg-3),
+    --pagination-disabled-bg: transparent,
+  ) !default,
+
+  // Cards
+
+  $card-tokens: (
+    --card-spacer-y: 1.5rem,
+    --card-spacer-x: 1.5rem,
+    --card-cap-bg: transparent,
+    --card-bg: light-dark(color-mix(in srgb, var(--white) 25%, var(--gray-200)), color-mix(in srgb, var(--black) 3%, var(--gray-900))),
+  ) !default,
+
+  // Tooltips
+
+  $tooltip-tokens: (
+    --tooltip-color: light-dark(var(--gray-700), var(--white)),
+    --tooltip-opacity: 1,
+    --tooltip-bg: light-dark(color-mix(in srgb, var(--gray-100) 85%, transparent), var(--gray-800)),
+  ) !default,
+
+  // Popovers
+
+  $popover-tokens: (
+    --popover-header-bg: transparent,
+    --popover-box-shadow: "8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%)",
+  ) !default,
+
+  // Toasts
+
+  $toast-tokens: (
+    --toast-border-width: 0,
+    --toast-header-color: var(--fg-body),
+    --toast-header-bg: transparent,
+    --toast-box-shadow: "8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%)",
+  ) !default,
+
+  // Dialogs
+
+  $dialog-tokens: (
+    --dialog-box-shadow: "8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%)",
+  ) !default,
+
+  // Badges
+
+  $badge-tokens: (
+    --badge-padding-y: .75em,
+    --badge-padding-x: 1.25em,
+  ) !default,
+
+  // Progress bars
+
+  $progress-tokens: (
+    --progress-height: 1.5rem,
+    --progress-border-radius: var(--radius-pill),
+    --progress-bg: transparent,
+  ) !default,
+
+  // List group
+
+  $list-group-tokens: (
+    --list-group-bg: transparent,
+    --list-group-action-hover-bg: transparent,
+    --list-group-action-active-color: var(--fg-1),
+    --list-group-action-active-bg: transparent,
+    --list-group-active-color: var(--fg-1),
+    --list-group-active-bg: transparent,
+    --list-group-disabled-color: var(--fg-3),
+    --list-group-disabled-bg: transparent,
+  ) !default,
+
+  // Breadcrumbs
+
+  $breadcrumb-tokens: (
+    --breadcrumb-divider-color: var(--fg-3),
+    --breadcrumb-link-active-color: var(--fg-1),
+  ) !default
+);

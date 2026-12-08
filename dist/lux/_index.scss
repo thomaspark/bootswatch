@@ -1,0 +1,14 @@
+// Lux 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Lux's variables, then
+// Lux's own rules.
+//
+//   @use "bootswatch/dist/lux";
+//
+// Override any Bootstrap or Lux variable with `with (...)`:
+//
+//   @use "bootswatch/dist/lux" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

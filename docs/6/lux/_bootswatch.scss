@@ -1,0 +1,182 @@
+// Lux 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Lux is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+
+    .nav-item {
+      margin-right: 1rem;
+    }
+
+    &.bg-1,
+    &.bg-2 {
+      border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+    }
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-transform: uppercase;
+  }
+
+  .btn-sm,
+  .btn-xs {
+    font-size: 10px;
+  }
+
+  .btn-outline {
+    border-width: 2px;
+  }
+
+  .btn-solid.theme-primary {
+    --btn-active-bg: var(--black);
+    --btn-active-border-color: var(--black);
+
+    &:hover {
+      --btn-hover-bg: var(--black);
+      --btn-hover-border-color: var(--black);
+    }
+  }
+
+  .btn-solid.theme-secondary {
+    --btn-active-bg: var(--gray-300);
+    --btn-active-border-color: var(--gray-300);
+
+    &:hover {
+      --btn-hover-bg: var(--gray-200);
+      --btn-hover-border-color: var(--gray-200);
+    }
+  }
+
+  // Typography
+
+  body {
+    letter-spacing: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  h1,
+  .h1 {
+    font-size: 2rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 1.75rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 1.5rem;
+  }
+
+  h4,
+  .h4 {
+    font-size: 1.25rem;
+  }
+
+  h5,
+  .h5 {
+    font-size: 1rem;
+  }
+
+  h6,
+  .h6 {
+    font-size: .75rem;
+  }
+
+  hr {
+    border-top: 1px solid var(--fg-body);
+    opacity: .1;
+  }
+
+  // Tables
+
+  th {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  // Navs
+
+  .menu {
+    text-transform: none;
+    box-shadow: var(--box-shadow);
+  }
+
+  // Indicators
+
+  .badge {
+    padding-top: .28rem;
+  }
+
+  // Containers
+
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
+  }
+
+  .card,
+  .list-group,
+  .accordion {
+    border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+  }
+
+  .dialog,
+  .popover,
+  .toast {
+    box-shadow: var(--box-shadow);
+  }
+}

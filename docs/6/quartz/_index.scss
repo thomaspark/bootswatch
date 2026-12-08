@@ -1,0 +1,14 @@
+// Quartz 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Quartz's variables, then
+// Quartz's own rules.
+//
+//   @use "bootswatch/dist/quartz";
+//
+// Override any Bootstrap or Quartz variable with `with (...)`:
+//
+//   @use "bootswatch/dist/quartz" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

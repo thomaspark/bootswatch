@@ -1,0 +1,14 @@
+// Versa 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Versa's variables, then
+// Versa's own rules.
+//
+//   @use "bootswatch/dist/versa";
+//
+// Override any Bootstrap or Versa variable with `with (...)`:
+//
+//   @use "bootswatch/dist/versa" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

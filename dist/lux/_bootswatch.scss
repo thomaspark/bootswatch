@@ -1,6 +1,7 @@
-// Lux 5.3.8
+// Lux 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,305 +10,173 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;3
   @import url("#{$web-font-path}");
 }
 
-:root {
-  --bs-border-width: 0;
+// The color scheme used when the page doesn't set `data-bs-theme`. Lux is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
 }
 
-// Navbar
+@layer custom {
+  // Navbar
 
-.navbar {
-  font-size: $font-size-sm;
-  font-weight: 600;
-  text-transform: uppercase;
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
 
-  &-nav {
-    .nav-link {
-      padding-top: .715rem;
-      padding-bottom: .715rem;
+    .nav-item {
+      margin-right: 1rem;
+    }
+
+    &.bg-1,
+    &.bg-2 {
+      border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
     }
   }
 
-  &-brand {
-    margin-right: 2rem;
-  }
-}
+  // Buttons
 
-.bg-light {
-  border: 1px solid rgba(0, 0, 0, .1);
-
-  &.navbar-fixed-top {
-    border-width: 0 0 1px;
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-transform: uppercase;
   }
 
-  &.navbar-bottom-top {
-    border-width: 1px 0 0;
-  }
-}
-
-.nav-item {
-  margin-right: 2rem;
-}
-
-// Buttons
-
-.btn {
-  font-size: $font-size-sm;
-  text-transform: uppercase;
-
-  &-sm {
+  .btn-sm,
+  .btn-xs {
     font-size: 10px;
   }
 
-  &-primary {
-    --bs-btn-hover-bg: #{$black};
-    --bs-btn-hover-border-color: #{$black};
-    --bs-btn-active-bg: #{$black};
-    --bs-btn-active-border-color: #{$black};
+  .btn-outline {
+    border-width: 2px;
   }
 
-  &-secondary {
-    --bs-btn-hover-bg: #{$gray-200};
-    --bs-btn-hover-border-color: #{$gray-200};
-    --bs-btn-active-bg: #{$gray-300};
-    --bs-btn-active-border-color: #{$gray-300};
-  }
+  .btn-solid.theme-primary {
+    --btn-active-bg: var(--black);
+    --btn-active-border-color: var(--black);
 
-  &-light {
-    --bs-btn-hover-bg: #{$gray-300};
-    --bs-btn-hover-border-color: #{$gray-300};
-    --bs-btn-active-bg: #{$gray-400};
-    --bs-btn-active-border-color: #{$gray-400};
-  }
-
-  &-link {
-    font-weight: $btn-font-weight;
-  }
-}
-
-.btn-outline-secondary {
-  --bs-btn-color: #{$black};
-  --bs-btn-hover-bg: #{$gray-200};
-  --bs-btn-hover-border-color: #{$gray-200};
-  --bs-btn-active-bg: #{$gray-300};
-  --bs-btn-active-border-color: #{$gray-300};
-  border-color: $gray-100;
-}
-
-.btn-outline-light {
-  color: var(--bs-btn-active-color);
-}
-
-[class*="btn-outline-"] {
-  border-width: 2px;
-}
-
-.border-secondary {
-  border: 1px solid $gray-400 !important;
-}
-
-@include color-mode(dark) {
-  .btn-primary {
-    --bs-btn-bg: #080808;
-    --bs-btn-hover-bg: #{$black};
-  }
-
-  .btn-outline-primary {
-    color: $white;
-    border-color: #080808;
-    --bs-btn-hover-bg: #{$black};
-  }
-
-  .btn-outline-secondary {
-    --bs-btn-color: #{$white};
-    --bs-btn-hover-color: #{$black};
-    --bs-btn-hover-bg: #{$gray-200};
-    --bs-btn-hover-border-color: #{$gray-200};
-    --bs-btn-active-bg: #{$gray-300};
-    --bs-btn-active-border-color: #{$gray-300};
-  }
-
-  .btn-outline-light {
-    color: $white;
-
-    &:not([disabled]):not(.disabled):hover,
-    &:not([disabled]):not(.disabled):focus,
-    &:not([disabled]):not(.disabled):active {
-      color: var(--bs-btn-active-color);
+    &:hover {
+      --btn-hover-bg: var(--black);
+      --btn-hover-border-color: var(--black);
     }
   }
 
-  .btn-outline-dark {
-    color: $white;
-  }
-}
+  .btn-solid.theme-secondary {
+    --btn-active-bg: var(--gray-300);
+    --btn-active-border-color: var(--gray-300);
 
-// Typography
-
-body {
-  letter-spacing: 1px;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-}
-
-.text-secondary {
-  color: $body-color !important;
-}
-
-hr {
-  border-top: 1px solid var(--bs-emphasis-color);
-  opacity: .1;
-}
-
-// Tables
-
-th {
-  font-size: $font-size-sm;
-  text-transform: uppercase;
-}
-
-.table {
-  th,
-  td {
-    padding: 1.5rem;
-  }
-
-  &-sm {
-    th,
-    td {
-      padding: .75rem;
-    }
-  }
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-@include color-mode(dark) {
-  .form-control {
-    color: $body-color;
-
-    &::placeholder {
-      color: $body-secondary-color;
+    &:hover {
+      --btn-hover-bg: var(--gray-200);
+      --btn-hover-border-color: var(--gray-200);
     }
   }
 
-  .form-select {
-    color: $gray-700;
+  // Typography
+
+  body {
+    letter-spacing: 1px;
   }
 
-  .form-floating {
-    > label,
-    > .form-control:focus ~ label,
-    > .form-control:not(:placeholder-shown) ~ label,
-    > .form-control-plaintext ~ label,
-    > .form-select ~ label {
-      color: $body-secondary-color;
-    }
-
-    > .form-control::placeholder,
-    > .form-control-plaintext::placeholder {
-      color: transparent;
-    }
-  }
-
-  .form-check-input:checked {
-    background-color: $body-secondary-color;
-  }
-
-  .form-switch .form-check-input {
-    background-image: $form-switch-bg-image;
-  }
-
-  .form-range::-webkit-slider-thumb {
-    background-color: $gray-600;
-  }
-
-  .form-range:disabled::-webkit-slider-thumb {
-    background-color: $gray-800;
-  }
-
-  .input-group-text {
-    color: $body-secondary-color;
-  }
-}
-
-// Navs
-
-.dropdown-menu {
-  font-size: $font-size-sm;
-  text-transform: none;
-}
-
-// Indicators
-
-.badge {
-  padding-top: .28rem;
-
-  &-pill {
-    border-radius: 10rem;
-  }
-
-  &.bg-secondary,
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-// Containers
-
-.list-group-item,
-.card {
   h1,
   h2,
   h3,
   h4,
   h5,
+  h6 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  h1,
+  .h1 {
+    font-size: 2rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 1.75rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 1.5rem;
+  }
+
+  h4,
+  .h4 {
+    font-size: 1.25rem;
+  }
+
+  h5,
+  .h5 {
+    font-size: 1rem;
+  }
+
   h6,
-  .h1,
-  .h2,
-  .h3,
-  .h4,
-  .h5,
   .h6 {
-    color: inherit;
+    font-size: .75rem;
   }
-}
 
-.modal-dialog {
-  box-shadow: var(--bs-box-shadow);
-}
-
-.popover {
-  --bs-popover-border-color: transparent;
-  box-shadow: var(--bs-box-shadow);
-
-  .popover-arrow {
-    --bs-popover-border-width: 1px;
+  hr {
+    border-top: 1px solid var(--fg-body);
+    opacity: .1;
   }
-}
 
+  // Tables
 
-@include color-mode(dark) {
-  .modal-content,
+  th {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  // Navs
+
+  .menu {
+    text-transform: none;
+    box-shadow: var(--box-shadow);
+  }
+
+  // Indicators
+
+  .badge {
+    padding-top: .28rem;
+  }
+
+  // Containers
+
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
+  }
+
+  .card,
+  .list-group,
+  .accordion {
+    border: 1px solid light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+  }
+
+  .dialog,
   .popover,
   .toast {
-    background-color: lighten($gray-900, 5%);
+    box-shadow: var(--box-shadow);
   }
 }

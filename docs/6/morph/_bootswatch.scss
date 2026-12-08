@@ -1,0 +1,237 @@
+// Morph 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Morph is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Buttons: raised and neutral until pressed, when they take their color
+
+  .btn-solid {
+    --btn-color: var(--theme-fg, var(--fg-body));
+    --btn-bg: light-dark(var(--gray-200), var(--gray-900));
+    --btn-border-color: transparent;
+    --btn-active-bg: var(--theme-bg);
+    --btn-active-color: var(--theme-contrast);
+    --btn-active-border-color: transparent;
+    --btn-disabled-bg: light-dark(var(--gray-200), var(--gray-900));
+    --btn-disabled-color: var(--fg-body);
+    box-shadow: 5px 5px 10px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%));
+    transition: background-color .15s ease-in-out, box-shadow .15s ease-in-out, color .15s ease-in-out;
+
+    &:hover {
+      --btn-hover-bg: light-dark(var(--gray-200), var(--gray-900));
+      --btn-hover-color: var(--theme-fg, var(--fg-body));
+      --btn-hover-border-color: transparent;
+    }
+
+    &:active,
+    &.active,
+    .btn-check:checked + & {
+      color: var(--theme-contrast);
+      background-color: var(--theme-bg);
+      box-shadow: inset 2px 3px 6px rgb(0 0 0 / 20%), inset -3px -2px 6px rgb(255 255 255 / 20%);
+    }
+  }
+
+  .btn-outline {
+    --btn-color: var(--theme-contrast);
+    --btn-bg: var(--theme-bg);
+    --btn-border-color: transparent;
+    box-shadow: 5px 5px 10px rgb(0 0 0 / 20%), -5px -5px 10px rgb(255 255 255 / 10%);
+
+    &:hover {
+      --btn-hover-bg: var(--theme-bg);
+      --btn-hover-color: var(--theme-contrast);
+      --btn-hover-border-color: transparent;
+    }
+
+    &:active,
+    &.active,
+    .btn-check:checked + & {
+      box-shadow: inset 2px 3px 6px rgb(0 0 0 / 10%), inset -3px -2px 6px rgb(255 255 255 / 10%);
+    }
+  }
+
+  .btn-group,
+  .btn-group-vertical {
+    background-color: light-dark(var(--gray-200), var(--gray-900));
+    border-radius: var(--radius-pill);
+    box-shadow: 5px 5px 10px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%));
+
+    > .btn-solid,
+    > .btn-outline {
+      box-shadow: none;
+
+      &:active,
+      &.active {
+        box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+      }
+    }
+
+    > .btn-check:checked + .btn-solid,
+    > .btn-check:checked + .btn-outline {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+    }
+  }
+
+  .btn-group-vertical {
+    border-radius: 1rem;
+  }
+
+  // Forms
+
+  .form-label {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .check,
+  .radio {
+    background-color: var(--gray-400);
+    border: none;
+    box-shadow: inset 1px 1px 7px rgb(0 0 0 / 20%);
+
+    &:checked {
+      background-color: var(--primary-bg);
+    }
+  }
+
+  // Navs
+
+  .menu {
+    backdrop-filter: blur(3px);
+  }
+
+  .nav-tabs,
+  .nav-pills,
+  .breadcrumb,
+  .pagination {
+    background-color: light-dark(var(--gray-200), var(--gray-900));
+    border-radius: var(--radius-5);
+    box-shadow: 5px 5px 10px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%));
+  }
+
+  .nav-tabs {
+    .nav-item {
+      box-shadow: 1px 0 var(--border-color);
+
+      &:first-child .nav-link {
+        border-top-left-radius: var(--radius-5);
+        border-bottom-left-radius: var(--radius-5);
+      }
+    }
+
+    .nav-link.active {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+    }
+  }
+
+  .nav-pills {
+    padding: 1rem;
+
+    .nav-link.active {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: 1rem;
+    --breadcrumb-padding-x: .75rem;
+  }
+
+  .pagination {
+    justify-content: center;
+    width: fit-content;
+  }
+
+  // Indicators
+
+  .alert {
+    background-color: color-mix(in srgb, var(--theme-bg, var(--bg-2)) 75%, transparent);
+    backdrop-filter: blur(3px);
+    box-shadow: 8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%);
+
+    &[class*="theme-"] {
+      color: var(--theme-contrast);
+    }
+
+    .alert-link {
+      color: inherit;
+    }
+  }
+
+  .tooltip-inner,
+  .popover,
+  .toast,
+  .dialog {
+    backdrop-filter: blur(3px);
+  }
+
+  .tooltip-inner {
+    box-shadow: 8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%);
+  }
+
+  .progress {
+    box-shadow: inset 2px 4px 6px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 30%)), inset -3px -2px 5px light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 5%));
+  }
+
+  .progress-bar {
+    box-shadow: 2px 2px 5px rgb(0 0 0 / 20%);
+
+    &:first-child {
+      border-top-left-radius: var(--radius-pill);
+      border-bottom-left-radius: var(--radius-pill);
+    }
+
+    &:last-child {
+      border-top-right-radius: var(--radius-pill);
+      border-bottom-right-radius: var(--radius-pill);
+    }
+  }
+
+  // Containers
+
+  .card,
+  .list-group {
+    box-shadow: inset 2px 2px 6px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), inset -3px -2px 4px light-dark(rgb(255 255 255 / 20%), rgb(255 255 255 / 5%));
+  }
+
+  .card-header {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+  }
+
+  .list-group {
+    background-color: var(--card-bg, var(--bg-1));
+  }
+}

@@ -1,0 +1,212 @@
+// Materia 6.0.0-alpha.2
+// Bootswatch
+//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
+
+  $blue:   #2196f3 !default,
+  $indigo: #6610f2 !default,
+  $purple: #6f42c1 !default,
+  $pink:   #e83e8c !default,
+  $red:    #e51c23 !default,
+  $orange: #fd7e14 !default,
+  $yellow: #ff9800 !default,
+  $green:  #4caf50 !default,
+  $teal:   #20c997 !default,
+  $cyan:   #9c27b0 !default,
+  $gray:   #bbb !default,
+
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #bbb,
+    --gray-600: #666,
+    --gray-700: #444,
+    --gray-800: #222,
+    --gray-900: #212121,
+  ) !default,
+
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--gray-200)),
+      "bg": var(--white),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-200), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-400) 50%, var(--bg-body)),
+      "contrast": var(--gray-700)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Body
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-100)),
+  ) !default,
+
+  $root-tokens: (
+    // Fonts
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+
+    // Buttons and inputs
+    --btn-input-padding-y: .8rem,
+    --btn-input-padding-x: 1rem,
+  ) !default,
+
+  // Forms: inputs are a single underline
+
+  $form-control-tokens: (
+    --control-padding-x: 0,
+    --control-fg: light-dark(var(--gray-600), var(--gray-300)),
+    --control-bg: transparent,
+    --control-border-width: 0,
+    --control-border-color: transparent,
+    --control-border-radius: 0,
+    --control-placeholder-color: light-dark(rgb(0 0 0 / 40%), rgb(255 255 255 / 40%)),
+    --control-disabled-bg: transparent,
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: transparent,
+    --input-group-addon-border-color: transparent,
+  ) !default,
+
+  $check-tokens: (
+    --check-border-color: var(--gray-400),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: var(--gray-400),
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+  ) !default,
+
+  // Navs
+
+  $nav-tokens: (
+    --nav-link-disabled-color: var(--gray-500),
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: transparent,
+    --nav-tabs-border-width: 0,
+  ) !default,
+
+  // Navbar
+
+  $navbar-tokens: (
+    --navbar-padding-y: 1rem,
+    --navbar-brand-font-size: 24px,
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 75%, transparent),
+    --navbar-hover-color: var(--white),
+  ) !default,
+
+  // Cards
+
+  $card-tokens: (
+    --card-border-width: 0,
+    --card-border-color: transparent,
+    --card-box-shadow: 0 1px 4px rgb(0 0 0 / 40%),
+  ) !default,
+
+  // Tooltips
+
+  $tooltip-tokens: (
+    --tooltip-bg: var(--gray-700),
+    --tooltip-color: var(--white),
+  ) !default,
+
+  // Dialogs
+
+  $dialog-tokens: (
+    --dialog-border-color: transparent,
+    --dialog-box-shadow: 0 6px 36px rgb(0 0 0 / 30%),
+  ) !default,
+
+  // Popovers
+
+  $popover-tokens: (
+    --popover-border-width: 0,
+    --popover-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+  ) !default,
+
+  // Progress bars
+
+  $progress-tokens: (
+    --progress-height: .375rem,
+    --progress-border-radius: 0,
+  ) !default
+);

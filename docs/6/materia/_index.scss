@@ -1,0 +1,14 @@
+// Materia 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Materia's variables, then
+// Materia's own rules.
+//
+//   @use "bootswatch/dist/materia";
+//
+// Override any Bootstrap or Materia variable with `with (...)`:
+//
+//   @use "bootswatch/dist/materia" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

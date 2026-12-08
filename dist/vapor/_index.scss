@@ -1,0 +1,14 @@
+// Vapor 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Vapor's variables, then
+// Vapor's own rules.
+//
+//   @use "bootswatch/dist/vapor";
+//
+// Override any Bootstrap or Vapor variable with `with (...)`:
+//
+//   @use "bootswatch/dist/vapor" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

@@ -1,0 +1,287 @@
+// Quartz 6.0.0-alpha.2
+// Bootswatch
+//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
+//
+// Quartz is a dark theme: the dark side of each `light-dark()` pair is the
+// designed one. The light side is what shows under `data-bs-theme="light"`.
+
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
+
+  $blue:   #3a8fd9 !default,
+  $indigo: #6610f2 !default,
+  $purple: #686dc3 !default,
+  $pink:   #e83283 !default,
+  $red:    #fc346f !default,
+  $orange: #fd7e14 !default,
+  $yellow: #ffc107 !default,
+  $green:  #41d7a7 !default,
+  $teal:   #528fb3 !default,
+  $cyan:   #39cbfb !default,
+  $gray:   #adb5bd !default,
+
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9e9e8,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #6c757d,
+    --gray-700: #495057,
+    --gray-800: #343a40,
+    --gray-900: #212529,
+  ) !default,
+
+  $theme-colors: (
+    "primary": (
+      "base": var(--pink-500),
+      "fg": light-dark(var(--pink-600), var(--pink-200)),
+      "fg-emphasis": light-dark(var(--pink-800), var(--pink-200)),
+      "bg": var(--pink-500),
+      "bg-subtle": light-dark(var(--pink-100), color-mix(in srgb, var(--pink-500) 30%, transparent)),
+      "bg-muted": light-dark(var(--pink-200), color-mix(in srgb, var(--pink-500) 45%, transparent)),
+      "border": light-dark(var(--pink-300), var(--pink-600)),
+      "focus-ring": color-mix(in oklch, var(--pink-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": rgb(255 255 255 / 40%),
+      "fg": light-dark(var(--gray-700), var(--white)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--white)),
+      "bg": light-dark(var(--gray-600), rgb(255 255 255 / 40%)),
+      "bg-subtle": light-dark(var(--gray-100), rgb(255 255 255 / 15%)),
+      "bg-muted": light-dark(var(--gray-200), rgb(255 255 255 / 25%)),
+      "border": light-dark(var(--gray-400), rgb(255 255 255 / 40%)),
+      "focus-ring": rgb(255 255 255 / 50%),
+      "contrast": var(--white)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-200)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), color-mix(in srgb, var(--green-500) 30%, transparent)),
+      "bg-muted": light-dark(var(--green-200), color-mix(in srgb, var(--green-500) 45%, transparent)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-200)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), color-mix(in srgb, var(--cyan-500) 30%, transparent)),
+      "bg-muted": light-dark(var(--cyan-200), color-mix(in srgb, var(--cyan-500) 45%, transparent)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-200)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), color-mix(in srgb, var(--yellow-500) 30%, transparent)),
+      "bg-muted": light-dark(var(--yellow-200), color-mix(in srgb, var(--yellow-500) 45%, transparent)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-200)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), color-mix(in srgb, var(--red-500) 30%, transparent)),
+      "bg-muted": light-dark(var(--red-200), color-mix(in srgb, var(--red-500) 45%, transparent)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Body
+
+  $theme-bgs: (
+    "body": light-dark(var(--white), var(--purple-500)),
+    "1": light-dark(var(--gray-025), color-mix(in oklch, var(--purple-500), rgb(255 255 255 / 12%))),
+    "2": light-dark(var(--gray-050), rgb(255 255 255 / 12%)),
+    "3": light-dark(var(--gray-100), color-mix(in oklch, rgb(255 255 255 / 12%), rgb(255 255 255 / 25%))),
+    "4": light-dark(var(--gray-200), rgb(255 255 255 / 25%)),
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-900), var(--white)),
+    "1": light-dark(var(--gray-800), var(--white)),
+    "2": light-dark(var(--gray-700), color-mix(in oklch, var(--white) 80%, var(--purple-500))),
+    "3": light-dark(var(--gray-600), rgb(255 255 255 / 70%)),
+    "4": light-dark(var(--gray-500), color-mix(in oklch, rgb(255 255 255 / 70%) 70%, var(--purple-500))),
+  ) !default,
+
+  $theme-borders: (
+    "body": light-dark(var(--gray-300), rgb(255 255 255 / 20%)),
+    "muted": light-dark(var(--gray-200), rgb(255 255 255 / 20%)),
+    "subtle": light-dark(var(--gray-200), color-mix(in oklch, rgb(255 255 255 / 20%) 60%, var(--purple-500))),
+    "emphasized": light-dark(var(--gray-400), color-mix(in oklch, rgb(255 255 255 / 20%) 70%, var(--white))),
+  ) !default,
+
+  $root-tokens: (
+    // Links
+    --link-color: light-dark(var(--primary-base), var(--white)),
+
+    --border-color: light-dark(var(--gray-200), rgb(255 255 255 / 20%)),
+
+    // Buttons and inputs
+    --btn-input-bg: transparent,
+    --btn-input-padding-y: .75rem,
+    --btn-input-padding-x: 1.5rem,
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-weight: var(--font-weight-bold),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: light-dark(var(--border-color), rgb(255 255 255 / 40%)),
+    --control-placeholder-color: light-dark(var(--fg-3), rgb(255 255 255 / 70%)),
+    --control-disabled-bg: light-dark(var(--bg-2), rgb(255 255 255 / 10%)),
+    --control-action-bg: light-dark(var(--bg-1), rgb(255 255 255 / 25%)),
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: light-dark(var(--bg-2), rgb(255 255 255 / 25%)),
+  ) !default,
+
+  $check-tokens: (
+    --check-bg: light-dark(var(--bg-body), rgb(255 255 255 / 30%)),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-bg: light-dark(var(--bg-body), rgb(255 255 255 / 30%)),
+  ) !default,
+
+  // Navs
+
+  $nav-tokens: (
+    --nav-link-color: var(--fg-body),
+    --nav-link-hover-color: var(--fg-body),
+    --nav-link-disabled-color: light-dark(var(--fg-3), rgb(255 255 255 / 70%)),
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-width: 0,
+    --nav-tabs-border-radius: 0,
+    --nav-tabs-link-active-color: var(--gray-800),
+    --nav-tabs-link-active-bg: var(--white),
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-link-active-color: var(--white),
+    --nav-pills-link-active-bg: var(--primary-bg),
+  ) !default,
+
+  $nav-underline-tokens: (
+    --nav-underline-link-active-color: var(--fg-body),
+  ) !default,
+
+  // Menus
+
+  $menu-tokens: (
+    --menu-item-color: var(--fg-body),
+    --menu-item-hover-color: var(--white),
+    --menu-item-hover-bg: light-dark(var(--primary-bg), rgb(255 255 255 / 40%)),
+  ) !default,
+
+  // Pagination
+
+  $pagination-tokens: (
+    --pagination-color: var(--fg-body),
+    --pagination-bg: light-dark(var(--bg-2), rgb(255 255 255 / 30%)),
+    --pagination-border-width: 0,
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: light-dark(var(--primary-bg), rgb(255 255 255 / 40%)),
+    --pagination-disabled-color: light-dark(var(--fg-3), rgb(255 255 255 / 70%)),
+    --pagination-disabled-bg: light-dark(var(--bg-2), rgb(255 255 255 / 30%)),
+  ) !default,
+
+  // Cards
+
+  $card-tokens: (
+    --card-spacer-y: 1.75rem,
+    --card-spacer-x: 2rem,
+    --card-cap-bg: transparent,
+    --card-bg: transparent,
+  ) !default,
+
+  // Accordion
+
+  $accordion-tokens: (
+    --accordion-bg: transparent,
+    --accordion-btn-bg: light-dark(var(--bg-2), rgb(255 255 255 / 40%)),
+    --accordion-active-bg: var(--primary-bg),
+    --accordion-active-color: var(--white),
+  ) !default,
+
+  // Tooltips
+
+  $tooltip-tokens: (
+    --tooltip-opacity: .7,
+  ) !default,
+
+  // Popovers
+
+  $popover-tokens: (
+    --popover-bg: light-dark(var(--bg-body), transparent),
+    --popover-header-bg: transparent,
+  ) !default,
+
+  // Toasts
+
+  $toast-tokens: (
+    --toast-bg: light-dark(var(--bg-body), transparent),
+    --toast-header-bg: transparent,
+    --toast-header-color: var(--fg-body),
+  ) !default,
+
+  // Dialogs
+
+  $dialog-tokens: (
+    --dialog-bg: light-dark(var(--bg-body), color-mix(in srgb, var(--white) 25%, var(--purple-500))),
+  ) !default,
+
+  // Progress bars
+
+  $progress-tokens: (
+    --progress-bg: rgb(0 0 0 / 20%),
+  ) !default,
+
+  // List group
+
+  $list-group-tokens: (
+    --list-group-color: var(--fg-body),
+    --list-group-bg: transparent,
+    --list-group-border-width: 0,
+    --list-group-action-color: var(--fg-body),
+    --list-group-action-hover-color: var(--white),
+    --list-group-action-hover-bg: light-dark(var(--primary-bg), rgb(255 255 255 / 40%)),
+    --list-group-disabled-color: light-dark(var(--fg-3), rgb(255 255 255 / 70%)),
+    --list-group-disabled-bg: transparent,
+  ) !default,
+
+  // Breadcrumbs
+
+  $breadcrumb-tokens: (
+    --breadcrumb-divider-color: var(--fg-body),
+    --breadcrumb-link-active-color: var(--fg-body),
+    --breadcrumb-link-color: var(--fg-body),
+  ) !default
+);

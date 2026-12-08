@@ -1,0 +1,130 @@
+// Vapor 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Vapor is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Body
+
+  body {
+    min-height: 100vh;
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 30%, transparent), 0 0 2px color-mix(in srgb, currentcolor 30%, transparent), 0 0 5px color-mix(in srgb, currentcolor 20%, transparent);
+    background-image: linear-gradient(light-dark(transparent, #170830) 0%, light-dark(transparent, #1a0933) 7%, light-dark(transparent, #1a0933) 80%, light-dark(transparent, #0c1f4c) 100%);
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 60%, transparent), 0 0 3px color-mix(in srgb, currentcolor 50%, transparent), 0 0 .5rem color-mix(in srgb, currentcolor 30%, transparent), 0 0 2rem color-mix(in srgb, currentcolor 20%, transparent);
+  }
+
+  hr {
+    border-top: 1px solid var(--primary-bg);
+    box-shadow: 0 0 2px color-mix(in srgb, var(--primary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--primary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--primary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--primary-bg) 10%, transparent);
+    opacity: 1;
+  }
+
+  // Buttons
+
+  .btn-solid,
+  .btn-outline {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
+  }
+
+  .btn-outline {
+    --btn-color: light-dark(var(--theme-fg), var(--white));
+    border: 2px solid var(--theme-bg, var(--primary-bg));
+  }
+
+  // Navbar
+
+  .navbar[class*="bg-"] {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--bg, var(--primary-bg)) 10%, transparent);
+  }
+
+  .navbar-brand {
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 60%, transparent), 0 0 3px color-mix(in srgb, currentcolor 50%, transparent), 0 0 .5rem color-mix(in srgb, currentcolor 30%, transparent), 0 0 2rem color-mix(in srgb, currentcolor 20%, transparent);
+  }
+
+  // Navs
+
+  .nav-pills .nav-link.active {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--secondary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--secondary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--secondary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--secondary-bg) 10%, transparent);
+  }
+
+  .page-link {
+    border-radius: var(--radius-5);
+
+    &.active,
+    .active > & {
+      box-shadow: 0 0 2px color-mix(in srgb, var(--secondary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--secondary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--secondary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--secondary-bg) 10%, transparent);
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--white);
+    background-color: var(--theme-bg, var(--primary-bg));
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 8rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent);
+
+    a,
+    .alert-link {
+      color: var(--white);
+    }
+  }
+
+  .progress {
+    overflow: visible;
+  }
+
+  .progress-bar {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
+  }
+
+  .tooltip-inner,
+  .popover,
+  .toast,
+  .dialog {
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--primary-bg) 40%, transparent), 0 0 8rem color-mix(in srgb, var(--primary-bg) 30%, transparent);
+  }
+
+  // Containers
+
+  .card[class*="theme-"],
+  .card[class*="border-"] {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
+  }
+}

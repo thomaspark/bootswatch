@@ -1,0 +1,133 @@
+// Quartz 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Quartz is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Body
+
+  body {
+    background-image: linear-gradient(90deg, light-dark(transparent, #33b7e2), light-dark(transparent, #5e62b0), light-dark(transparent, #dc307c));
+  }
+
+  // Buttons
+
+  .btn-solid {
+    box-shadow: 1px 3px 24px -1px rgb(0 0 0 / 15%);
+  }
+
+  // Forms
+
+  .input-group-text,
+  .form-control::file-selector-button {
+    background-image: linear-gradient(125deg, light-dark(transparent, rgb(255 255 255 / 30%)), light-dark(transparent, rgb(255 255 255 / 20%)) 70%);
+    border: none;
+  }
+
+  select.form-control option {
+    color: var(--black);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      background-color: rgb(0 0 0 / 20%);
+      transition: none;
+
+      &:hover,
+      &:focus {
+        color: var(--white);
+      }
+    }
+
+    .nav-item:first-child > .nav-link {
+      border-radius: var(--radius-5) 0 0 var(--radius-5);
+    }
+
+    .nav-item:last-child > .nav-link {
+      border-radius: 0 var(--radius-5) var(--radius-5) 0;
+    }
+
+    .nav-link.active {
+      color: var(--gray-800);
+      background-color: var(--white);
+      border-radius: var(--radius-5);
+      box-shadow: 1px 3px 24px -1px rgb(0 0 0 / 15%);
+      transform: scale(1.1);
+    }
+  }
+
+  // Glass
+
+  :root:not([data-bs-theme="light"]) {
+    .menu,
+    .alert,
+    .list-group,
+    .card,
+    .accordion-item,
+    .toast,
+    .popover {
+      background-color: transparent;
+      background-image: linear-gradient(125deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 20%) 70%);
+      backdrop-filter: blur(5px);
+      border: none;
+      box-shadow: inset 1px 1px rgb(255 255 255 / 20%), inset -1px -1px rgb(255 255 255 / 10%), 1px 3px 24px -1px rgb(0 0 0 / 15%);
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    position: relative;
+    overflow: hidden;
+    color: var(--fg-body);
+
+    &[class*="theme-"]::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: .5rem;
+      height: 100%;
+      content: "";
+      background-color: var(--theme-bg);
+    }
+
+    .alert-link {
+      color: inherit;
+    }
+  }
+
+  .tooltip {
+    backdrop-filter: blur(5px);
+  }
+
+  // Containers
+
+  .card-header {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .accordion-item {
+    box-shadow: none;
+  }
+}

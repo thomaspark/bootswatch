@@ -1,385 +1,190 @@
-// Brite 5.3.8
+// Brite 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
-:root {
-  --#{$prefix}border-width: 2px;
-  --#{$prefix}border-color: #000;
-}
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
 
-[data-bs-theme="light"],
-[data-bs-theme="dark"] {
-  --#{$prefix}border-color: #000;
-}
+// The color scheme used when the page doesn't set `data-bs-theme`. Brite is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
 
-// Mixins
-
-@mixin btn-shadow(){
-  box-shadow: 3px 3px 0 0 var(--#{$prefix}border-color);
-}
-
-.table {
-  border: 2px solid $black;
-}
-
-// Navbar
-
-.navbar {
-  $navbar-border-width: 2px;
-  font-size: $font-size-lg;
-  font-weight: $headings-font-weight;
-
-  border: $navbar-border-width solid $black;
-
-  &.fixed-top {
-    border-width: 0 0 $navbar-border-width 0;
-  }
-
-  &.fixed-bottom {
-    border-width: $navbar-border-width 0 0 0;
-  }
-
-  .dropdown-toggle::after {
-    margin-left: .15em;
-    vertical-align: .15em;
-  }
-
-  &-toggler {
-    --bs-border-width: 2px;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-// Buttons
+@layer custom {
+  // Tables
 
-.btn {
-  margin: 3px 0 0 3px;
-  border-color: $black;
-  @include btn-shadow();
-  transition: all .3s;
-  transform: translate(-3px, -3px);
-
-  &:hover {
-    border-color: $black;
-    box-shadow: none;
-    transform: translate(0, 0);
+  .table {
+    border: 2px solid var(--border-color);
   }
 
-  &.disabled {
-    border-color: $black;
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
   }
 
-  &-link,
-  &-link:hover {
-    color: $black;
-  }
-}
+  // Buttons
 
-@each $color, $value in $theme-colors {
-  .btn-outline-#{$color} {
-    color: $black;
-    background-color: #{$value};
-    box-shadow: none;
-    transform: translate(0, 0);
+  .btn-solid {
+    margin: 3px 0 0 3px;
+    border-color: var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+    transition: all .3s;
+    transform: translate(-3px, -3px);
+
+    &:hover,
+    &:active,
+    &.active,
+    &.show,
+    .btn-check:checked + & {
+      --btn-hover-bg: var(--theme-bg);
+      --btn-hover-color: var(--theme-contrast);
+      --btn-hover-border-color: var(--border-color);
+      --btn-active-border-color: var(--border-color);
+      box-shadow: none;
+      transform: translate(0, 0);
+    }
+
+    &:disabled,
+    &.disabled {
+      border-color: var(--border-color);
+    }
+  }
+
+  .btn-outline {
+    margin: 3px 0 0 3px;
+    color: var(--theme-contrast, var(--fg-body));
+    background-color: var(--theme-bg, var(--bg-body));
+    border-color: var(--border-color);
+    transition: all .3s;
 
     &:hover {
-      @include btn-shadow();
+      --btn-hover-bg: var(--theme-bg, var(--bg-body));
+      --btn-hover-color: var(--theme-contrast, var(--fg-body));
+      --btn-hover-border-color: var(--border-color);
+      box-shadow: 3px 3px 0 0 var(--border-color);
       transform: translate(-3px, -3px);
     }
   }
 
-  .btn-check + .btn-#{$color},
-  .btn-check + .btn-outline-#{$color} {
-    &:hover {
-      background-color: #{$value};
-    }
-  }
-}
+  .btn-group,
+  .btn-group-vertical {
+    > .btn-solid,
+    > .btn-outline {
+      margin-left: 0;
 
-.btn-outline-dark {
-  color: $white;
-}
-
-.btn-group {
-  .btn {
-    margin-left: 0;
-  }
-
-  > .btn.active {
-    z-index: 0;
-  }
-}
-
-.btn-group,
-.btn-group-vertical {
-  .btn {
-    &:hover,
-    &:active,
-    &:focus {
-      z-index: 0;
-    }
-
-  }
-
-  > .btn-check:focus + .btn,
-  > .btn-check:checked + .btn {
-    z-index: 0;
-  }
-}
-
-.btn-check + .btn {
-  border-color: $black;
-  @include btn-shadow();
-  transform: translate(-3px, -3px);
-}
-
-.btn-check + .btn:hover {
-  color: $black;
-  border-color: $black;
-}
-
-.btn-check:checked + .btn,
-:not(.btn-check) + .btn:active,
-.btn:first-child:active,
-.btn.active,
-.btn.show {
-  border-color: $black;
-  box-shadow: none;
-  transform: translate(0, 0);
-}
-
-@include color-mode(dark) {
-  .btn-link,
-  .btn-link:hover {
-    color: #fff;
-  }
-}
-
-// Typography
-
-a {
-  font-weight: $headings-font-weight;
-}
-
-// Forms
-
-.form-range {
-
-  &:not([disabled])::-moz-range-progress {
-    height: .6rem;
-    background-color: $primary;
-    border-radius: 6px 0 0 6px;
-  }
-
-  &:not([disabled])::-ms-fill-lower {
-    height: .6rem;
-    background-color: $primary;
-    border-radius: 6px 0 0 6px;
-  }
-
-  &::-webkit-slider-runnable-track {
-    border: 2px solid $black;
-  }
-
-  &::-moz-range-track {
-    border: 2px solid $black;
-  }
-
-  &::-webkit-slider-thumb {
-    margin-top: -.4rem;
-  }
-
-  &::-moz-range-thumb {
-    margin-top: -.4rem;
-  }
-
-  &:focus::-webkit-slider-thumb {
-    box-shadow: none;
-  }
-
-  &:focus::-moz-range-thumb {
-    box-shadow: none;
-  }
-}
-
-// Navs
-
-.nav {
-  &:not(.nav-tabs, .nav-pills) {
-    .nav-link {
-      &.active {
-        font-weight: 700;
+      &:hover,
+      &:active,
+      &:focus {
+        z-index: 0;
       }
     }
   }
-}
 
-.nav-tabs {
-  gap: 4px;
-  padding: .4rem .4rem calc(.4rem + 2px);
-  font-weight: $headings-font-weight;
-  border: 2px solid $black;
-  border-radius: $border-radius-lg;
-
-  .nav-link {
-    border-width: 2px;
-    border-radius: $border-radius;
-
-    &.active,
-    &:hover {
-      border: 2px solid $black;
-    }
-  }
-}
-
-.tab-content {
-  padding: 1rem;
-  margin-top: 1rem;
-  border: 2px solid $black;
-  border-radius: $border-radius-lg;
-}
-
-.nav-pills {
-  gap: 4px;
-  font-weight: $headings-font-weight;
-
-  .nav-link {
-    border: 2px solid $black;
-  }
-}
-
-.breadcrumb {
-  font-weight: $headings-font-weight;
-  border: 2px solid $black;
+  // Typography
 
   a {
-    color: $black;
+    font-weight: var(--font-weight-medium);
   }
-}
 
-.dropdown-menu {
-  @include btn-shadow();
-  border-radius: $border-radius;
-}
-
-.dropdown-header {
-  font-weight: 700;
-}
-
-.dropdown-item:hover,
-.dropdown-item:focus {
-  color: #000;
-}
-
-@each $color, $value in $theme-colors {
-  .list-group-item-#{$color} {
-    color: $black;
-    background-color: #{$value};
-    border-color: $black;
+  hr {
+    border-top-width: 2px;
+    opacity: 1;
   }
-}
 
-.list-group-item-dark {
-  color: $white;
-}
+  // Forms
 
-@include color-mode(dark) {
-  .nav-tabs,
+  .form-label {
+    font-weight: var(--font-weight-medium);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    gap: 4px;
+    padding: .4rem .4rem calc(.4rem + 2px);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-7);
+
+    .nav-link {
+      border-width: 2px;
+      border-radius: var(--radius-5);
+
+      &.active,
+      &:hover {
+        border: 2px solid var(--border-color);
+      }
+    }
+  }
+
   .nav-pills {
+    gap: 4px;
+    font-weight: var(--font-weight-medium);
+
     .nav-link {
-      --#{$prefix}nav-link-color: #fff;
-
-      &:hover,
-      &:focus {
-        --#{$prefix}nav-link-hover-color: #fff;
-      }
+      border: 2px solid var(--border-color);
     }
-  }
 
-  .page-link {
-    --#{$prefix}pagination-color: #fff;
-
-    &:hover {
-      --#{$prefix}pagination-hover-color: #fff;
-    }
-  }
-
-  .nav {
-    .nav-link {
-      --#{$prefix}nav-link-color: #fff;
-
-      &:hover,
-      &:focus {
-        --#{$prefix}nav-link-hover-color: #fff;
-      }
+    .nav-link.active {
+      color: var(--black);
+      background-color: var(--primary-bg);
     }
   }
 
   .breadcrumb {
-    a {
-      color: $white;
+    --breadcrumb-padding-y: .5rem;
+    --breadcrumb-padding-x: 1rem;
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+  }
+
+  .menu {
+    border: 2px solid var(--border-color);
+  }
+
+  .menu-header {
+    font-weight: var(--font-weight-bold);
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+
+    a,
+    .alert-link {
+      color: inherit;
     }
   }
 
-  .breadcrumb-item {
-    &.active {
-      --#{$prefix}breadcrumb-item-active-color: #fff;
-    }
+  .progress {
+    border: 2px solid var(--border-color);
   }
-}
 
-// Indicators
-
-.alert {
-  color: $black;
-  border: 2px solid $black;
-  @include btn-shadow();
-}
-
-.alert-link {
-  color: $black;
-}
-
-.alert-dark {
-  color: $white;
-}
-
-@each $color, $value in $theme-colors {
-  .alert-#{$color} {
-    background-color: #{$value};
+  .progress-bar {
+    border-right: 2px solid var(--border-color);
   }
-}
 
-.badge {
-  border: 2px solid $black;
-
-  &.bg-dark {
-    color: $white;
-  }
-}
-
-.progress {
-  border: 2px solid $black;
-
-  &-bar {
-    border-right: 2px solid $black;
-  }
-}
-
-.modal {
-  &-content {
-    @include btn-shadow();
-  }
-}
-
-.vr {
-  width: 2px;
-  background-color: $black;
-}
-
-@include color-mode(dark) {
-  .toast-header {
-    --#{$prefix}toast-header-color: #fff;
+  .vr {
+    width: 2px;
+    background-color: var(--border-color);
   }
 }

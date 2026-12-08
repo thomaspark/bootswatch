@@ -1,0 +1,163 @@
+// Versa 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Versa is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  ::selection {
+    color: var(--white);
+    background-color: var(--black);
+  }
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+  }
+
+  th {
+    font-weight: var(--font-weight-medium);
+  }
+
+  // Navbar
+
+  .navbar {
+    font-weight: var(--font-weight-medium);
+
+    .form-control {
+      background-color: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 8%));
+      border-width: 0;
+    }
+  }
+
+  .nav-link {
+    font-size: .875rem;
+    border-radius: var(--radius-5);
+  }
+
+  // Buttons
+
+  .btn-solid,
+  .btn-outline {
+    box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
+  }
+
+  .btn-solid.theme-secondary {
+    border-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+  }
+
+  .btn-solid.theme-primary {
+    border-color: light-dark(transparent, rgb(255 255 255 / 8%));
+  }
+
+  .btn-outline {
+    --btn-color: var(--fg-body);
+    border-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+    border-width: 1px;
+  }
+
+  // Forms
+
+  .form-control,
+  .check,
+  .radio {
+    box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
+  }
+
+  // Typography
+
+  .blockquote {
+    padding-inline: 1.5rem 0;
+    margin-bottom: 2rem;
+    border-left: 2px solid light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+  }
+
+  // Navs
+
+  .nav-tabs,
+  .nav-pills,
+  .nav-underline {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .nav-tabs .nav-link {
+    padding-inline: 1.25rem;
+    margin-inline: .25rem;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .nav-pills .nav-link {
+    padding-inline: 1.25rem;
+
+    &:hover {
+      background: none;
+    }
+
+    &.active {
+      box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
+    }
+  }
+
+  .page-link {
+    margin-inline: .375rem;
+    border-radius: var(--radius-5);
+
+    &.active,
+    .active > & {
+      box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
+    }
+  }
+
+  .menu-item {
+    border-radius: calc(.625rem - 4px);
+  }
+
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    color: var(--theme-fg, var(--alert-color));
+    background: light-dark(transparent, var(--gray-900));
+    border-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+    border-radius: var(--radius-7);
+  }
+
+  .alert-link {
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  // Containers
+
+  .list-group {
+    font-size: var(--font-size-sm);
+  }
+
+  .tooltip {
+    font-weight: var(--font-weight-light);
+  }
+
+  .vr {
+    background-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%));
+  }
+}

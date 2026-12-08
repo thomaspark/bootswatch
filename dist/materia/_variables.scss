@@ -1,126 +1,212 @@
-// Materia 5.3.8
+// Materia 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "materia" !default;
-
 //
-// Color system
-//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #eee !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #bbb !default;
-$gray-600: #666 !default;
-$gray-700: #444 !default;
-$gray-800: #222 !default;
-$gray-900: #212121 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
 
-$blue:    #2196f3 !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #e51c23 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ff9800 !default;
-$green:   #4caf50 !default;
-$teal:    #20c997 !default;
-$cyan:    #9c27b0 !default;
+  $blue:   #2196f3 !default,
+  $indigo: #6610f2 !default,
+  $purple: #6f42c1 !default,
+  $pink:   #e83e8c !default,
+  $red:    #e51c23 !default,
+  $orange: #fd7e14 !default,
+  $yellow: #ff9800 !default,
+  $green:  #4caf50 !default,
+  $teal:   #20c997 !default,
+  $cyan:   #9c27b0 !default,
+  $gray:   #bbb !default,
 
-$primary:       $blue !default;
-$secondary:     $white !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-800 !default;
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #bbb,
+    --gray-600: #666,
+    --gray-700: #444,
+    --gray-800: #222,
+    --gray-900: #212121,
+  ) !default,
 
-$min-contrast-ratio:   2.15 !default;
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--gray-200)),
+      "bg": var(--white),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-200), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-400) 50%, var(--bg-body)),
+      "contrast": var(--gray-700)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": var(--green-500),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-$enable-gradients: true !default;
+  // Body
 
-// Body
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-100)),
+  ) !default,
 
-$body-color:    $gray-700 !default;
+  $root-tokens: (
+    // Fonts
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
 
-// Fonts
+    // Buttons and inputs
+    --btn-input-padding-y: .8rem,
+    --btn-input-padding-x: 1rem,
+  ) !default,
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:    Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
-$font-size-base:            1rem !default;
-$font-weight-base:          400 !default;
+  // Forms: inputs are a single underline
 
-$line-height-base:            1.5 !default;
+  $form-control-tokens: (
+    --control-padding-x: 0,
+    --control-fg: light-dark(var(--gray-600), var(--gray-300)),
+    --control-bg: transparent,
+    --control-border-width: 0,
+    --control-border-color: transparent,
+    --control-border-radius: 0,
+    --control-placeholder-color: light-dark(rgb(0 0 0 / 40%), rgb(255 255 255 / 40%)),
+    --control-disabled-bg: transparent,
+  ) !default,
 
-// Tables
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: transparent,
+    --input-group-addon-border-color: transparent,
+  ) !default,
 
-$table-color:                 initial !default;
+  $check-tokens: (
+    --check-border-color: var(--gray-400),
+  ) !default,
 
-// Buttons
+  $radio-tokens: (
+    --radio-border-color: var(--gray-400),
+  ) !default,
 
-$input-btn-padding-y:       .8rem !default;
-$input-btn-padding-x:       1rem !default;
+  // Menus
 
-// Forms
+  $menu-tokens: (
+    --menu-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+  ) !default,
 
-$input-padding-y:                1rem !default;
-$input-padding-x:                0 !default;
-$input-padding-y-sm:             0 !default;
-$input-padding-x-sm:             0 !default;
-$input-padding-y-lg:             ($font-size-base * 1.25) !default;
-$input-padding-x-lg:             0 !default;
-$input-bg:                       transparent !default;
-$input-disabled-bg:              transparent !default;
-$input-color:                    $gray-600 !default;
-$input-border-color:             transparent !default;
-$input-border-width:             0 !default;
-$input-border-radius:            0 !default;
-$input-border-radius-lg:         0 !default;
-$input-border-radius-sm:         0 !default;
-$input-placeholder-color:        rgba(0, 0, 0, .4) !default;
-$input-group-addon-bg:           transparent !default;
+  // Navs
 
-$input-height:                          calc($line-height-base * 1em + $input-padding-y * 2) !default;
-$input-height-sm:                       $line-height-base * 1em !default;
-$input-height-lg:                       calc($line-height-base * 1em + $input-padding-y-lg * 2) !default;
+  $nav-tokens: (
+    --nav-link-disabled-color: var(--gray-500),
+  ) !default,
 
-$form-floating-height:                  3.5rem !default;
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: transparent,
+    --nav-tabs-border-width: 0,
+  ) !default,
 
-// Navs
+  // Navbar
 
-$nav-link-disabled-color:       $gray-500 !default;
-$nav-tabs-border-color:         transparent !default;
+  $navbar-tokens: (
+    --navbar-padding-y: 1rem,
+    --navbar-brand-font-size: 24px,
+  ) !default,
 
-// Navbar
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 75%, transparent),
+    --navbar-hover-color: var(--white),
+  ) !default,
 
-$navbar-padding-y:                  1rem !default;
-$navbar-dark-color:                 rgba($white, .75) !default;
-$navbar-dark-hover-color:           $white !default;
+  // Cards
 
-// Cards
+  $card-tokens: (
+    --card-border-width: 0,
+    --card-border-color: transparent,
+    --card-box-shadow: 0 1px 4px rgb(0 0 0 / 40%),
+  ) !default,
 
-$card-border-width:                 0 !default;
-$card-border-color:                 transparent !default;
+  // Tooltips
 
-// Tooltips
+  $tooltip-tokens: (
+    --tooltip-bg: var(--gray-700),
+    --tooltip-color: var(--white),
+  ) !default,
 
-$tooltip-bg:                        $gray-700 !default;
+  // Dialogs
 
-// Modals
+  $dialog-tokens: (
+    --dialog-border-color: transparent,
+    --dialog-box-shadow: 0 6px 36px rgb(0 0 0 / 30%),
+  ) !default,
 
-$modal-content-border-color:        transparent !default;
+  // Popovers
 
-// Progress bars
+  $popover-tokens: (
+    --popover-border-width: 0,
+    --popover-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+  ) !default,
 
-$progress-height:               .375rem !default;
-$progress-border-radius:        0 !default;
+  // Progress bars
 
-// Close
-
-$btn-close-color:            $white !default;
-$btn-close-opacity:          .6 !default;
-$btn-close-hover-opacity:    1 !default;
+  $progress-tokens: (
+    --progress-height: .375rem,
+    --progress-border-radius: 0,
+  ) !default
+);

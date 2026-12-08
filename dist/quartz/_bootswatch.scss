@@ -1,297 +1,133 @@
-// Quartz 5.3.8
+// Quartz 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
-$body-bg-image: linear-gradient(90deg, shade-color($cyan, 10%), shade-color($purple, 10%), shade-color($pink, 5%)) !default;
-$frosted-opacity: .3 !default;
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
 
-// Mixins
+// The color scheme used when the page doesn't set `data-bs-theme`. Quartz is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
 
-@mixin glass($opacity: $frosted-opacity, $bg: $white) {
-  border: none;
-  box-shadow: inset 1px 1px $border-color, inset -1px -1px rgba($white, .1), $box-shadow;
-  @include frost($opacity, $bg);
-
-  a {
-    color: $card-color;
-  }
-
-  .text-muted {
-    color: rgba($card-color, .7) !important;
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
   }
 }
 
-@mixin frost($opacity: $frosted-opacity, $bg: $white) {
-  background-color: transparent;
-  background-image: linear-gradient(125deg, rgba($bg, ($opacity)), rgba($bg, ($opacity - .1)) 70%);
-  backdrop-filter: blur(5px);
-}
+@layer custom {
+  // Body
 
-// Body
-
-body {
-  background-image: $body-bg-image;
-}
-
-@include color-mode(dark) {
   body {
-    color: $white;
+    background-image: linear-gradient(90deg, light-dark(transparent, #33b7e2), light-dark(transparent, #5e62b0), light-dark(transparent, #dc307c));
   }
-}
 
-// Tables
+  // Buttons
 
-.table-secondary {
-  --bs-table-hover-color: $white;
-}
+  .btn-solid {
+    box-shadow: 1px 3px 24px -1px rgb(0 0 0 / 15%);
+  }
 
-// Buttons
+  // Forms
 
-.btn {
-  &-secondary {
-    color: $white;
+  .input-group-text,
+  .form-control::file-selector-button {
+    background-image: linear-gradient(125deg, light-dark(transparent, rgb(255 255 255 / 30%)), light-dark(transparent, rgb(255 255 255 / 20%)) 70%);
     border: none;
+  }
 
-    &:hover,
-    &:focus {
-      color: $white;
+  select.form-control option {
+    color: var(--black);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      background-color: rgb(0 0 0 / 20%);
+      transition: none;
+
+      &:hover,
+      &:focus {
+        color: var(--white);
+      }
     }
 
-    &.disabled {
-      color: $white;
-    }
-  }
-}
-
-.btn-group > .btn:not(:first-child),
-.btn-group > .btn-group:not(:first-child) {
-  margin-left: 0;
-}
-
-.btn-group-vertical > .btn:not(:first-child),
-.btn-group-vertical > .btn-group:not(:first-child) {
-  margin-top: 0;
-}
-
-.bg-light .btn {
-  background-color: rgba($black, .2);
-}
-
-// Forms
-
-.input-group-text,
-.form-control::file-selector-button {
-  background-color: transparent;
-  background-image: linear-gradient(125deg, rgba($white, .3), rgba($white, .2) 70%);
-  backdrop-filter: blur(5px);
-  border: none;
-}
-
-.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
-  background-color: rgba($white, .1);
-}
-
-.input-group-text {
-  box-shadow: inset 1px 1px $border-color, inset -1px -1px rgba($white, .1);
-}
-
-.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-  margin-left: 0;
-  border-left: none;
-}
-
-.input-group:not(.has-validation) > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu),
-.input-group:not(.has-validation) > .dropdown-toggle:nth-last-child(n + 3) {
-  border-right: none;
-}
-
-.form-select:not([multiple]) {
-  transition: border-color .15s ease-in-out;
-
-  option {
-    color: $black;
-  }
-}
-
-.bg-light .form-control {
-  color: $gray-800;
-  border-color: rgba($black, .2);
-
-  &::placeholder {
-    color: rgba($black, .2);
-  }
-}
-
-// Navs
-
-.dropdown-menu {
-  @include glass(.3);
-}
-
-.nav-tabs {
-  .nav-link {
-    transition: none;
-
-    &:hover,
-    &:focus {
-      color: $white;
-      isolation: auto;
+    .nav-item:first-child > .nav-link {
+      border-radius: var(--radius-5) 0 0 var(--radius-5);
     }
 
-    &,
-    &.disabled {
-      background-color: $progress-bg;
+    .nav-item:last-child > .nav-link {
+      border-radius: 0 var(--radius-5) var(--radius-5) 0;
+    }
+
+    .nav-link.active {
+      color: var(--gray-800);
+      background-color: var(--white);
+      border-radius: var(--radius-5);
+      box-shadow: 1px 3px 24px -1px rgb(0 0 0 / 15%);
+      transform: scale(1.1);
     }
   }
 
-  .nav-item:first-child > .nav-link {
-    border-radius: $border-radius 0 0 $border-radius;
-  }
+  // Glass
 
-  .nav-item:last-child > .nav-link {
-    border-radius: 0 $border-radius $border-radius 0;
-  }
-
-  .nav-item .nav-link.active,
-  .nav-item.show .nav-link {
-    @include glass(1, $white);
-    border-radius: $border-radius;
-    transform: scale(1.1);
-
-    &:hover,
-    &:focus {
-      color: $gray-800;
+  :root:not([data-bs-theme="light"]) {
+    .menu,
+    .alert,
+    .list-group,
+    .card,
+    .accordion-item,
+    .toast,
+    .popover {
+      background-color: transparent;
+      background-image: linear-gradient(125deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 20%) 70%);
+      backdrop-filter: blur(5px);
+      border: none;
+      box-shadow: inset 1px 1px rgb(255 255 255 / 20%), inset -1px -1px rgb(255 255 255 / 10%), 1px 3px 24px -1px rgb(0 0 0 / 15%);
     }
   }
 
-  .dropdown-menu {
-    border-radius: $border-radius;
-  }
-}
+  // Indicators
 
-.nav-pills {
-  .nav-link {
-    transition: none;
+  .alert {
+    position: relative;
+    overflow: hidden;
+    color: var(--fg-body);
 
-    &:hover,
-    &:focus {
-      color: $white;
-      isolation: auto;
-    }
-  }
-}
-
-// Indicators
-
-.alert {
-  @include glass();
-  position: relative;
-  overflow: hidden;
-  color: $white;
-
-  @each $color, $value in $theme-colors {
-    $opacity: .7;
-    &-#{$color}::after {
+    &[class*="theme-"]::after {
       position: absolute;
       top: 0;
       left: 0;
       width: .5rem;
       height: 100%;
       content: "";
-      background-color: $value;
+      background-color: var(--theme-bg);
+    }
+
+    .alert-link {
+      color: inherit;
     }
   }
 
-  .alert-link {
-    color: $card-color;
-  }
-}
-
-.badge {
-  &.bg-secondary {
-    --bs-bg-opacity: .4;
+  .tooltip {
+    backdrop-filter: blur(5px);
   }
 
-  &.bg-light {
-    color: $gray-800;
-  }
-}
+  // Containers
 
-// Containers
-
-.list-group {
-  @include glass();
-}
-
-.card {
-  @include glass();
-
-  @each $color, $value in $theme-colors {
-    @if ($color == secondary) {
-      --bs-secondary-rgb: transparent;
-    } @else {
-      &.bg-#{$color} {
-        background-image: none;
-      }
-    }
+  .card-header {
+    font-weight: var(--font-weight-bold);
   }
 
-  &.bg-light {
-    .card-header,
-    .card-body {
-      color: $gray-800;
-    }
+  .accordion-item {
+    box-shadow: none;
   }
-
-  &.border {
-    @each $color, $value in $theme-colors {
-      &-#{$color} {
-        @include glass();
-
-        .card-header {
-          background-color: $value !important;
-          border-bottom: none;
-
-          @if ($color == light) {
-            color: $gray-800;
-          }
-        }
-      }
-    }
-  }
-
-  &-header {
-    font-weight: $headings-font-weight;
-  }
-}
-
-.accordion-item {
-  @include glass();
-  box-shadow: none;
-}
-
-.toast {
-  @include glass();
-}
-
-.popover {
-  @include glass();
-
-  &-header {
-    border-bottom-color: $border-color;
-  }
-}
-
-.tooltip {
-  backdrop-filter: blur(5px);
-}
-
-.modal-content {
-  @include glass();
-}
-
-.offcanvas {
-  @include glass();
 }

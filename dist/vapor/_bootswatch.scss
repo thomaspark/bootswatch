@@ -1,6 +1,7 @@
-// Vapor 5.3.8
+// Vapor 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
 // Variables
 
@@ -9,27 +10,31 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&disp
   @import url("#{$web-font-path}");
 }
 
-$outrun: false !default;
+// The color scheme used when the page doesn't set `data-bs-theme`. Vapor is a
+// dark theme, so it stays dark even when the system prefers light. Set to
+// `light dark` to follow the system instead.
+$color-scheme: dark !default;
 
-// Mixins
-
-@mixin text-shadow($color) {
-  text-shadow: 0 0 1px rgba($color, .6), 0 0 3px rgba($color, .5), 0 0 .5rem rgba($color, .3), 0 0 2rem rgba($color, .2);
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
 }
 
-@mixin text-shadow-sm($color) {
-  text-shadow: 0 0 1px rgba($color, .3), 0 0 2px rgba($color, .3), 0 0 5px rgba($color, .2);
-}
+@layer custom {
+  // Body
 
-@mixin box-shadow($color) {
-  box-shadow: 0 0 2px rgba($color, .9), 0 0 4px rgba($color, .4), 0 0 1rem rgba($color, .3), 0 0 4rem rgba($color, .1);
-}
+  body {
+    min-height: 100vh;
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 30%, transparent), 0 0 2px color-mix(in srgb, currentcolor 30%, transparent), 0 0 5px color-mix(in srgb, currentcolor 20%, transparent);
+    background-image: linear-gradient(light-dark(transparent, #170830) 0%, light-dark(transparent, #1a0933) 7%, light-dark(transparent, #1a0933) 80%, light-dark(transparent, #0c1f4c) 100%);
+  }
 
-@mixin box-shadow-lg($color) {
-  box-shadow: 0 0 2rem rgba(tint-color($color, 10%), .4), 0 0 8rem rgba(tint-color($color, 10%), .3);
-}
+  // Typography
 
-@mixin header-shadow($color) {
   h1,
   h2,
   h3,
@@ -42,296 +47,84 @@ $outrun: false !default;
   .h4,
   .h5,
   .h6 {
-    @include text-shadow($color);
-  }
-}
-
-// Body
-
-body {
-  min-height: 100vh;
-  background-image: linear-gradient(shade-color($body-bg, 10%) 0%, $body-bg 7%, $body-bg 80%, shade-color(#173e98, 50%) 100%);
-  @include text-shadow-sm($body-color);
-
-  @if ($outrun) {
-    position: relative;
-    overflow-x: hidden;
-
-    &::after {
-      position: absolute;
-      bottom: 0;
-      left: -50vw;
-      z-index: -1;
-      display: block;
-      width: 200vw;
-      height: 100vh;
-      content: "";
-      background-image: repeating-linear-gradient(rgba($blue, .6) 0 1px, transparent 1px 100%), repeating-linear-gradient(90deg, rgba($blue, .6) 0 1px, transparent 1px 100%);
-      background-size: 200px 200px;
-      transform: perspective(50vh) rotateX(50deg) translateY(-11.3vh) translateZ(10px);
-      transform-origin: center center;
-    }
-  }
-}
-
-// Typography
-
-@include header-shadow($cyan);
-
-.text {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @include text-shadow-sm($value);
-    }
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 60%, transparent), 0 0 3px color-mix(in srgb, currentcolor 50%, transparent), 0 0 .5rem color-mix(in srgb, currentcolor 30%, transparent), 0 0 2rem color-mix(in srgb, currentcolor 20%, transparent);
   }
 
-  &-white {
-    @include text-shadow-sm($white);
-    @include header-shadow($white);
+  hr {
+    border-top: 1px solid var(--primary-bg);
+    box-shadow: 0 0 2px color-mix(in srgb, var(--primary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--primary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--primary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--primary-bg) 10%, transparent);
+    opacity: 1;
   }
 
-  &-muted {
-    @include text-shadow-sm(shade-color($text-muted, 20%));
-  }
-}
+  // Buttons
 
-a {
-  @include text-shadow-sm($link-color);
-}
-
-.blockquote {
-
-  &-footer {
-    @include text-shadow-sm(shade-color($blockquote-footer-color, 20%));
-  }
-}
-
-hr {
-  border-top: 1px solid $primary;
-  @include box-shadow($primary);
-  opacity: 1;
-}
-
-// Tables
-
-table,
-.table {
-  @include text-shadow-sm($white);
-}
-
-// Buttons
-
-.btn {
-  @each $color, $value in $theme-colors {
-    @if (($color != dark) or ($color != link)) {
-      &-#{$color},
-      &-outline-#{$color} {
-        @include box-shadow($value);
-      }
-    }
-
-    &-#{$color} {
-      @include text-shadow-sm($white);
-    }
-
-    &-outline-#{$color} {
-      color: $white;
-      border-width: 2px;
-    }
+  .btn-solid,
+  .btn-outline {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
   }
 
-  &-dark {
-    @include box-shadow($primary);
+  .btn-outline {
+    --btn-color: light-dark(var(--theme-fg), var(--white));
+    border: 2px solid var(--theme-bg, var(--primary-bg));
   }
 
-  &-link {
-    box-shadow: none;
-    @include text-shadow($body-color);
+  // Navbar
+
+  .navbar[class*="bg-"] {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--bg, var(--primary-bg)) 10%, transparent);
   }
 
-  &-outline-dark {
-    color: $white;
-  }
-}
-
-// Navbars
-
-.navbar {
-  @each $color, $value in $theme-colors {
-    &.bg-#{$color} {
-      @include box-shadow($value);
-    }
+  .navbar-brand {
+    text-shadow: 0 0 1px color-mix(in srgb, currentcolor 60%, transparent), 0 0 3px color-mix(in srgb, currentcolor 50%, transparent), 0 0 .5rem color-mix(in srgb, currentcolor 30%, transparent), 0 0 2rem color-mix(in srgb, currentcolor 20%, transparent);
   }
 
-  &[data-bs-theme="dark"] {
-    &,
-    a {
-      @include text-shadow-sm($white);
-    }
+  // Navs
 
-    .navbar-brand {
-      @include text-shadow($white);
-    }
+  .nav-pills .nav-link.active {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--secondary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--secondary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--secondary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--secondary-bg) 10%, transparent);
   }
 
-  &[data-bs-theme="light"] {
-    &,
-    a {
-      @include text-shadow-sm($black);
-    }
-
-    .navbar-brand {
-      @include text-shadow($black);
-    }
-  }
-}
-
-// Navs
-
-.nav-link {
-  &.disabled {
-    @include text-shadow-sm($nav-link-disabled-color);
-  }
-}
-
-.nav-tabs .nav-link.active,
-.nav-tabs .nav-item.show .nav-link {
-  @include text-shadow-sm($component-active-bg);
-}
-
-.nav-pills .nav-link.active,
-.nav-pills .show > .nav-link {
-  @include box-shadow($component-active-bg);
-}
-
-.breadcrumb {
-  &-item.active {
-    @include text-shadow-sm($breadcrumb-active-color);
-  }
-
-  &-item + .breadcrumb-item::before {
-    @include text-shadow-sm($breadcrumb-divider-color);
-  }
-}
-
-.page-link {
-  border-radius: $border-radius;
-}
-
-.page-item.active {
   .page-link {
-    @include box-shadow($component-active-bg);
-  }
-}
+    border-radius: var(--radius-5);
 
-.nav-underline {
-  .nav-link {
-    &.active {
-      @include text-shadow-sm($nav-underline-link-active-color);
-    }
-  }
-}
-
-// Forms
-
-legend {
-  @include text-shadow($body-color);
-}
-
-.valid-feedback {
-  @include text-shadow-sm($success);
-}
-
-.invalid-feedback {
-  @include text-shadow-sm($danger);
-}
-
-// Indicators
-
-.alert {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      color: $white;
-      background-color: $value;
-      @include text-shadow-sm($white);
-      @include box-shadow-lg($value);
+    &.active,
+    .active > & {
+      box-shadow: 0 0 2px color-mix(in srgb, var(--secondary-bg) 90%, transparent), 0 0 4px color-mix(in srgb, var(--secondary-bg) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--secondary-bg) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--secondary-bg) 10%, transparent);
     }
   }
 
-  .alert-link,
-  a {
-    color: $white;
-  }
+  // Indicators
 
-  @include header-shadow($white);
-}
+  .alert {
+    color: var(--white);
+    background-color: var(--theme-bg, var(--primary-bg));
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 8rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent);
 
-.progress {
-  overflow: visible;
-
-  &-bar {
-    @include box-shadow($primary);
-
-    @each $color, $value in $theme-colors {
-      &.bg-#{$color} {
-        @include box-shadow($value);
-      }
-    }
-  }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-body-bg);
-  --bs-tooltip-color: var(--bs-body-color);
-
-  &-inner,
-  .arrow {
-    @include box-shadow-lg($primary);
-  }
-}
-
-.modal,
-.popover,
-.toast {
-  @include text-shadow-sm($white);
-  @include header-shadow($white);
-}
-
-.popover,
-.toast {
-  @include box-shadow-lg($primary);
-}
-
-.modal {
-  &-content {
-    @include box-shadow-lg($primary);
-  }
-}
-
-// Containers
-
-.list-group {
-
-  &-item.active {
-    @include header-shadow($white);
-  }
-}
-
-.card {
-  background-color: transparent;
-  @include text-shadow-sm($white);
-
-  @each $color, $value in $theme-colors {
-    @if ($color != dark) {
-      &.border-#{$color} {
-        @include box-shadow($value);
-      }
+    a,
+    .alert-link {
+      color: var(--white);
     }
   }
 
-  &.border-dark {
-    @include box-shadow($primary);
+  .progress {
+    overflow: visible;
   }
 
-  @include header-shadow($white);
+  .progress-bar {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
+  }
+
+  .tooltip-inner,
+  .popover,
+  .toast,
+  .dialog {
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--primary-bg) 40%, transparent), 0 0 8rem color-mix(in srgb, var(--primary-bg) 30%, transparent);
+  }
+
+  // Containers
+
+  .card[class*="theme-"],
+  .card[class*="border-"] {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 90%, transparent), 0 0 4px color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 40%, transparent), 0 0 1rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 30%, transparent), 0 0 4rem color-mix(in srgb, var(--theme-bg, var(--primary-bg)) 10%, transparent);
+  }
 }

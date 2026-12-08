@@ -1,0 +1,192 @@
+// Sketchy 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css?family=Neucha|Cabin+Sketch&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Sketchy is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Navbar
+
+  .navbar {
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 25px 25px 55px 5px / 5px 55px 25px 25px;
+  }
+
+  .navbar-brand {
+    font-family: var(--heading-font-family);
+    font-weight: var(--font-weight-normal);
+    text-decoration: none;
+  }
+
+  // Buttons
+
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-decoration: none;
+  }
+
+  .btn-solid.theme-primary {
+    border-color: light-dark(var(--theme-bg), var(--gray-100));
+  }
+
+  // Typography
+
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: var(--body-font-family);
+  }
+
+  b,
+  strong {
+    font-family: var(--heading-font-family);
+  }
+
+  blockquote {
+    border-radius: 15px 27px 25px 25px / 25px 25px 305px 635px;
+  }
+
+  pre {
+    border: 2px solid var(--border-color);
+    border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+  }
+
+  // Forms
+
+  textarea.form-control,
+  select.form-control {
+    border-radius: 55px 225px 15px 25px / 25px 25px 35px 355px;
+  }
+
+  .check {
+    border-color: var(--border-color);
+    border-radius: 2px 8px 2px 4px / 5px 3px;
+  }
+
+  .radio {
+    border-color: var(--border-color);
+    border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+  }
+
+  .switch {
+    border-color: var(--border-color);
+    border-radius: 30% 35% 30% 30% / 30% 50% 30% 45%;
+  }
+
+  // Navs
+
+  .menu {
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    border-radius: 555px 25px 25px / 25px 25px 25px 555px;
+  }
+
+  .menu-item {
+    border-radius: 0;
+  }
+
+  .list-group {
+    overflow: hidden;
+    border-radius: 45px 15px 35px 5px / 15px 5px 15px 65px;
+  }
+
+  .nav-link,
+  .page-link,
+  .list-group-item,
+  .menu-item {
+    text-decoration: none;
+  }
+
+  .nav-tabs {
+    .nav-link {
+      border-radius: 45px 15px 225px 5px / 25px 225px 25px 255px;
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 255px 25px 225px / 25px 225px 25px 255px;
+  }
+
+  .pagination {
+    gap: 2px;
+
+    .page-link {
+      border-radius: 425px 255px 25px 25px / 25px 25px 5px;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    border-radius: 255px 25px 225px / 25px 225px 25px 255px;
+  }
+
+  .progress {
+    border: 2px solid var(--border-color);
+    border-radius: 255px 25px 225px / 25px 225px 25px 255px;
+  }
+
+  // Containers
+
+  .card {
+    border-radius: 5px / 25px 25px 25px 5px;
+  }
+
+  .card-header {
+    border-color: inherit;
+    border-bottom-width: 2px;
+  }
+
+  .card-footer {
+    border-top-width: 2px;
+  }
+
+  .toast {
+    border-radius: 10px 10px 15px 5px / 5px 15px;
+  }
+
+  .toast-header {
+    font-family: var(--heading-font-family);
+  }
+
+  .dialog {
+    border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+  }
+
+  .popover {
+    border-radius: 45px 85px 15px 25px / 15px 10px 35px 555px;
+  }
+
+  .tooltip-inner {
+    border-radius: 255px 25px 225px / 25px 225px 25px 255px;
+  }
+
+  .img-thumbnail {
+    border-radius: 255px 25px 225px / 25px 225px 25px 255px;
+  }
+}

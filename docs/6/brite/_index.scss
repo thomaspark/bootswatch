@@ -1,0 +1,14 @@
+// Brite 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Brite's variables, then
+// Brite's own rules.
+//
+//   @use "bootswatch/dist/brite";
+//
+// Override any Bootstrap or Brite variable with `with (...)`:
+//
+//   @use "bootswatch/dist/brite" with ($blue: #1a2530, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

@@ -1,0 +1,190 @@
+// Brite 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+// This theme loads no web font. The option is kept so every theme takes it.
+$web-font-path: false !default;
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Brite is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Tables
+
+  .table {
+    border: 2px solid var(--border-color);
+  }
+
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+  }
+
+  // Buttons
+
+  .btn-solid {
+    margin: 3px 0 0 3px;
+    border-color: var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+    transition: all .3s;
+    transform: translate(-3px, -3px);
+
+    &:hover,
+    &:active,
+    &.active,
+    &.show,
+    .btn-check:checked + & {
+      --btn-hover-bg: var(--theme-bg);
+      --btn-hover-color: var(--theme-contrast);
+      --btn-hover-border-color: var(--border-color);
+      --btn-active-border-color: var(--border-color);
+      box-shadow: none;
+      transform: translate(0, 0);
+    }
+
+    &:disabled,
+    &.disabled {
+      border-color: var(--border-color);
+    }
+  }
+
+  .btn-outline {
+    margin: 3px 0 0 3px;
+    color: var(--theme-contrast, var(--fg-body));
+    background-color: var(--theme-bg, var(--bg-body));
+    border-color: var(--border-color);
+    transition: all .3s;
+
+    &:hover {
+      --btn-hover-bg: var(--theme-bg, var(--bg-body));
+      --btn-hover-color: var(--theme-contrast, var(--fg-body));
+      --btn-hover-border-color: var(--border-color);
+      box-shadow: 3px 3px 0 0 var(--border-color);
+      transform: translate(-3px, -3px);
+    }
+  }
+
+  .btn-group,
+  .btn-group-vertical {
+    > .btn-solid,
+    > .btn-outline {
+      margin-left: 0;
+
+      &:hover,
+      &:active,
+      &:focus {
+        z-index: 0;
+      }
+    }
+  }
+
+  // Typography
+
+  a {
+    font-weight: var(--font-weight-medium);
+  }
+
+  hr {
+    border-top-width: 2px;
+    opacity: 1;
+  }
+
+  // Forms
+
+  .form-label {
+    font-weight: var(--font-weight-medium);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    gap: 4px;
+    padding: .4rem .4rem calc(.4rem + 2px);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-7);
+
+    .nav-link {
+      border-width: 2px;
+      border-radius: var(--radius-5);
+
+      &.active,
+      &:hover {
+        border: 2px solid var(--border-color);
+      }
+    }
+  }
+
+  .nav-pills {
+    gap: 4px;
+    font-weight: var(--font-weight-medium);
+
+    .nav-link {
+      border: 2px solid var(--border-color);
+    }
+
+    .nav-link.active {
+      color: var(--black);
+      background-color: var(--primary-bg);
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .5rem;
+    --breadcrumb-padding-x: 1rem;
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+  }
+
+  .menu {
+    border: 2px solid var(--border-color);
+  }
+
+  .menu-header {
+    font-weight: var(--font-weight-bold);
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+
+    a,
+    .alert-link {
+      color: inherit;
+    }
+  }
+
+  .progress {
+    border: 2px solid var(--border-color);
+  }
+
+  .progress-bar {
+    border-right: 2px solid var(--border-color);
+  }
+
+  .vr {
+    width: 2px;
+    background-color: var(--border-color);
+  }
+}
