@@ -29,6 +29,14 @@ $color-scheme: dark !default;
     background-image: linear-gradient(90deg, light-dark(transparent, #33b7e2), light-dark(transparent, #5e62b0), light-dark(transparent, #dc307c));
   }
 
+  // Navbar
+
+  // A dark navbar on the light page gets the gradient that the dark page has
+  // behind it, so its translucent background still reads.
+  :root[data-bs-theme="light"] .navbar.bg-2[data-bs-theme="dark"] {
+    background-image: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 12%)), linear-gradient(90deg, #33b7e2, #5e62b0, #dc307c);
+  }
+
   // Buttons
 
   .btn-solid {
