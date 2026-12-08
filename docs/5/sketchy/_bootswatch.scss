@@ -63,34 +63,40 @@ $border-radius-sm-sketchy: 255px 25px 225px 25px / 25px 225px 25px 255px;
   opacity: 0;
 }
 
-[data-bs-theme="dark"] .btn-primary {
-  --bs-btn-bg: #{$gray-100};
-  --bs-btn-hover-bg: #{$gray-300};
-  --bs-btn-active-bg: #{$gray-400};
-  --bs-btn-disabled-bg: #{$gray-500};
-  --bs-btn-color: #{$black};
-  --bs-btn-hover-color: #{$black};
-  --bs-btn-active-color: #{$black};
-  --bs-btn-disabled-color: #{$black};
+@include color-mode(dark) {
+  .btn-primary {
+    --bs-btn-bg: #{$gray-100};
+    --bs-btn-hover-bg: #{$gray-300};
+    --bs-btn-active-bg: #{$gray-400};
+    --bs-btn-disabled-bg: #{$gray-500};
+    --bs-btn-color: #{$black};
+    --bs-btn-hover-color: #{$black};
+    --bs-btn-active-color: #{$black};
+    --bs-btn-disabled-color: #{$black};
+  }
 }
 
-[data-bs-theme="dark"] .btn-outline-primary {
-  --bs-btn-hover-bg: #{$gray-300};
-  --bs-btn-active-bg: #{$gray-100};
-  --bs-btn-disabled-bg: #{$gray-500};
-  --bs-btn-border-color: #{$gray-100};
-  --bs-btn-hover-border-color: #{$gray-300};
-  --bs-btn-active-border-color: #{$gray-100};
-  --bs-btn-disabled-border-color: #{$gray-500};
-  --bs-btn-color: #{$gray-100};
-  --bs-btn-hover-color: #{$black};
-  --bs-btn-active-color: #{$black};
-  --bs-btn-disabled-color: #{$black};
+@include color-mode(dark) {
+  .btn-outline-primary {
+    --bs-btn-hover-bg: #{$gray-300};
+    --bs-btn-active-bg: #{$gray-100};
+    --bs-btn-disabled-bg: #{$gray-500};
+    --bs-btn-border-color: #{$gray-100};
+    --bs-btn-hover-border-color: #{$gray-300};
+    --bs-btn-active-border-color: #{$gray-100};
+    --bs-btn-disabled-border-color: #{$gray-500};
+    --bs-btn-color: #{$gray-100};
+    --bs-btn-hover-color: #{$black};
+    --bs-btn-active-color: #{$black};
+    --bs-btn-disabled-color: #{$black};
+  }
 }
 
-[data-bs-theme="dark"] .btn-outline-secondary,
-[data-bs-theme="dark"] .btn-outline-dark {
-  --bs-btn-color: #{$white};
+@include color-mode(dark) {
+  .btn-outline-secondary,
+  .btn-outline-dark {
+    --bs-btn-color: #{$white};
+  }
 }
 
 // Typography
@@ -289,7 +295,7 @@ select.form-control {
   }
 }
 
-[data-bs-theme="dark"] {
+@include color-mode(dark) {
   [type="radio"]::before {
     border-color: $white;
   }
@@ -451,9 +457,11 @@ select.form-control {
   border-radius: $border-radius-sm-sketchy;
 }
 
-[data-bs-theme="dark"] .progress,
-[data-bs-theme="dark"] .progress-stacked {
-  background-color: $secondary;
+@include color-mode(dark) {
+  .progress,
+  .progress-stacked {
+    background-color: $secondary;
+  }
 }
 
 // Containers

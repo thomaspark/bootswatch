@@ -149,9 +149,11 @@
   transform: translate(0, 0);
 }
 
-[data-bs-theme="dark"] .btn-link,
-[data-bs-theme="dark"] .btn-link:hover {
-  color: #fff;
+@include color-mode(dark) {
+  .btn-link,
+  .btn-link:hover {
+    color: #fff;
+  }
 }
 
 // Typography
@@ -282,7 +284,7 @@ a {
   color: $white;
 }
 
-[data-bs-theme="dark"] {
+@include color-mode(dark) {
   .nav-tabs,
   .nav-pills {
     .nav-link {
@@ -376,6 +378,8 @@ a {
   background-color: $black;
 }
 
-[data-bs-theme="dark"] .toast-header {
-  --#{$prefix}toast-header-color: #fff;
+@include color-mode(dark) {
+  .toast-header {
+    --#{$prefix}toast-header-color: #fff;
+  }
 }
