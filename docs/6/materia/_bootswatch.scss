@@ -29,7 +29,7 @@ $color-scheme: light !default;
 
   .navbar {
     border: none;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
 
     &[data-bs-theme="dark"] .form-control {
       color: var(--white);
@@ -48,25 +48,27 @@ $color-scheme: light !default;
   // Buttons
 
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    text-transform: uppercase;
-    transition: color .4s, background-color .4s, border-color .4s, box-shadow .4s;
+    --btn-border-radius: var(--radius-pill);
+    transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s;
   }
 
-  .btn-solid,
-  .btn-outline {
-    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
-
-    &:active {
-      box-shadow: 2px 2px 4px rgb(0 0 0 / 40%);
-    }
+  .btn-group > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .btn-group-vertical > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --btn-border-radius: 1.25rem;
   }
 
   .btn-solid {
     border-color: transparent;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
 
     &:hover {
-      --btn-hover-bg: color-mix(in srgb, var(--black) 12%, var(--theme-bg));
+      --btn-hover-bg: color-mix(in srgb, var(--black) 8%, var(--theme-bg));
       --btn-hover-border-color: transparent;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+    }
+
+    &:active {
+      box-shadow: none;
     }
   }
 
@@ -139,7 +141,6 @@ $color-scheme: light !default;
   .alert {
     color: var(--theme-contrast, var(--alert-color));
     background-color: var(--theme-bg, var(--alert-bg));
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 15%), transparent);
     border: none;
 
     h1,
@@ -161,6 +162,13 @@ $color-scheme: light !default;
   // Containers
 
   .dialog {
-    border-radius: .2rem;
+    border-radius: 1.5rem;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

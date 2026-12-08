@@ -29,13 +29,6 @@ $color-scheme: light !default;
     border-color: light-dark(#ccc, var(--gray-600));
   }
 
-  // Forms
-
-  .form-control:focus {
-    border-color: var(--primary-bg);
-    box-shadow: 0 0 5px rgb(100 65 164 / 40%);
-  }
-
   // Navs
 
   .nav-tabs {
@@ -53,5 +46,27 @@ $color-scheme: light !default;
 
   .list-group-item.active {
     font-weight: var(--font-weight-bold);
+  }
+
+  .list-group {
+    overflow: hidden;
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

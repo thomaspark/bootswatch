@@ -196,19 +196,19 @@
   --bs-brown-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.12 54deg));
   --bs-brown-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.12 54deg));
   --bs-brown-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.12 54deg));
-  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, #bbb);
-  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, #bbb);
-  --bs-gray-100: #f8f9fa;
+  --bs-gray-025: #fbfbfc;
+  --bs-gray-050: #f6f7f8;
+  --bs-gray-100: #f1f2f3;
   --bs-gray-200: #eee;
-  --bs-gray-300: #dee2e6;
-  --bs-gray-400: #ced4da;
-  --bs-gray-500: #bbb;
+  --bs-gray-300: #dadadd;
+  --bs-gray-400: #c3c4c7;
+  --bs-gray-500: #a4a4a8;
   --bs-gray-600: #666;
   --bs-gray-700: #444;
-  --bs-gray-800: #222;
-  --bs-gray-900: #212121;
-  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, #bbb);
-  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, #bbb);
+  --bs-gray-800: #37383a;
+  --bs-gray-900: #242426;
+  --bs-gray-950: #18181a;
+  --bs-gray-975: #0f0f11;
   --bs-pewter-025: color-mix(in oklch, var(--bs-white) 94%, oklch(65% 0.01 290deg));
   --bs-pewter-050: color-mix(in oklch, var(--bs-white) 90%, oklch(65% 0.01 290deg));
   --bs-pewter-100: color-mix(in oklch, var(--bs-white) 80%, oklch(65% 0.01 290deg));
@@ -236,7 +236,7 @@
   --bs-body-line-height: 1.5;
   --bs-heading-color: inherit;
   --bs-hr-border-color: var(--bs-border-color);
-  --bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
+  --bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
   --bs-link-decoration: underline;
   --bs-link-underline-offset: 0.2em;
   --bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, #000);
@@ -268,10 +268,10 @@
   --bs-btn-input-bg: var(--bs-bg-body);
   --bs-btn-input-gap: 0.375rem;
   --bs-btn-input-min-height: 2.375rem;
-  --bs-btn-input-padding-y: 0.8rem;
-  --bs-btn-input-padding-x: 1rem;
+  --bs-btn-input-padding-y: 0.625rem;
+  --bs-btn-input-padding-x: 1.5rem;
   --bs-btn-input-font-size: var(--bs-body-font-size);
-  --bs-btn-input-font-weight: var(--bs-font-weight-normal);
+  --bs-btn-input-font-weight: var(--bs-font-weight-medium);
   --bs-btn-input-line-height: var(--bs-body-line-height);
   --bs-btn-input-border-radius: var(--bs-radius-5);
   --bs-btn-input-xs-gap: var(--bs-spacer-1);
@@ -7282,8 +7282,8 @@
     --bs-card-subtitle-color: inherit;
     --bs-card-border-width: 0;
     --bs-card-border-color: transparent;
-    --bs-card-border-radius: var(--bs-radius-7);
-    --bs-card-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    --bs-card-border-radius: 0.75rem;
+    --bs-card-box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
     --bs-card-inner-border-radius: calc(var(--bs-card-border-radius) - var(--bs-border-width));
     --bs-card-cap-padding-y: var(--bs-spacer-3);
     --bs-card-cap-padding-x: var(--bs-spacer-5);
@@ -7921,13 +7921,13 @@
     --bs-menu-font-size: var(--bs-font-size-sm);
     --bs-menu-color: var(--bs-fg-body);
     --bs-menu-bg: var(--bs-bg-body);
-    --bs-menu-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    --bs-menu-box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
     --bs-menu-divider-bg: var(--bs-border-color-translucent);
     --bs-menu-divider-margin-y: 0.125rem;
     --bs-menu-divider-margin-x: 0.25rem;
     --bs-menu-item-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-bg: var(--bs-bg-1);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
     --bs-menu-item-focus-color: light-dark(var(--bs-white), var(--bs-gray-900));
     --bs-menu-item-focus-bg: light-dark(var(--bs-gray-700), var(--bs-gray-200));
     --bs-menu-item-active-color: var(--bs-primary-contrast);
@@ -8681,7 +8681,7 @@
 @layer components {
   .navbar {
     --bs-navbar-padding-x: 0;
-    --bs-navbar-padding-y: 1rem;
+    --bs-navbar-padding-y: 0.75rem;
     --bs-navbar-min-height: 3.5rem;
     --bs-navbar-color: var(--bs-fg-2);
     --bs-navbar-hover-color: var(--bs-fg-1);
@@ -8689,7 +8689,7 @@
     --bs-navbar-active-color: var(--bs-fg-body);
     --bs-navbar-brand-padding-y: 0.375rem;
     --bs-navbar-brand-margin-end: 1rem;
-    --bs-navbar-brand-font-size: 24px;
+    --bs-navbar-brand-font-size: 1.375rem;
     --bs-navbar-brand-font-weight: var(--bs-font-weight-medium);
     --bs-navbar-brand-color: var(--bs-fg-body);
     --bs-navbar-brand-hover-color: var(--bs-fg-body);
@@ -10213,7 +10213,7 @@
     --bs-popover-border-color: var(--bs-border-color-translucent);
     --bs-popover-border-radius: var(--bs-radius-7);
     --bs-popover-inner-border-radius: calc(var(--bs-radius-7) - var(--bs-border-width));
-    --bs-popover-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    --bs-popover-box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
     --bs-popover-header-padding-x: var(--bs-spacer);
     --bs-popover-header-padding-y: var(--bs-spacer-3);
     --bs-popover-header-font-size: var(--bs-font-size-sm);
@@ -19434,7 +19434,7 @@
 @layer custom {
   .navbar {
     border: none;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
   }
   .navbar[data-bs-theme=dark] .form-control {
     color: var(--bs-white);
@@ -19447,23 +19447,24 @@
     color: rgba(255, 255, 255, 0.5);
   }
   :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-    text-transform: uppercase;
-    transition: color 0.4s, background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+    --bs-btn-border-radius: var(--bs-radius-pill);
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
   }
-  .btn-solid,
-  .btn-outline {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-  }
-  .btn-solid:active,
-  .btn-outline:active {
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  .btn-group > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  .btn-group-vertical > :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --bs-btn-border-radius: 1.25rem;
   }
   .btn-solid {
     border-color: transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
   }
   .btn-solid:hover {
-    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-black) 12%, var(--bs-theme-bg));
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-black) 8%, var(--bs-theme-bg));
     --bs-btn-hover-border-color: transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  }
+  .btn-solid:active {
+    box-shadow: none;
   }
   body,
   input,
@@ -19511,7 +19512,6 @@
   .alert {
     color: var(--bs-theme-contrast, var(--bs-alert-color));
     background-color: var(--bs-theme-bg, var(--bs-alert-bg));
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.15), transparent);
     border: none;
   }
   .alert h1,
@@ -19528,6 +19528,10 @@
     color: inherit;
   }
   .dialog {
-    border-radius: 0.2rem;
+    border-radius: 1.5rem;
+  }
+  .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
 }

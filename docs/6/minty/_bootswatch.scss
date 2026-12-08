@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -66,5 +66,32 @@ $color-scheme: light !default;
     h6 {
       color: inherit;
     }
+  }
+
+  .pagination {
+    gap: .25rem;
+
+    .page-link {
+      min-width: var(--pagination-min-height);
+      border-radius: var(--pagination-border-radius);
+    }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

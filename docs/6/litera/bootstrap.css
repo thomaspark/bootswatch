@@ -195,19 +195,19 @@
   --bs-brown-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.12 54deg));
   --bs-brown-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.12 54deg));
   --bs-brown-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.12 54deg));
-  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, #adb5bd);
-  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, #adb5bd);
-  --bs-gray-100: #f8f9fa;
-  --bs-gray-200: #e9ecef;
+  --bs-gray-025: #fafbfc;
+  --bs-gray-050: #f6f7f8;
+  --bs-gray-100: #f1f2f3;
+  --bs-gray-200: #e6e8ea;
   --bs-gray-300: #ddd;
-  --bs-gray-400: #ced4da;
-  --bs-gray-500: #adb5bd;
-  --bs-gray-600: #868e96;
-  --bs-gray-700: #495057;
-  --bs-gray-800: #343a40;
-  --bs-gray-900: #212529;
-  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, #adb5bd);
-  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, #adb5bd);
+  --bs-gray-400: #c2c4c7;
+  --bs-gray-500: #a2a5a8;
+  --bs-gray-600: #787b7d;
+  --bs-gray-700: #535558;
+  --bs-gray-800: #36383a;
+  --bs-gray-900: #232426;
+  --bs-gray-950: #17181a;
+  --bs-gray-975: #0e1011;
   --bs-pewter-025: color-mix(in oklch, var(--bs-white) 94%, oklch(65% 0.01 290deg));
   --bs-pewter-050: color-mix(in oklch, var(--bs-white) 90%, oklch(65% 0.01 290deg));
   --bs-pewter-100: color-mix(in oklch, var(--bs-white) 80%, oklch(65% 0.01 290deg));
@@ -235,7 +235,7 @@
   --bs-body-line-height: 1.5;
   --bs-heading-color: inherit;
   --bs-hr-border-color: var(--bs-border-color);
-  --bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
+  --bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
   --bs-link-decoration: underline;
   --bs-link-underline-offset: 0.2em;
   --bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, #000);
@@ -365,7 +365,7 @@
   --bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
   --bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
   --bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
-  --bs-warning-contrast: var(--bs-white);
+  --bs-warning-contrast: var(--bs-gray-900);
   --bs-info-base: var(--bs-cyan-500);
   --bs-info-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
@@ -3804,9 +3804,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -3902,9 +3902,9 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
+    --bs-control-box-shadow: none;
     --bs-control-action-bg: var(--bs-bg-1);
     --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
@@ -7926,8 +7926,8 @@
     --bs-menu-divider-margin-y: 0.125rem;
     --bs-menu-divider-margin-x: 0.25rem;
     --bs-menu-item-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-bg: var(--bs-bg-1);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
     --bs-menu-item-focus-color: light-dark(var(--bs-white), var(--bs-gray-900));
     --bs-menu-item-focus-bg: light-dark(var(--bs-gray-700), var(--bs-gray-200));
     --bs-menu-item-active-color: var(--bs-primary-contrast);
@@ -19444,7 +19444,8 @@
     --bs-btn-border-radius: 1.078em;
   }
   p {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    line-height: 1.6;
   }
   blockquote {
     font-style: italic;
@@ -19484,5 +19485,17 @@
   }
   .list-group {
     font-size: var(--bs-font-size-sm);
+  }
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -0.02em;
+  }
+  .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
 }

@@ -44,7 +44,8 @@ $color-scheme: light !default;
   // Typography
 
   p {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    line-height: 1.6;
   }
 
   blockquote {
@@ -101,5 +102,23 @@ $color-scheme: light !default;
 
   .list-group {
     font-size: var(--font-size-sm);
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.02em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

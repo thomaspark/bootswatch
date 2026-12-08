@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #e9ecef,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #adb5bd,
-    --gray-600: #6c757d,
-    --gray-700: #495057,
-    --gray-800: #343a40,
-    --gray-900: #212529,
+    --gray-025: #f9fbfe,
+    --gray-050: #f5f7f9,
+    --gray-100: #f0f2f4,
+    --gray-200: #e4e8ed,
+    --gray-300: #d7dbe0,
+    --gray-400: #c1c4c9,
+    --gray-500: #a0a5ab,
+    --gray-600: #767b81,
+    --gray-700: #51565b,
+    --gray-800: #35383c,
+    --gray-900: #212428,
+    --gray-950: #16191c,
+    --gray-975: #0d1013,
   ) !default,
 
   $theme-colors: (
@@ -89,7 +93,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "danger": (
       "base": var(--red-500),
@@ -120,6 +124,7 @@
     --btn-input-padding-y: .5rem,
     --btn-input-padding-x: 1rem,
     --btn-input-font-size: var(--font-size-sm),
+    --heading-font-weight: var(--font-weight-semibold),
   ) !default,
 
   // Buttons
@@ -153,8 +158,8 @@
     --menu-font-size: var(--font-size-sm),
     --menu-item-padding-y: .5rem,
     --menu-item-padding-x: 1rem,
-    --menu-item-hover-color: var(--white),
-    --menu-item-hover-bg: var(--primary-bg),
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default,
 
   // Pagination
@@ -195,5 +200,12 @@
   $list-group-tokens: (
     --list-group-item-padding-y: 1rem,
     --list-group-item-padding-x: 1.5rem,
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default
 );

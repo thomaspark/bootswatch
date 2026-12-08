@@ -11,7 +11,7 @@
 
   $blue:   #007bff !default,
   $indigo: #6610f2 !default,
-  $purple: #6f42c1 !default,
+  $purple: #a78bda !default,
   $pink:   #f3969a !default,
   $red:    #ff7851 !default,
   $orange: #fd7e14 !default,
@@ -24,22 +24,37 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
-    --gray-200: #f7f7f9,
-    --gray-300: #eceeef,
-    --gray-400: #ced4da,
-    --gray-500: #aaa,
-    --gray-600: #888,
-    --gray-700: #5a5a5a,
-    --gray-800: #343a40,
-    --gray-900: #212529,
+    --gray-025: #f9fcfb,
+    --gray-050: #f5f7f6,
+    --gray-100: #f0f2f1,
+    --gray-200: #f5f8f7,
+    --gray-300: #e9eeec,
+    --gray-400: #c0c5c3,
+    --gray-500: #a3adaa,
+    --gray-600: #7d8784,
+    --gray-700: #56605d,
+    --gray-800: #353937,
+    --gray-900: #212523,
+    --gray-950: #161918,
+    --gray-975: #0d100f,
   ) !default,
 
   // Components
 
-  $radius: .4rem !default,
+  $radius: .625rem !default,
 
   $theme-colors: (
+    "accent": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-200)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
     "primary": (
       "base": var(--teal-500),
       "fg": light-dark(var(--teal-500), var(--teal-400)),
@@ -93,7 +108,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-800)
     ),
     "danger": (
       "base": var(--red-500),
@@ -111,13 +126,16 @@
   // Body
 
   $theme-fgs: (
-    "body": light-dark(var(--gray-600), var(--gray-300)),
+    "body": light-dark(var(--gray-700), var(--gray-300)),
   ) !default,
 
   // Fonts
 
   $root-tokens: (
-    --heading-color: light-dark(var(--gray-700), var(--gray-100)),
+    --heading-color: light-dark(var(--gray-800), var(--gray-100)),
+    --heading-font-weight: var(--font-weight-semibold),
+    --link-color: light-dark(var(--teal-700), var(--teal-400)),
+    --btn-input-font-weight: var(--font-weight-medium),
   ) !default,
 
   $type-tokens: (
@@ -127,35 +145,43 @@
   // Menus
 
   $menu-tokens: (
-    --menu-item-hover-color: var(--white),
-    --menu-item-hover-bg: var(--secondary-bg),
+    --menu-item-hover-color: var(--primary-fg-emphasis),
+    --menu-item-hover-bg: var(--primary-bg-subtle),
   ) !default,
 
-  // Pagination
+  // Pagination: separate, rounded items with the active page in mint
 
   $pagination-tokens: (
-    --pagination-color: var(--white),
-    --pagination-bg: var(--primary-bg),
-    --pagination-border-color: var(--primary-bg),
-    --pagination-hover-color: var(--white),
-    --pagination-hover-bg: var(--secondary-bg),
-    --pagination-hover-border-color: var(--secondary-bg),
-    --pagination-active-color: var(--white),
-    --pagination-active-bg: var(--secondary-bg),
-    --pagination-active-border-color: var(--secondary-bg),
-    --pagination-disabled-color: var(--white),
-    --pagination-disabled-bg: #cce8e0,
-    --pagination-disabled-border-color: #cce8e0,
+    --pagination-color: var(--fg-1),
+    --pagination-bg: transparent,
+    --pagination-border-width: 0,
+    --pagination-border-color: transparent,
+    --pagination-hover-color: var(--primary-fg-emphasis),
+    --pagination-hover-bg: var(--primary-bg-subtle),
+    --pagination-hover-border-color: transparent,
+    --pagination-active-color: var(--theme-contrast, var(--primary-contrast)),
+    --pagination-active-bg: var(--theme-bg, var(--primary-bg)),
+    --pagination-active-border-color: transparent,
+    --pagination-disabled-color: var(--fg-4),
+    --pagination-disabled-bg: transparent,
+    --pagination-disabled-border-color: transparent,
   ) !default,
 
   // Breadcrumbs
 
   $breadcrumb-tokens: (
-    --breadcrumb-bg: var(--primary-bg),
-    --breadcrumb-link-color: color-mix(in oklch, var(--white) 60%, transparent),
-    --breadcrumb-link-hover-color: var(--white),
+    --breadcrumb-bg: var(--primary-bg-subtle),
+    --breadcrumb-link-color: var(--primary-fg),
+    --breadcrumb-link-hover-color: var(--primary-fg-emphasis),
     --breadcrumb-link-hover-bg: transparent,
-    --breadcrumb-link-active-color: var(--white),
-    --breadcrumb-divider-color: var(--white),
+    --breadcrumb-link-active-color: var(--primary-fg-emphasis),
+    --breadcrumb-divider-color: var(--primary-fg),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default
 );

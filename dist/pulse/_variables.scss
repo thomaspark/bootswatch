@@ -25,20 +25,24 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #fafafa,
-    --gray-200: #f9f8fc,
-    --gray-300: #ededed,
-    --gray-400: #cbc8d0,
-    --gray-500: #adb5bd,
-    --gray-600: #868e96,
-    --gray-700: #444,
-    --gray-800: #343a40,
+    --gray-025: #fbfafe,
+    --gray-050: #f7f6fa,
+    --gray-100: #f2f1f5,
+    --gray-200: #e9e6ee,
+    --gray-300: #dbd9e0,
+    --gray-400: #c5c3ca,
+    --gray-500: #a6a3ac,
+    --gray-600: #7b7981,
+    --gray-700: #56545c,
+    --gray-800: #39373c,
     --gray-900: #17141f,
+    --gray-950: #19171c,
+    --gray-975: #100e13,
   ) !default,
 
   // Options
 
-  $enable-rounded: false !default,
+  $radius: .375rem !default,
 
   $theme-colors: (
     "primary": (
@@ -130,13 +134,15 @@
 
   $root-tokens: (
     --link-hover-color: var(--primary-fg),
+    --heading-font-weight: var(--font-weight-semibold),
+    --link-color: light-dark(var(--purple-500), var(--violet-400)),
   ) !default,
 
   // Menus
 
   $menu-tokens: (
-    --menu-item-hover-color: var(--white),
-    --menu-item-hover-bg: var(--primary-bg),
+    --menu-item-hover-color: var(--primary-fg-emphasis),
+    --menu-item-hover-bg: var(--primary-bg-subtle),
   ) !default,
 
   // Navs
@@ -176,5 +182,12 @@
     --list-group-active-border-color: transparent,
     --list-group-disabled-color: color-mix(in srgb, var(--white) 30%, var(--gray-900)),
     --list-group-disabled-bg: var(--gray-900),
+  ) !default,
+
+  // Forms
+
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default
 );

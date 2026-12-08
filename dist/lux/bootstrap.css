@@ -6,7 +6,7 @@
  * Based on Bootstrap
 */
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,400&display=swap");
 /*!
   * Bootstrap  v6.0.0-alpha.2 (https://getbootstrap.com/)
   * Copyright 2011-2026 The Bootstrap Authors
@@ -196,19 +196,19 @@
   --bs-brown-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.12 54deg));
   --bs-brown-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.12 54deg));
   --bs-brown-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.12 54deg));
-  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, #adb5bd);
-  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, #adb5bd);
-  --bs-gray-100: #f8f9fa;
+  --bs-gray-025: #fafbfc;
+  --bs-gray-050: #f6f7f8;
+  --bs-gray-100: #f1f2f3;
   --bs-gray-200: #f0f1f2;
   --bs-gray-300: #e0e1e2;
   --bs-gray-400: #cdcecf;
-  --bs-gray-500: #adb5bd;
+  --bs-gray-500: #a3a5a7;
   --bs-gray-600: #919aa1;
   --bs-gray-700: #55595c;
-  --bs-gray-800: #343a40;
+  --bs-gray-800: #373839;
   --bs-gray-900: #1a1a1a;
-  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, #adb5bd);
-  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, #adb5bd);
+  --bs-gray-950: #17181a;
+  --bs-gray-975: #0e0f11;
   --bs-pewter-025: color-mix(in oklch, var(--bs-white) 94%, oklch(65% 0.01 290deg));
   --bs-pewter-050: color-mix(in oklch, var(--bs-white) 90%, oklch(65% 0.01 290deg));
   --bs-pewter-100: color-mix(in oklch, var(--bs-white) 80%, oklch(65% 0.01 290deg));
@@ -316,11 +316,11 @@
   --bs-font-size-6xl: clamp(3.75rem, 2.5rem + 6.25vw, 5rem);
   --bs-line-height-6xl: 1;
   --bs-font-weight-lighter: lighter;
-  --bs-font-weight-light: 200;
-  --bs-font-weight-normal: 300;
-  --bs-font-weight-medium: 400;
-  --bs-font-weight-semibold: 500;
-  --bs-font-weight-bold: 600;
+  --bs-font-weight-light: 300;
+  --bs-font-weight-normal: 400;
+  --bs-font-weight-medium: 500;
+  --bs-font-weight-semibold: 600;
+  --bs-font-weight-bold: 700;
   --bs-font-weight-bolder: bolder;
   --bs-primary-base: var(--bs-gray-900);
   --bs-primary-fg: light-dark(var(--bs-gray-900), var(--bs-gray-100));
@@ -366,7 +366,7 @@
   --bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
   --bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
   --bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
-  --bs-warning-contrast: var(--bs-white);
+  --bs-warning-contrast: var(--bs-gray-900);
   --bs-info-base: var(--bs-cyan-500);
   --bs-info-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
   --bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
@@ -7712,8 +7712,8 @@
     --bs-menu-divider-margin-y: 0.125rem;
     --bs-menu-divider-margin-x: 0.25rem;
     --bs-menu-item-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-color: var(--bs-menu-color, var(--bs-fg-body));
-    --bs-menu-item-hover-bg: var(--bs-bg-1);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
     --bs-menu-item-focus-color: light-dark(var(--bs-white), var(--bs-gray-900));
     --bs-menu-item-focus-bg: light-dark(var(--bs-gray-700), var(--bs-gray-200));
     --bs-menu-item-active-color: var(--bs-primary-contrast);
@@ -12821,19 +12821,19 @@
     font-weight: lighter;
   }
   .fw-light {
-    font-weight: 200;
-  }
-  .fw-normal {
     font-weight: 300;
   }
-  .fw-medium {
+  .fw-normal {
     font-weight: 400;
   }
-  .fw-semibold {
+  .fw-medium {
     font-weight: 500;
   }
-  .fw-bold {
+  .fw-semibold {
     font-weight: 600;
+  }
+  .fw-bold {
+    font-weight: 700;
   }
   .fw-bolder {
     font-weight: bolder;
@@ -19156,7 +19156,7 @@
     --bs-btn-hover-border-color: var(--bs-gray-200);
   }
   body {
-    letter-spacing: 1px;
+    letter-spacing: 0.02em;
   }
   h1,
   h2,
@@ -19165,7 +19165,7 @@
   h5,
   h6 {
     text-transform: uppercase;
-    letter-spacing: 3px;
+    letter-spacing: 0.12em;
   }
   h1,
   .h1 {
@@ -19241,5 +19241,10 @@
   .popover,
   .toast {
     box-shadow: var(--bs-box-shadow);
+  }
+  .navbar,
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  th {
+    letter-spacing: 0.08em;
   }
 }

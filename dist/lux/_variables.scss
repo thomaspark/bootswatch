@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
+    --gray-025: #fafbfc,
+    --gray-050: #f6f7f8,
+    --gray-100: #f1f2f3,
     --gray-200: #f0f1f2,
     --gray-300: #e0e1e2,
     --gray-400: #cdcecf,
-    --gray-500: #adb5bd,
+    --gray-500: #a3a5a7,
     --gray-600: #919aa1,
     --gray-700: #55595c,
-    --gray-800: #343a40,
+    --gray-800: #373839,
     --gray-900: #1a1a1a,
+    --gray-950: #17181a,
+    --gray-975: #0e0f11,
   ) !default,
 
   // Options
@@ -42,11 +46,11 @@
   // Fonts
 
   $font-weights: (
-    light: 200,
-    normal: 300,
-    medium: 400,
-    semibold: 500,
-    bold: 600,
+    light: 300,
+    normal: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
   ) !default,
 
   $theme-colors: (
@@ -103,7 +107,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "danger": (
       "base": var(--red-500),
@@ -185,6 +189,8 @@
 
   $menu-tokens: (
     --menu-font-size: var(--font-size-sm),
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default,
 
   // Navbar

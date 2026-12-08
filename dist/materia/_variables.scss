@@ -24,15 +24,19 @@
   // Bootstrap generates each scale from its 500 step. Pin the grays so they
   // match the theme's own.
   $color-tokens: (
-    --gray-100: #f8f9fa,
+    --gray-025: #fbfbfc,
+    --gray-050: #f6f7f8,
+    --gray-100: #f1f2f3,
     --gray-200: #eee,
-    --gray-300: #dee2e6,
-    --gray-400: #ced4da,
-    --gray-500: #bbb,
+    --gray-300: #dadadd,
+    --gray-400: #c3c4c7,
+    --gray-500: #a4a4a8,
     --gray-600: #666,
     --gray-700: #444,
-    --gray-800: #222,
-    --gray-900: #212121,
+    --gray-800: #37383a,
+    --gray-900: #242426,
+    --gray-950: #18181a,
+    --gray-975: #0f0f11,
   ) !default,
 
   $theme-colors: (
@@ -115,8 +119,10 @@
     --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
 
     // Buttons and inputs
-    --btn-input-padding-y: .8rem,
-    --btn-input-padding-x: 1rem,
+    --btn-input-padding-y: .625rem,
+    --btn-input-padding-x: 1.5rem,
+    --btn-input-font-weight: var(--font-weight-medium),
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
   ) !default,
 
   // Forms: inputs are a single underline
@@ -148,7 +154,9 @@
   // Menus
 
   $menu-tokens: (
-    --menu-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+    --menu-box-shadow: "0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%)",
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
   ) !default,
 
   // Navs
@@ -165,8 +173,8 @@
   // Navbar
 
   $navbar-tokens: (
-    --navbar-padding-y: 1rem,
-    --navbar-brand-font-size: 24px,
+    --navbar-padding-y: .75rem,
+    --navbar-brand-font-size: 1.375rem,
   ) !default,
 
   $navbar-dark-tokens: (
@@ -179,7 +187,8 @@
   $card-tokens: (
     --card-border-width: 0,
     --card-border-color: transparent,
-    --card-box-shadow: 0 1px 4px rgb(0 0 0 / 40%),
+    --card-box-shadow: "0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%)",
+    --card-border-radius: .75rem,
   ) !default,
 
   // Tooltips
@@ -200,7 +209,7 @@
 
   $popover-tokens: (
     --popover-border-width: 0,
-    --popover-box-shadow: 0 1px 4px rgb(0 0 0 / 30%),
+    --popover-box-shadow: "0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%)",
   ) !default,
 
   // Progress bars

@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,400&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -80,7 +80,7 @@ $color-scheme: light !default;
   // Typography
 
   body {
-    letter-spacing: 1px;
+    letter-spacing: .02em;
   }
 
   h1,
@@ -90,7 +90,7 @@ $color-scheme: light !default;
   h5,
   h6 {
     text-transform: uppercase;
-    letter-spacing: 3px;
+    letter-spacing: .12em;
   }
 
   h1,
@@ -178,5 +178,13 @@ $color-scheme: light !default;
   .popover,
   .toast {
     box-shadow: var(--box-shadow);
+  }
+
+  // Uppercase labels keep their wide tracking
+
+  .navbar,
+  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  th {
+    letter-spacing: .08em;
   }
 }
