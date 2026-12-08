@@ -5,7 +5,7 @@
 
 // Variables
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" !default;
 @if $web-font-path {
   @import url("#{$web-font-path}");
 }
@@ -32,44 +32,6 @@ $color-scheme: dark !default;
     &.bg-inverse {
       border: 1px solid light-dark(transparent, var(--gray-700));
     }
-  }
-
-  // Typography
-
-  h1,
-  .h1 {
-    font-size: 4rem;
-  }
-
-  h2,
-  .h2 {
-    font-size: 3rem;
-  }
-
-  h3,
-  .h3 {
-    font-size: 2.5rem;
-  }
-
-  h4,
-  .h4 {
-    font-size: 2rem;
-  }
-
-  h5,
-  .h5 {
-    font-size: 1.5rem;
-  }
-
-  // Forms: inputs stay light on the dark page, so text that sits on them
-  // can't follow the page's foreground color
-
-  .form-control::file-selector-button {
-    color: light-dark(var(--control-fg), var(--white));
-  }
-
-  .form-floating > label {
-    color: light-dark(var(--fg-2), var(--gray-600));
   }
 
   legend {
@@ -114,5 +76,23 @@ $color-scheme: dark !default;
       color: inherit;
       text-decoration: underline;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.02em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

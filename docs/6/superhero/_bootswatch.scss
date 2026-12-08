@@ -45,17 +45,6 @@ $color-scheme: dark !default;
     font-size: var(--font-size-sm);
   }
 
-  // Forms: inputs stay light on the dark page, so text that sits on them
-  // can't follow the page's foreground color
-
-  .form-control::file-selector-button {
-    color: light-dark(var(--control-fg), var(--gray-100));
-  }
-
-  .form-floating > label {
-    color: light-dark(var(--fg-2), var(--gray-500));
-  }
-
   // Navs
 
   .breadcrumb {
@@ -87,5 +76,23 @@ $color-scheme: dark !default;
       color: inherit;
       text-decoration: underline;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }

@@ -40,7 +40,7 @@
 
   // Options
 
-  $enable-rounded: false !default,
+  $radius: .25rem !default,
 
   $theme-colors: (
     "primary": (
@@ -96,7 +96,7 @@
       "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
       "border": light-dark(var(--yellow-300), var(--yellow-600)),
       "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
-      "contrast": var(--white)
+      "contrast": var(--gray-900)
     ),
     "danger": (
       "base": var(--red-500),
@@ -142,38 +142,15 @@
 
     --border-color: light-dark(var(--gray-200), rgb(0 0 0 / 15%)),
 
-    // Forms: inputs stay light on the dark page
-    --btn-input-fg: light-dark(var(--fg-body), var(--gray-900)),
-    --btn-input-bg: light-dark(var(--white), var(--white)),
+    --btn-input-bg: light-dark(var(--white), color-mix(in srgb, var(--black) 22%, var(--bg-body))),
+    --heading-font-weight: var(--font-weight-bold),
   ) !default,
 
   // Forms
 
   $form-control-tokens: (
-    --control-border-color: light-dark(var(--border-color), transparent),
-    --control-placeholder-color: var(--gray-500),
-    --control-action-bg: light-dark(var(--bg-1), var(--gray-600)),
-    --control-action-hover-bg: light-dark(var(--bg-2), color-mix(in srgb, var(--black) 5%, var(--gray-600))),
-    --control-disabled-color: light-dark(var(--fg-3), var(--gray-600)),
-    --control-disabled-bg: light-dark(var(--bg-2), var(--gray-100)),
-    // The dark-mode select arrow, drawn dark because inputs stay white
-    --control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"),
-  ) !default,
-
-  $input-group-addon-tokens: (
-    --input-group-addon-color: var(--fg-body),
-    --input-group-addon-bg: light-dark(var(--bg-2), var(--gray-600)),
-    --input-group-addon-border-color: light-dark(var(--border-color), transparent),
-  ) !default,
-
-  $check-tokens: (
-    --check-bg: light-dark(var(--bg-body), var(--white)),
-    --check-border-color: light-dark(var(--border-color), transparent),
-  ) !default,
-
-  $radio-tokens: (
-    --radio-bg: light-dark(var(--bg-body), var(--white)),
-    --radio-border-color: light-dark(var(--border-color), transparent),
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default,
 
   // Menus
@@ -299,5 +276,13 @@
     --breadcrumb-bg: var(--bg-2),
     --breadcrumb-link-active-color: var(--fg-body),
     --breadcrumb-divider-color: var(--fg-body),
+  ) !default,
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
   ) !default
 );

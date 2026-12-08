@@ -134,7 +134,7 @@
 
   $root-tokens: (
     // Fonts
-    --body-font-family: "'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --body-font-family: "'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
 
     // Links
     --link-color: var(--success-base),
@@ -142,38 +142,15 @@
 
     --border-color: light-dark(var(--gray-200), var(--gray-800)),
 
-    // Forms: inputs are light gray on the dark page
-    --btn-input-fg: light-dark(var(--fg-body), var(--gray-800)),
-    --btn-input-bg: light-dark(var(--white), var(--gray-500)),
+    --btn-input-bg: light-dark(var(--white), var(--gray-800)),
+    --heading-font-weight: var(--font-weight-semibold),
   ) !default,
 
   // Forms
 
   $form-control-tokens: (
-    --control-border-color: light-dark(var(--border-color), rgb(0 0 0 / 15%)),
-    --control-placeholder-color: #657b83,
-    --control-action-bg: light-dark(var(--bg-1), var(--gray-800)),
-    --control-action-hover-bg: light-dark(var(--bg-2), var(--gray-900)),
-    --control-disabled-color: light-dark(var(--fg-3), var(--gray-100)),
-    --control-disabled-bg: light-dark(var(--bg-2), var(--gray-600)),
-    // The dark-mode select arrow, drawn dark because inputs stay light
-    --control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"),
-  ) !default,
-
-  $input-group-addon-tokens: (
-    --input-group-addon-color: light-dark(var(--fg-body), var(--gray-600)),
-    --input-group-addon-bg: light-dark(var(--bg-2), var(--gray-800)),
-    --input-group-addon-border-color: light-dark(var(--border-color), rgb(0 0 0 / 15%)),
-  ) !default,
-
-  $check-tokens: (
-    --check-bg: light-dark(var(--bg-body), color-mix(in oklch, var(--white) 75%, transparent)),
-    --check-border-color: light-dark(var(--border-color), var(--white)),
-  ) !default,
-
-  $radio-tokens: (
-    --radio-bg: light-dark(var(--bg-body), color-mix(in oklch, var(--white) 75%, transparent)),
-    --radio-border-color: light-dark(var(--border-color), var(--white)),
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
   ) !default,
 
   // Menus
@@ -275,5 +252,13 @@
   $breadcrumb-tokens: (
     --breadcrumb-bg: var(--bg-2),
     --breadcrumb-link-active-color: light-dark(var(--fg-1), var(--gray-500)),
+  ) !default,
+
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
+
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
   ) !default
 );

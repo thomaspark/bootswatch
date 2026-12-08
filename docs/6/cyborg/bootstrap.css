@@ -6,7 +6,7 @@
  * Based on Bootstrap
 */
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
 /*!
   * Bootstrap  v6.0.0-alpha.2 (https://getbootstrap.com/)
   * Copyright 2011-2026 The Bootstrap Authors
@@ -264,14 +264,14 @@
   --bs-control-disabled-opacity: 0.65;
   --bs-control-transition-duration: 0.15s;
   --bs-control-transition-timing: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --bs-btn-input-fg: light-dark(var(--bs-fg-body), var(--bs-gray-900));
-  --bs-btn-input-bg: light-dark(var(--bs-white), var(--bs-white));
+  --bs-btn-input-fg: var(--bs-fg-body);
+  --bs-btn-input-bg: light-dark(var(--bs-white), color-mix(in oklch, #060606, var(--bs-gray-800)));
   --bs-btn-input-gap: 0.375rem;
   --bs-btn-input-min-height: 2.375rem;
   --bs-btn-input-padding-y: 0.375rem;
   --bs-btn-input-padding-x: 1rem;
   --bs-btn-input-font-size: var(--bs-body-font-size);
-  --bs-btn-input-font-weight: var(--bs-font-weight-normal);
+  --bs-btn-input-font-weight: var(--bs-font-weight-medium);
   --bs-btn-input-line-height: var(--bs-body-line-height);
   --bs-btn-input-border-radius: var(--bs-radius-5);
   --bs-btn-input-xs-gap: var(--bs-spacer-1);
@@ -295,6 +295,7 @@
   --bs-btn-input-lg-font-size: var(--bs-font-size-md);
   --bs-btn-input-lg-line-height: var(--bs-line-height-md);
   --bs-btn-input-lg-border-radius: var(--bs-radius-7);
+  --bs-heading-font-weight: var(--bs-font-weight-medium);
   --bs-font-size-xs: 0.75rem;
   --bs-line-height-xs: 1.25;
   --bs-font-size-sm: 0.875rem;
@@ -3804,22 +3805,22 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: light-dark(var(--bs-border-color), transparent);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
-    --bs-control-action-bg: light-dark(var(--bs-bg-1), var(--bs-gray-700));
-    --bs-control-action-hover-bg: light-dark(var(--bs-bg-2), var(--bs-gray-800));
+    --bs-control-box-shadow: none;
+    --bs-control-action-bg: var(--bs-bg-1);
+    --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
     --bs-control-transition-duration: 0.15s;
     --bs-control-transition-timing: ease-in-out;
     --bs-control-placeholder-color: var(--bs-fg-3);
-    --bs-control-disabled-color: light-dark(var(--bs-fg-3), var(--bs-gray-600));
-    --bs-control-disabled-bg: light-dark(var(--bs-bg-2), var(--bs-gray-400));
+    --bs-control-disabled-color: var(--bs-control-fg);
+    --bs-control-disabled-bg: var(--bs-bg-2);
     --bs-control-disabled-border-color: var(--bs-control-border-color);
     --bs-control-select-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
     --bs-control-select-bg-position: right 0.75rem center;
     --bs-control-select-bg-size: 16px 12px;
-    --bs-control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --bs-control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff80' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
     display: flex;
     width: 100%;
     min-height: var(--bs-control-min-height);
@@ -3902,22 +3903,22 @@
     --bs-control-fg: var(--bs-btn-input-fg);
     --bs-control-bg: var(--bs-btn-input-bg);
     --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: light-dark(var(--bs-border-color), transparent);
+    --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-border-radius: var(--bs-radius-5);
-    --bs-control-box-shadow: var(--bs-box-shadow-inset);
-    --bs-control-action-bg: light-dark(var(--bs-bg-1), var(--bs-gray-700));
-    --bs-control-action-hover-bg: light-dark(var(--bs-bg-2), var(--bs-gray-800));
+    --bs-control-box-shadow: none;
+    --bs-control-action-bg: var(--bs-bg-1);
+    --bs-control-action-hover-bg: var(--bs-bg-2);
     --bs-control-transition-property: border-color, box-shadow;
     --bs-control-transition-duration: 0.15s;
     --bs-control-transition-timing: ease-in-out;
     --bs-control-placeholder-color: var(--bs-fg-3);
-    --bs-control-disabled-color: light-dark(var(--bs-fg-3), var(--bs-gray-600));
-    --bs-control-disabled-bg: light-dark(var(--bs-bg-2), var(--bs-gray-400));
+    --bs-control-disabled-color: var(--bs-control-fg);
+    --bs-control-disabled-bg: var(--bs-bg-2);
     --bs-control-disabled-border-color: var(--bs-control-border-color);
     --bs-control-select-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
     --bs-control-select-bg-position: right 0.75rem center;
     --bs-control-select-bg-size: 16px 12px;
-    --bs-control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --bs-control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff80' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
     display: block;
     width: 100%;
     padding: var(--bs-control-padding-y) 0;
@@ -4009,8 +4010,8 @@
   .check {
     --bs-check-size: 1.25rem;
     --bs-check-margin-block: 0.125rem;
-    --bs-check-bg: light-dark(var(--bs-bg-body), var(--bs-white));
-    --bs-check-border-color: light-dark(var(--bs-border-color), transparent);
+    --bs-check-bg: var(--bs-bg-body);
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
     --bs-check-border-radius: 33%;
     --bs-check-icon-checked: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5.5 10 3 3 6-6'/%3e%3c/svg%3e");
     --bs-check-icon-indeterminate: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 10h8'/%3e%3c/svg%3e");
@@ -4107,8 +4108,8 @@
   .radio {
     --bs-radio-size: 1.25rem;
     --bs-radio-margin-block: 0.125rem;
-    --bs-radio-bg: light-dark(var(--bs-bg-body), var(--bs-white));
-    --bs-radio-border-color: light-dark(var(--bs-border-color), transparent);
+    --bs-radio-bg: var(--bs-bg-body);
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
     --bs-radio-checked-bg: var(--bs-control-checked-bg);
     --bs-radio-checked-border-color: var(--bs-control-checked-border-color);
     --bs-radio-disabled-bg: var(--bs-control-disabled-bg);
@@ -4681,9 +4682,9 @@
     --bs-input-group-addon-padding-x: var(--bs-btn-input-padding-x);
     --bs-input-group-addon-font-size: var(--bs-btn-input-font-size);
     --bs-input-group-addon-line-height: var(--bs-btn-input-line-height);
-    --bs-input-group-addon-color: light-dark(var(--bs-fg-body), var(--bs-white));
-    --bs-input-group-addon-bg: light-dark(var(--bs-bg-2), var(--bs-gray-700));
-    --bs-input-group-addon-border-color: light-dark(var(--bs-border-color), transparent);
+    --bs-input-group-addon-color: var(--bs-fg-body);
+    --bs-input-group-addon-bg: var(--bs-bg-2);
+    --bs-input-group-addon-border-color: var(--bs-border-color);
     position: relative;
     display: flex;
     align-items: stretch;
@@ -19436,32 +19437,6 @@
   .navbar.bg-primary, .navbar.bg-inverse {
     border: 1px solid light-dark(transparent, var(--bs-gray-700));
   }
-  h1,
-  .h1 {
-    font-size: 4rem;
-  }
-  h2,
-  .h2 {
-    font-size: 3rem;
-  }
-  h3,
-  .h3 {
-    font-size: 2.5rem;
-  }
-  h4,
-  .h4 {
-    font-size: 2rem;
-  }
-  h5,
-  .h5 {
-    font-size: 1.5rem;
-  }
-  .form-control::file-selector-button {
-    color: light-dark(var(--bs-control-fg), var(--bs-white));
-  }
-  .form-floating > label {
-    color: light-dark(var(--bs-fg-2), var(--bs-gray-600));
-  }
   legend {
     color: light-dark(var(--bs-fg-body), var(--bs-white));
   }
@@ -19488,5 +19463,17 @@
   .alert .alert-link {
     color: inherit;
     text-decoration: underline;
+  }
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -0.02em;
+  }
+  .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
 }

@@ -26,7 +26,6 @@ $color-scheme: dark !default;
   // Navbar
 
   .navbar {
-    text-shadow: 1px 1px 1px rgb(0 0 0 / 20%);
     border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
 
     .nav-link {
@@ -66,8 +65,7 @@ $color-scheme: dark !default;
   // Buttons
 
   .btn-solid {
-    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 12%, transparent));
     border-color: light-dark(var(--border-color), rgb(0 0 0 / 60%));
 
     &:not(:disabled, .disabled):hover {
@@ -85,28 +83,6 @@ $color-scheme: dark !default;
     }
   }
 
-  // Typography
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-shadow: -1px -1px 0 rgb(0 0 0 / 30%);
-  }
-
-  // Forms: inputs stay light on the dark page, so text that sits on them
-  // can't follow the page's foreground color
-
-  .form-control::file-selector-button {
-    color: light-dark(var(--control-fg), var(--gray-500));
-  }
-
-  .form-floating > label {
-    color: light-dark(var(--fg-2), var(--gray-600));
-  }
-
   legend {
     color: light-dark(var(--fg-body), var(--white));
   }
@@ -121,16 +97,15 @@ $color-scheme: dark !default;
       &:not(.disabled):hover,
       &:not(.disabled):focus,
       &.active {
-        background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+        background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 12%, transparent));
       }
     }
   }
 
   .nav-pills {
     .nav-link {
-      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
       background-color: var(--nav-pills-link-active-bg);
-      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 12%, transparent));
       border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
     }
 
@@ -142,8 +117,7 @@ $color-scheme: dark !default;
 
   .pagination {
     .page-link {
-      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
-      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+      background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 12%, transparent));
 
       &:hover,
       &.active {
@@ -160,8 +134,7 @@ $color-scheme: dark !default;
   .breadcrumb {
     --breadcrumb-padding-y: .375rem;
     --breadcrumb-padding-x: .75rem;
-    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
-    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 20%, transparent));
+    background-image: linear-gradient(color-mix(in srgb, var(--white) 5%, transparent), transparent 20%, color-mix(in srgb, var(--black) 12%, transparent));
     border: 1px solid light-dark(var(--border-color), rgb(0 0 0 / 60%));
   }
 
@@ -177,5 +150,23 @@ $color-scheme: dark !default;
       color: inherit;
       text-decoration: underline;
     }
+  }
+
+  // Headings
+
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    letter-spacing: -.015em;
+  }
+
+  // Vertical pills
+
+  .nav-pills-vertical {
+    --nav-pills-border-radius: var(--radius-7);
+    --nav-pills-link-border-radius: var(--radius-5);
   }
 }
