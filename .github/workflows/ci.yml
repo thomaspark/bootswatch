@@ -10,7 +10,7 @@ on:
 
 env:
   FORCE_COLOR: 2
-  NODE_LTS: 18
+  NODE_LTS: 22
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [14, 16, 18]
+        node: [20, 22, 24]
 
     steps:
       - name: Clone repository

@@ -1,0 +1,66 @@
+// Flatly 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Variables
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
+@if $web-font-path {
+  @import url("#{$web-font-path}");
+}
+
+// The color scheme used when the page doesn't set `data-bs-theme`. Flatly is a
+// light theme, so it stays light even when the system prefers dark. Set to
+// `light dark` to follow the system instead.
+$color-scheme: light !default;
+
+@if $color-scheme != (light dark) {
+  :root:not([data-bs-theme]),
+  :host:not([data-bs-theme]) {
+    // stylelint-disable-next-line scss/at-function-named-arguments
+    --shadow-strength: #{if(sass($color-scheme == dark): 2.4; else: 1)};
+    color-scheme: $color-scheme;
+  }
+}
+
+@layer custom {
+  // Typography
+
+  h1,
+  .h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  h2,
+  .h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h3,
+  .h3 {
+    font-size: var(--font-size-2xl);
+  }
+
+  // Navs
+
+  .pagination {
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    color: var(--theme-contrast, var(--alert-color));
+    background-color: var(--theme-bg, var(--alert-bg));
+    border: none;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}

@@ -59,6 +59,35 @@ iframe {
   }
 }
 
+// Bootstrap 6 pages
+.menu.show[aria-labelledby="themes"] {
+  flex-flow: row wrap;
+  width: 420px;
+
+  .menu-item {
+    width: calc(33.333333% - var(--menu-gap));
+
+    &:first-child {
+      width: 100%;
+    }
+  }
+
+  .menu-divider {
+    width: 100%;
+  }
+}
+
+.bs-component > .btn-solid,
+.bs-component > .btn-outline,
+.bs-component > .btn-subtle,
+.bs-component > .btn-text,
+.bs-component > .btn-link,
+.bs-component > .alert,
+.bs-component > nav > .breadcrumb,
+.bs-component > nav > .pagination {
+  margin-bottom: .25rem;
+}
+
 .bs-component {
   position: relative;
   + .bs-component {
@@ -188,9 +217,9 @@ iframe {
 
   .preview {
     margin-bottom: 4em;
-    border: none;
-    background-color: #eaf1f1;
     overflow: hidden;
+    background-color: #eaf1f1;
+    border: none;
 
     .image {
       position: relative;

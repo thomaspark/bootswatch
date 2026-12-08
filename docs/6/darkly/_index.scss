@@ -1,0 +1,14 @@
+// Darkly 6.0.0-alpha.2
+// Bootswatch
+//
+// Entry point. Loads Bootstrap configured with Darkly's variables, then
+// Darkly's own rules.
+//
+//   @use "bootswatch/dist/darkly";
+//
+// Override any Bootstrap or Darkly variable with `with (...)`:
+//
+//   @use "bootswatch/dist/darkly" with ($blue: #2b4764, $web-font-path: false);
+
+@forward "variables";
+@forward "bootswatch" show $web-font-path, $color-scheme;

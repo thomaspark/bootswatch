@@ -3,6 +3,8 @@
 const path = require('path');
 const sass = require('sass');
 const autoprefixer = require('autoprefixer');
+const prefixCustomProperties = require('postcss-prefix-custom-properties');
+const lightningcss = require('lightningcss');
 const pkg = require('./package.json');
 
 const SWATCHES = [
@@ -35,20 +37,29 @@ const SWATCHES = [
   'zephyr'
 ];
 
-const BUILD_DIR = 'build/';
+// Themes that have been ported to Bootstrap 6. `grunt swatch` only builds
+// these; the rest still hold their Bootstrap 5 source until they are ported.
+const PORTED = [
+  'darkly',
+  'flatly'
+];
+
+// Ported themes that are dark by design. Their preview pages use the dark
+// color scheme for menus that open from the navbar.
+const DARK = [
+  'darkly'
+];
+
 const DIST_DIR = 'dist/';
-const DOCS_DEST = 'docs/5/';
+const DOCS_DEST = 'docs/6/';
+const SASS_LOAD_PATHS = ['node_modules'];
 let buildTheme = '';
 
 module.exports = grunt => {
   grunt.loadNpmTasks('@lodder/grunt-postcss');
-  grunt.loadNpmTasks('grunt-contrib-clean');
-  grunt.loadNpmTasks('grunt-contrib-concat');
   grunt.loadNpmTasks('grunt-contrib-connect');
   grunt.loadNpmTasks('grunt-contrib-copy');
-  grunt.loadNpmTasks('grunt-contrib-cssmin');
   grunt.loadNpmTasks('grunt-contrib-watch');
-  grunt.loadNpmTasks('grunt-sass');
   grunt.loadNpmTasks('grunt-html');
   grunt.loadNpmTasks('grunt-shell');
 
@@ -56,17 +67,6 @@ module.exports = grunt => {
   grunt.util.linefeed = '\n';
 
   grunt.initConfig({
-    clean: {
-      build: {
-        src: 'dist/*/build.scss'
-      }
-    },
-    concat: {
-      dist: {
-        src: [],
-        dest: ''
-      }
-    },
     copy: {
       vendor: {
         files: [{
@@ -81,9 +81,12 @@ module.exports = grunt => {
           dest: 'docs/_vendor/prismjs/'
         }, {
           expand: true,
+          // Bootstrap 6 sits beside the Bootstrap 5 copy in docs/_vendor/bootstrap/
+          // until the pages that still use v5 markup (home, help, themes not
+          // ported yet) are moved over.
           cwd: 'node_modules/bootstrap',
           src: ['dist/**'],
-          dest: 'docs/_vendor/bootstrap/'
+          dest: 'docs/_vendor/bootstrap-6/'
         }]
       },
       css: {
@@ -100,17 +103,13 @@ module.exports = grunt => {
       }
     },
     sass: {
-      options: {
-        implementation: sass,
-        outputStyle: 'expanded'
-      },
       dist: {
-        src: [],
+        src: '',
         dest: ''
       },
       docs: {
         options: {
-          outputStyle: 'compressed',
+          style: 'compressed'
         },
         src: 'docs/_assets/scss/custom.scss',
         dest: 'docs/_assets/css/custom.min.css'
@@ -123,6 +122,17 @@ module.exports = grunt => {
         ]
       },
       dist: {
+        options: {
+          processors: [
+            // Bootstrap 6 writes unprefixed custom properties in Sass and adds
+            // the `bs-` prefix here. Its JavaScript reads the prefixed names.
+            prefixCustomProperties({
+              prefix: 'bs-',
+              ignore: [/^--bs-/]
+            }),
+            autoprefixer({ cascade: false })
+          ]
+        },
         src: [],
         dest: ''
       },
@@ -132,34 +142,27 @@ module.exports = grunt => {
       }
     },
     cssmin: {
-      options: {
-        level: {
-          1: {
-            specialComments: 'all'
-          }
-        },
-        sourceMap: true
-      },
       dist: {
-        src: [],
-        dest: ''
-      },
-      rtl: {
-        src: [],
+        src: '',
         dest: ''
       }
     },
     htmllint: {
       options: {
         ignore: [
-          /Attribute “autocomplete” is only allowed when the input type is.*/
+          /Attribute “autocomplete” is only allowed when the input type is.*/,
+          // Newer HTML that Bootstrap 6 uses and the validator doesn't know yet
+          /Attribute “name” not allowed on element “details” at this point\./,
+          /Attribute “switch” not allowed on element “input” at this point\./
         ]
       },
       src: [
         'docs/**/*.html',
         '!docs/**/bower_components/**/*.html',
         '!docs/_vendor/**/*.html',
-        '!docs/2/**/*.html'
+        '!docs/2/**/*.html',
+        '!docs/3/**/*.html',
+        '!docs/4/**/*.html'
       ]
     },
     connect: {
@@ -182,6 +185,7 @@ module.exports = grunt => {
       },
       dev: {
         files: [
+          'dist/*/_index.scss',
           'dist/*/_variables.scss',
           'dist/*/_bootswatch.scss'
         ],
@@ -193,39 +197,78 @@ module.exports = grunt => {
         stderr: false,
         failOnError: false
       },
-      rtlcss: {
-        command: function (theme) {
-          return `rtlcss dist/${theme}/bootstrap.css dist/${theme}/bootstrap.rtl.css`;
-        }
-      },
       csslint: {
         command: 'stylelint "dist/**/*.scss"'
       }
     }
   });
 
-  grunt.registerTask('rtlcss', function (theme) {
-    grunt.task.run('shell:rtlcss:' + theme);
+  // Compile Sass with the modern API. Bootstrap 6 is loaded through the Sass
+  // module system (`@use "bootstrap/scss/bootstrap"`), resolved from node_modules.
+  grunt.registerMultiTask('sass', 'Compile Sass to CSS', function () {
+    const options = this.options({
+      style: 'expanded',
+      banner: ''
+    });
+
+    this.files.forEach(file => {
+      const [src] = file.src;
+
+      if (!src) {
+        grunt.fail.warn(`Sass source not found for ${file.dest}`);
+        return;
+      }
+
+      try {
+        const result = sass.compile(src, {
+          style: options.style,
+          loadPaths: SASS_LOAD_PATHS
+        });
+
+        grunt.file.write(file.dest, options.banner + result.css + '\n');
+        grunt.log.writeln(`File ${file.dest} created.`);
+      } catch (error) {
+        grunt.fail.fatal(error.message);
+      }
+    });
+  });
+
+  // Minify with Lightning CSS, as Bootstrap 6 does. It understands the modern
+  // CSS that v6 ships (cascade layers, light-dark(), relative colors).
+  grunt.registerMultiTask('cssmin', 'Minify CSS', function () {
+    this.files.forEach(file => {
+      const [src] = file.src;
+      const filename = path.basename(file.dest);
+
+      const result = lightningcss.transform({
+        filename,
+        code: Buffer.from(grunt.file.read(src)),
+        minify: true,
+        sourceMap: true
+      });
+
+      grunt.file.write(file.dest, `${result.code}\n/*# sourceMappingURL=${filename}.map */\n`);
+      grunt.file.write(`${file.dest}.map`, result.map);
+      grunt.log.writeln(`File ${file.dest} created.`);
+    });
   });
 
   grunt.registerTask('build', 'build a regular theme from scss', theme => {
     theme = theme ? theme : buildTheme;
 
     const themeDir = path.join(DIST_DIR, '/', theme);
-    const isValidTheme = grunt.file.exists(path.join(themeDir, '/_variables.scss')) && grunt.file.exists(path.join(themeDir, '/_bootswatch.scss'));
+    const isValidTheme = ['/_index.scss', '/_variables.scss', '/_bootswatch.scss']
+      .every(file => grunt.file.exists(path.join(themeDir, file)));
 
     // cancel the build (without failing) if this directory is not a valid theme
     if (!isValidTheme) {
-      grunt.log.writeln(`${theme} theme does not exist!`);
+      grunt.log.writeln(`${theme} theme does not exist, or is not ported to Bootstrap 6 yet!`);
       return;
     }
 
-    const concatSrc = path.join(BUILD_DIR, '/scss/build.scss');
-    const concatDest = path.join(themeDir, '/build.scss');
+    const sassSrc = path.join(themeDir, '/_index.scss');
     const cssDest = path.join(themeDir, '/bootstrap.css');
     const cssDestMin = path.join(themeDir, '/bootstrap.min.css');
-    const cssDestRtl = path.join(themeDir, '/bootstrap.rtl.css');
-    const cssDestRtlMin = path.join(themeDir, '/bootstrap.rtl.min.css');
 
     const banner = `/*!
  * Bootswatch v${pkg.version} (${pkg.homepage})
@@ -234,47 +277,83 @@ module.exports = grunt => {
  * Licensed under ${pkg.license}
  * Based on Bootstrap
 */
-      `;
+`;
 
-    grunt.config.set('concat.options', {banner});
-    grunt.config.set('concat.dist', {
-      src: concatSrc,
-      dest: concatDest
-    });
     grunt.config.set('sass.dist', {
-      src: concatDest,
+      options: {banner},
+      src: sassSrc,
       dest: cssDest
     });
-    grunt.config.set('postcss.dist', {
-      src: cssDest,
-      dest: cssDest
-    });
+    grunt.config.set('postcss.dist.src', cssDest);
+    grunt.config.set('postcss.dist.dest', cssDest);
     grunt.config.set('copy.css.files.0.cwd', themeDir);
     grunt.config.set('copy.css.files.0.dest', path.join(DOCS_DEST, theme));
     grunt.config.set('cssmin.dist', {
       src: cssDest,
       dest: cssDestMin
     });
-    grunt.config.set('cssmin.rtl', {
-      src: cssDestRtl,
-      dest: cssDestRtlMin
-    });
 
     grunt.task.run([
-      'concat',
       'sass:dist',
       'postcss:dist',
-      'clean:build',
       'cssmin:dist',
-      `rtlcss:${theme}`,
-      'cssmin:rtl',
       'copy:css'
     ]);
   });
 
+  // Generate the preview page of each ported theme, and of plain Bootstrap,
+  // from build/html/preview.html.
+  grunt.registerTask('pages', 'build the theme preview pages', () => {
+    const template = grunt.file.read('build/html/preview.html');
+    const api = grunt.file.readJSON('docs/api/5.json');
+    const themes = api.themes.map(theme => ({
+      name: theme.name,
+      slug: theme.name.toLowerCase(),
+      description: theme.description
+    }));
+    const colors = ['Primary', 'Accent', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Inverse']
+      .map(name => ({name, slug: name.toLowerCase()}));
+
+    const pages = themes
+      .filter(theme => PORTED.includes(theme.slug))
+      .map(theme => {
+        const dir = `../6/${theme.slug}/`;
+
+        return Object.assign({}, theme, {
+          css: `${dir}bootstrap.css`,
+          scheme: DARK.includes(theme.slug) ? 'dark' : 'light',
+          downloads: [
+            ['bootstrap.css', 'bootstrap.min.css'],
+            ['_index.scss', '_variables.scss', '_bootswatch.scss']
+          ].map(group => group.map(file => ({label: file, href: dir + file})))
+        });
+      });
+
+    pages.unshift({
+      name: 'Default',
+      slug: 'default',
+      description: 'Basic Bootstrap',
+      css: '../_vendor/bootstrap-6/dist/css/bootstrap.css',
+      scheme: 'light',
+      downloads: [
+        ['bootstrap.css', 'bootstrap.min.css']
+          .map(file => ({label: file, href: `../_vendor/bootstrap-6/dist/css/${file}`}))
+      ]
+    });
+
+    pages.forEach(page => {
+      const html = grunt.template.process(template, {
+        data: Object.assign({themes, colors}, page)
+      });
+
+      grunt.file.write(`docs/${page.slug}/index.html`, html);
+      grunt.log.writeln(`File docs/${page.slug}/index.html created.`);
+    });
+  });
+
   grunt.registerTask('swatch', 'build a theme from scss ', theme => {
     // If no theme is passed, build all swatches
-    theme = theme ? [theme] : SWATCHES;
+    theme = theme ? [theme] : SWATCHES.filter(t => PORTED.includes(t));
 
     theme.forEach(t => {
       grunt.task.run(`build:${t}`);
@@ -291,6 +370,6 @@ module.exports = grunt => {
   grunt.registerTask('default', ['connect', 'watch']);
   grunt.registerTask('vendor', 'copy:vendor');
   grunt.registerTask('docs-css', ['sass:docs', 'postcss:docs']);
-  grunt.registerTask('docs', ['docs-css', 'vendor']);
+  grunt.registerTask('docs', ['docs-css', 'vendor', 'pages']);
   grunt.registerTask('release', ['swatch', 'docs']);
 };

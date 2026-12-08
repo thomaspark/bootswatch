@@ -31,23 +31,48 @@ file to have functional dropdowns, modals, etc.
 
 You can use the themes via CDN at [jsDelivr](https://www.jsdelivr.com/package/npm/bootswatch).
 
-### Via Sass Imports
+### Via Sass
 
 If you're using [Sass](https://sass-lang.com/) (SCSS) in your project, you can
-import the `_variables.scss` and `_bootswatch.scss` files for a given theme.
-This method allows you to override theme variables.
+load a theme as a Sass module. Bootstrap 6 uses the Sass module system, so a
+theme is loaded with `@use`, not `@import`. This method allows you to override
+theme variables.
 
 ```scss
-// Your variable overrides go here, e.g.:
-// $h1-font-size: 3rem;
-
-@import "~bootswatch/dist/[theme]/variables";
-@import "~bootstrap/scss/bootstrap";
-@import "~bootswatch/dist/[theme]/bootswatch";
+@use "bootswatch/dist/[theme]" with (
+  // Your variable overrides go here, e.g.:
+  // $blue: #1a2530
+);
 ```
 
-Make sure to import Bootstrap's `bootstrap.scss` in between `_variables.scss`
-and `_bootswatch.scss`!
+This loads Bootstrap, configured for the theme, followed by the theme's own
+rules, so don't load Bootstrap separately. Bootstrap's variables, functions and
+mixins are available through the same module:
+
+```scss
+@use "bootswatch/dist/[theme]" as theme;
+
+.custom {
+  padding: theme.$spacer;
+
+  @include theme.media-breakpoint-up(md) {
+    padding: theme.$spacer * 2;
+  }
+}
+```
+
+Make sure Sass can find both packages, e.g. with `--load-path=node_modules`.
+Like Bootstrap itself, the compiled CSS must then be run through
+[`postcss-prefix-custom-properties`](https://www.npmjs.com/package/postcss-prefix-custom-properties)
+with the `bs-` prefix, because Bootstrap's JavaScript reads the prefixed names.
+
+Each theme takes two options of its own: `$web-font-path`, which can be set to
+`false` to skip the web font import, and `$color-scheme`, the color scheme used
+when the page doesn't set `data-bs-theme` (`light` or `dark` depending on the
+theme; set it to `light dark` to follow the system).
+
+> **Bootstrap 6 support is in progress.** Only themes that have been ported
+> can be used this way so far. See `PORTED` in `Gruntfile.js` for the list.
 
 ### Via npm
 
@@ -97,12 +122,10 @@ Ruby on Rails users can add the following to an initializer (e.g.
 Rails.application.config.assets.paths += Gem.loaded_specs["bootswatch"].load_paths
 ```
 
-And thus be able to import themes via Sass like so:
+And thus be able to load themes via Sass like so:
 
 ```scss
-@import "[theme]/variables";
-@import "~bootstrap/scss/bootstrap";
-@import "[theme]/bootswatch";
+@use "[theme]";
 ```
 
 ### Via API
@@ -114,7 +137,7 @@ More info can be found on the [Help page](https://bootswatch.com/help/#api).
 
 Bootswatch is open source and you’re welcome to modify the themes.
 
-Each theme consists of two SASS files. `_variables.scss`, which is included by default in Bootstrap, allows you to customize the settings. `_bootswatch.scss` introduces more extensive structural changes.
+Each theme consists of three Sass files. `_variables.scss` configures Bootstrap's variables and tokens for the theme. `_bootswatch.scss` introduces more extensive structural changes. `_index.scss` is the entry point that loads both.
 
 Check out the [Help page](https://bootswatch.com/help/#customization) for more details on building your own theme.
 

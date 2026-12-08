@@ -45,6 +45,9 @@
     });
   }
 
+  // Bootstrap 6 renamed Modal to Dialog. Pages on either version share this file.
+  const SourceModal = bootstrap.Dialog || bootstrap.Modal;
+
   // Add source modals
   function addSourceModals() {
     const sourceModalElement = document.getElementById('source-modal');
@@ -55,11 +58,11 @@
 
     sourceModalElement.querySelector('.btn-copy').addEventListener('click', (e) => {
       if (navigator.clipboard) {
-        const code = sourceModalElement.querySelector('.modal-body pre').innerText;
+        const code = sourceModalElement.querySelector('pre').innerText;
         navigator.clipboard.writeText(code);
       }
 
-      const sourceModal = bootstrap.Modal.getOrCreateInstance(sourceModalElement);
+      const sourceModal = SourceModal.getOrCreateInstance(sourceModalElement);
       sourceModal.hide();
     });
 
@@ -68,7 +71,7 @@
         return;
       }
 
-      const sourceModal = bootstrap.Modal.getOrCreateInstance(sourceModalElement);
+      const sourceModal = SourceModal.getOrCreateInstance(sourceModalElement);
       let html = event.target.parentNode.innerHTML;
 
       html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
@@ -111,21 +114,24 @@
   const bsComponents = document.querySelectorAll('.bs-component');
 
   for (const element of bsComponents) {
-    const button = '<button class="source-button btn btn-primary btn-xs" type="button" tabindex="0"><i class="bi bi-code"></i></button>';
+    const button = '<button class="source-button btn btn-primary btn-solid theme-primary btn-xs" type="button" tabindex="0"><i class="bi bi-code"></i></button>';
     element.insertAdjacentHTML('beforeend', button);
   }
 
-  // Initialize popovers
-  const popoverElements = document.querySelectorAll('[data-bs-toggle="popover"]');
+  // Bootstrap 6 initializes popovers and tooltips from their data attributes
+  if (!bootstrap.Dialog) {
+    // Initialize popovers
+    const popoverElements = document.querySelectorAll('[data-bs-toggle="popover"]');
 
-  for (const popover of popoverElements) {
-    new bootstrap.Popover(popover); // eslint-disable-line no-new
-  }
+    for (const popover of popoverElements) {
+      new bootstrap.Popover(popover); // eslint-disable-line no-new
+    }
 
-  // Initialize tooltips
-  const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    // Initialize tooltips
+    const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 
-  for (const tooltip of tooltipElements) {
-    new bootstrap.Tooltip(tooltip); // eslint-disable-line no-new
+    for (const tooltip of tooltipElements) {
+      new bootstrap.Tooltip(tooltip); // eslint-disable-line no-new
+    }
   }
 })();
