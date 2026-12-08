@@ -2,124 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Bootswatch: Default Bootstrap</title>
+    <title>Bootswatch: <%= name %></title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" href="../../docs/_vendor/bootstrap/dist/css/bootstrap.css" media="screen" id="stylesheet">
-    <link rel="stylesheet" href="../../docs/_assets/css/custom.min.css">
+    <link rel="stylesheet" href="<%= css %>">
     <style>
-      body {
-        width: 500px;
-        height: 300px;
-        overflow: hidden;
-        padding-top: 120px;
-      }
-
-      h1,
-      p,
-      .bs-example {
-        text-align: center;
-      }
-
-      .navbar {
-        z-index: -10;
-        padding-left: 20px;
-      }
-
-      .navbar .container-fluid {
-        flex-wrap: nowrap;
-      }
-
-      .navbar-nav {
-        flex-direction: row !important;
-      }
-
-      .navbar-expand-lg .navbar-nav .nav-link {
-        padding-right: 0.5rem !important;
-        padding-left: 0.5rem !important;
-      }
-
-      .lead {
-        margin-bottom: 2em;
-      }
-
-      .page-header {
-        border-bottom: none;
-      }
+      body { display: flex; flex-direction: column; height: 300px; overflow: hidden; }
+      .navbar { --navbar-padding-y: 0; flex: none; height: 4rem; }
+      .navbar .container { flex-wrap: nowrap; padding-inline: 1.25rem; }
+      .navbar-nav { flex-wrap: nowrap; white-space: nowrap; transform-origin: left center; }
+      .thumbnail-body { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-bottom: .5rem; text-align: center; }
+      .thumbnail-body h1 { margin: 0 0 .25rem; font-size: 3rem; line-height: 1.2; }
+      .thumbnail-body p { margin-bottom: 1.5rem; }
+      .thumbnail-buttons { display: flex; flex-wrap: nowrap; gap: .25rem; justify-content: center; padding: .25rem; white-space: nowrap; }
     </style>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">Bootswatch</a>
-        <ul class="navbar-nav me-auto">
-          <li class="nav-item dropdown">
-            <a class="nav-link active dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Themes
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <li><a class="dropdown-item" href="#">Action</a></li>
-              <li><a class="dropdown-item" href="#">Another action</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Download
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <li><a class="dropdown-item" href="#">Action</a></li>
-              <li><a class="dropdown-item" href="#">Another action</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Help</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Blog</a>
-          </li>
+    <nav class="navbar navbar-expand bg-primary" data-bs-theme="dark">
+      <div class="container">
+        <a href="#" class="navbar-brand">Bootswatch</a>
+        <ul class="nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">Themes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Download</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Help</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
         </ul>
       </div>
     </nav>
 
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="page-header">
-            <h1 id="theme">Default</h1>
-            <p id="description" class="lead">Basic Bootstrap</p>
-            <div class="bs-example">
-              <button type="button" class="btn btn-primary">Primary</button>
-              <button type="button" class="btn btn-secondary">Secondary</button>
-              <button type="button" class="btn btn-success">Success</button>
-              <button type="button" class="btn btn-warning">Warning</button>
-              <button type="button" class="btn btn-danger">Danger</button>
-            </div>
-          </div>
-        </div>
+    <div class="thumbnail-body">
+      <h1><%= name %></h1>
+      <p class="fs-lg"><%= description %></p>
+      <div class="thumbnail-buttons">
+        <button type="button" class="btn-solid theme-primary">Primary</button>
+        <button type="button" class="btn-solid theme-secondary">Secondary</button>
+        <button type="button" class="btn-solid theme-success">Success</button>
+        <button type="button" class="btn-solid theme-info">Info</button>
+        <button type="button" class="btn-solid theme-warning">Warning</button>
       </div>
     </div>
-
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/0.7.2/mustache.min.js"></script>
-    <script>
-      $.get('../../docs/api/5.json', function (data) {
-        var menuTemplate = '<div id="menu" style="position:fixed;top:10px;right:10px;"><select>{{#.}}<option data-description="{{description}}">{{name}}</option>{{/.}}</select></div>';
-        var menuHTML = Mustache.render(menuTemplate, data.themes);
-
-        $('body').append(menuHTML);
-
-        $('#menu').change(function () {
-          var theme = $('#menu :selected');
-          $('#theme').text(theme.text());
-          $('#description').text(theme.data('description'));
-          theme = '../../dist/' + theme.text().toLowerCase() + '/bootstrap.min.css';
-          $('#stylesheet').attr('href', theme);
-        });
-      }, 'json');
-    </script>
   </body>
 </html>
