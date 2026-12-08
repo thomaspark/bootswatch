@@ -19450,7 +19450,7 @@
     transition: all 0.3s;
     transform: translate(-3px, -3px);
   }
-  .btn-solid:hover, .btn-solid:active, .btn-solid.active, .btn-solid.show, .btn-check:checked + .btn-solid {
+  .btn-solid:hover, .btn-solid:active, .btn-solid.active, .btn-solid.show, .btn-solid.btn-check:has(input:checked) {
     --bs-btn-hover-bg: var(--bs-theme-bg);
     --bs-btn-hover-color: var(--bs-theme-contrast);
     --bs-btn-hover-border-color: var(--bs-border-color);

@@ -19469,7 +19469,8 @@
     background-image: linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.06));
     border-color: light-dark(var(--bs-border-color), rgba(0, 0, 0, 0.6));
   }
-  .btn-solid:not(:disabled, .disabled):active, .btn-solid:not(:disabled, .disabled).active, .btn-check:checked + .btn-solid {
+  .btn-solid:not(:disabled, .disabled):active, .btn-solid:not(:disabled, .disabled).active, .btn-solid.btn-check:has(input:checked) {
+    color: var(--bs-btn-color);
     background-color: var(--bs-btn-bg);
     background-image: linear-gradient(rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.26));
     border-color: light-dark(var(--bs-border-color), rgba(0, 0, 0, 0.6));
@@ -19541,5 +19542,11 @@
   }
   .table {
     font-variant-numeric: tabular-nums;
+  }
+  :is(.btn-solid, .btn-outline):is(.theme-primary, .theme-secondary) {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
   }
 }

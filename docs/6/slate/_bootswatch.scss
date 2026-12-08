@@ -76,7 +76,8 @@ $color-scheme: dark !default;
 
     &:not(:disabled, .disabled):active,
     &:not(:disabled, .disabled).active,
-    .btn-check:checked + & {
+    &.btn-check:has(input:checked) {
+      color: var(--btn-color);
       background-color: var(--btn-bg);
       background-image: linear-gradient(rgb(0 0 0 / 36%), rgb(0 0 0 / 30%) 40%, rgb(0 0 0 / 26%));
       border-color: light-dark(var(--border-color), rgb(0 0 0 / 60%));
@@ -183,5 +184,15 @@ $color-scheme: dark !default;
 
   .table {
     font-variant-numeric: tabular-nums;
+  }
+
+  // Bootstrap darkens hover and active fills with relative colors, which turn
+  // a tinted gray pinkish. Mix toward black instead.
+
+  :is(.btn-solid, .btn-outline):is(.theme-primary, .theme-secondary) {
+    --btn-hover-bg: color-mix(in oklab, var(--theme-bg) 93%, var(--black));
+    --btn-hover-border-color: var(--btn-hover-bg);
+    --btn-active-bg: color-mix(in oklab, var(--theme-bg) 86%, var(--black));
+    --btn-active-border-color: var(--btn-active-bg);
   }
 }

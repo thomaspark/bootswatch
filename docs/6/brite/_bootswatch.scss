@@ -51,7 +51,7 @@ $color-scheme: light !default;
     &:active,
     &.active,
     &.show,
-    .btn-check:checked + & {
+    &.btn-check:has(input:checked) {
       --btn-hover-bg: var(--theme-bg);
       --btn-hover-color: var(--theme-contrast);
       --btn-hover-border-color: var(--border-color);

@@ -1,6 +1,6 @@
 // stylelint-disable selector-max-id
 
-$gradient: linear-gradient(145deg, #375ee3 0%, #6543e0 80%) !default;
+$ink: #0d1524 !default;
 
 body {
   padding-top: 120px;
@@ -20,7 +20,7 @@ iframe {
 #home,
 #help {
   .navbar {
-    background: $gradient;
+    background: $ink;
   }
   .navbar-brand {
     .nav-link {
@@ -144,20 +144,69 @@ iframe {
 
 .splash {
   position: relative;
-  padding: 12em 0 6em;
+  padding: 11em 0 6em;
+  overflow: hidden;
   color: #fff;
   text-align: center;
-  background-color: #375ee3;
-  background-image: url("../img/splash.svg"), $gradient;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-color: $ink;
+  background-image: radial-gradient(60rem 30rem at 12% 0%, rgba(24, 188, 156, .38), transparent 60%), radial-gradient(50rem 28rem at 88% 8%, rgba(88, 101, 242, .42), transparent 62%), radial-gradient(46rem 26rem at 55% 115%, rgba(231, 76, 60, .3), transparent 60%), radial-gradient(30rem 20rem at 30% 105%, rgba(243, 156, 18, .22), transparent 60%);
 
-  .logo {
-    width: 160px;
+  // A faint grid that fades out toward the edges
+  &::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+  }
+
+  .container {
+    position: relative;
+  }
+  .release {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    padding: .375rem .875rem .375rem .375rem;
+    margin-bottom: 1.5rem;
+    font-size: .875rem;
+    color: rgba(255, 255, 255, .85);
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50rem;
+    transition: background-color .15s;
+
+    &:hover {
+      color: #fff;
+      background-color: rgba(255, 255, 255, .14);
+    }
+    .tag {
+      padding: .125rem .5rem;
+      font-size: .75rem;
+      font-weight: 600;
+      color: $ink;
+      background-color: #18bc9c;
+      border-radius: 50rem;
+    }
   }
   h1 {
-    font-size: 3em;
+    margin: 0 auto;
+    font-size: clamp(2.25rem, 1rem + 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
     color: #fff;
+    text-wrap: balance;
+    letter-spacing: -.03em;
+  }
+  .lead {
+    max-width: 36rem;
+    margin: 1.25rem auto 0;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, .72);
+    text-wrap: balance;
   }
   #social {
     margin: 2em 0 3em;
@@ -174,20 +223,20 @@ iframe {
 .section-tout {
   padding: 6em 0 1em;
   text-align: center;
-  background-color: #eaf1f1;
+  background-color: #f3f5f8;
   border-bottom: 1px solid rgba(0, 0, 0, .05);
   .icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 80px;
-    height: 80px;
+    width: 64px;
+    height: 64px;
     margin: 0 auto 1rem;
-    font-size: 2rem;
+    font-size: 1.625rem;
     line-height: 1;
-    color: rgba(255, 255, 255, .9);
-    background: $gradient;
-    border-radius: 50%;
+    color: #fff;
+    background: $ink;
+    border-radius: 1rem;
   }
   p {
     margin-bottom: 5em;
@@ -200,7 +249,7 @@ iframe {
   .preview {
     margin-bottom: 4em;
     overflow: hidden;
-    background-color: #eaf1f1;
+    background-color: #f3f5f8;
     border: none;
 
     .image {
@@ -219,6 +268,16 @@ iframe {
 
       p {
         margin-bottom: 2em;
+      }
+
+      // Keep Preview and the Download group the same height
+      > .d-flex {
+        align-items: center;
+      }
+      .btn-solid {
+        height: 2.5rem;
+        min-height: 0;
+        padding-block: 0;
       }
     }
   }
@@ -254,6 +313,10 @@ iframe {
 [data-bs-theme="dark"] {
   .section-tout {
     background-color: #111;
+
+    .icon {
+      background: rgba(255, 255, 255, .1);
+    }
   }
 
   .section-preview {
@@ -266,12 +329,6 @@ iframe {
 @media (max-width: 767px) {
   .splash {
     padding-top: 8em;
-    .logo {
-      width: 100px;
-    }
-    h1 {
-      font-size: 2em;
-    }
   }
   #banner {
     margin-bottom: 2em;
