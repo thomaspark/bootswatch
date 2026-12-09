@@ -880,18 +880,6 @@
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="comboboxLanguage">Combobox</label>
-                <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
-                  <input class="form-control combobox-input" id="comboboxLanguage" placeholder="Choose a language">
-                </div>
-                <div class="menu" role="listbox" aria-label="Languages">
-                  <button class="menu-item" type="button" data-bs-value="en">English</button>
-                  <button class="menu-item" type="button" data-bs-value="fr">French</button>
-                  <button class="menu-item" type="button" data-bs-value="ja">Japanese</button>
-                </div>
-              </div>
-
-              <div class="form-field">
                 <span class="form-label">Floating labels</span>
                 <div class="form-floating">
                   <label for="floatingInput">Email address</label>
@@ -903,6 +891,135 @@
                 <input type="password" class="form-control" id="floatingPassword" placeholder="Password" autocomplete="off">
               </div>
             </form>
+          </div>
+        </div>
+
+        <div class="row mt-12">
+          <div class="col-12 lg:col-4">
+            <h2 id="forms-combobox">Comboboxes</h2>
+            <div class="bs-component vstack gap-7">
+              <div class="form-field">
+                <label class="form-label" for="comboboxLanguage">Language</label>
+                <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+                  <input class="form-control combobox-input" id="comboboxLanguage" placeholder="Choose a language">
+                </div>
+                <div class="menu" role="listbox" aria-label="Languages">
+                  <button class="menu-item" type="button" role="option" data-bs-value="en">English</button>
+                  <button class="menu-item" type="button" role="option" data-bs-value="fr">French</button>
+                  <button class="menu-item" type="button" role="option" data-bs-value="de">German</button>
+                  <button class="menu-item" type="button" role="option" data-bs-value="ja">Japanese</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="comboboxInterests">Interests</label>
+                <div class="combobox-control" data-bs-toggle="combobox" data-bs-name="interests" data-bs-multiple="true">
+                  <input class="form-ghost combobox-input" id="comboboxInterests" placeholder="Add an interest">
+                </div>
+                <div class="menu" role="listbox" aria-label="Interests">
+                  <button class="menu-item selected" type="button" role="option" data-bs-value="design" aria-selected="true">Design</button>
+                  <button class="menu-item" type="button" role="option" data-bs-value="music">Music</button>
+                  <button class="menu-item selected" type="button" role="option" data-bs-value="engineering" aria-selected="true">Engineering</button>
+                  <button class="menu-item" type="button" role="option" data-bs-value="sports">Sports</button>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="forms-adorn" class="mt-12">Form adorns</h2>
+            <div class="bs-component vstack gap-5">
+              <label class="form-control form-adorn">
+                <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+                <input type="search" class="form-ghost" placeholder="Search..." aria-label="Search">
+              </label>
+              <label class="form-control form-adorn form-adorn-end">
+                <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-ghost" placeholder="you@example.com" aria-label="Email">
+              </label>
+              <label class="form-control form-adorn">
+                <span class="form-adorn-text" aria-hidden="true">https://</span>
+                <input type="text" class="form-ghost" placeholder="example.com" aria-label="Website">
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12 lg:col-4">
+            <h2 id="forms-datepicker">Datepickers</h2>
+            <div class="bs-component vstack gap-7">
+              <div>
+                <button type="button" class="btn-solid theme-primary justify-content-start" id="datepicker1" aria-labelledby="datepicker1Label datepicker1Value" data-bs-locale="en-US" data-bs-toggle="datepicker">
+                  <span class="visually-hidden" id="datepicker1Label">Appointment date</span>
+                  <i class="bi bi-calendar-week" aria-hidden="true"></i>
+                  <span id="datepicker1Value" data-bs-datepicker-display>Choose a date…</span>
+                </button>
+              </div>
+
+              <div class="form-field">
+                <label for="datepickerInput" class="form-label">Departure date</label>
+                <div class="form-control form-adorn">
+                  <input type="text" class="form-ghost" id="datepickerInput" data-bs-locale="en-US" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerButton" data-bs-show-on-focus="false" autocomplete="off" placeholder="MM/DD/YYYY">
+                  <button type="button" class="btn-icon" id="datepickerButton" aria-label="Choose departure date">
+                    <i class="bi bi-calendar-week" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" class="btn-outline theme-secondary justify-content-start" id="datepicker2" aria-labelledby="datepicker2Label datepicker2Value" data-bs-locale="en-US" data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged">
+                  <span class="visually-hidden" id="datepicker2Label">Trip dates</span>
+                  <i class="bi bi-calendar-range" aria-hidden="true"></i>
+                  <span id="datepicker2Value" data-bs-datepicker-display>Choose a date range…</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 lg:col-4">
+            <h2 id="forms-otp">OTP inputs</h2>
+            <div class="bs-component vstack gap-5">
+              <div class="otp" data-bs-otp>
+                <input type="text" class="otp-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-label="Verification code">
+              </div>
+              <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+                <input type="text" class="otp-input" maxlength="6" inputmode="numeric" aria-label="Verification code with separator">
+              </div>
+              <div class="otp otp-connected is-invalid" data-bs-otp>
+                <input type="text" class="otp-input" maxlength="4" inputmode="numeric" aria-label="Invalid PIN" aria-invalid="true">
+              </div>
+            </div>
+
+            <h2 id="forms-strength" class="mt-12">Password strength</h2>
+            <div class="bs-component vstack gap-7">
+              <div class="form-field">
+                <label for="strengthPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="strengthPassword" placeholder="Enter password" autocomplete="new-password">
+                <div class="strength" data-bs-strength>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                  <div class="strength-segment"></div>
+                </div>
+                <span class="strength-text"></span>
+              </div>
+
+              <div class="vstack gap-3 fg-3">
+                <div>
+                  <small>Weak</small>
+                  <div class="strength-bar" data-bs-strength="weak"></div>
+                </div>
+                <div>
+                  <small>Fair</small>
+                  <div class="strength-bar" data-bs-strength="fair"></div>
+                </div>
+                <div>
+                  <small>Good</small>
+                  <div class="strength-bar" data-bs-strength="good"></div>
+                </div>
+                <div>
+                  <small>Strong</small>
+                  <div class="strength-bar" data-bs-strength="strong"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1091,6 +1208,50 @@
                 <li class="stepper-item">Finish</li>
               </ol>
             </div>
+            <div class="bs-component">
+              <ol class="stepper">
+                <li class="stepper-item active theme-accent">Create account</li>
+                <li class="stepper-item active theme-success">Confirm email</li>
+                <li class="stepper-item active theme-danger">Update profile</li>
+                <li class="stepper-item">Finish</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-7">
+          <div class="col-12 lg:col-6">
+            <h2 id="nav-overflow">Overflow</h2>
+            <div class="bs-component">
+              <div class="nav-overflow" data-bs-toggle="nav-overflow">
+                <ul class="nav nav-pills">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Dashboard</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Products</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Services</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Analytics</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Reports</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Settings</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Help</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1198,11 +1359,80 @@
         </div>
 
         <h2>Chips</h2>
-        <div class="bs-component hstack gap-2 flex-wrap">
+        <div class="bs-component hstack gap-2 flex-wrap mb-5">
           <span class="chip">Basic chip</span>
+          <span class="chip">
+            <span class="chip-icon"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+            With icon
+          </span>
+          <span class="chip">
+            Dismissible
+            <button type="button" class="chip-dismiss" aria-label="Remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </span>
+          <button type="button" class="chip theme-success">Action chip</button>
+          <a class="chip theme-danger" href="#">Link chip</a>
+        </div>
+        <div class="bs-component hstack gap-2 flex-wrap mb-5">
           <span class="chip theme-primary">Primary</span>
+          <span class="chip theme-accent">Accent</span>
+          <span class="chip theme-secondary">Secondary</span>
           <span class="chip theme-success">Success</span>
+          <span class="chip theme-info">Info</span>
+          <span class="chip theme-warning">Warning</span>
           <span class="chip theme-danger">Danger</span>
+          <span class="chip theme-inverse">Inverse</span>
+        </div>
+        <div class="bs-component hstack gap-2 flex-wrap mb-5">
+          <span class="chip theme-primary active">Primary</span>
+          <span class="chip theme-accent active">Accent</span>
+          <span class="chip theme-secondary active">Secondary</span>
+          <span class="chip theme-success active">Success</span>
+          <span class="chip theme-info active">Info</span>
+          <span class="chip theme-warning active">Warning</span>
+          <span class="chip theme-danger active">Danger</span>
+          <span class="chip theme-inverse active">Inverse</span>
+        </div>
+
+        <h2>Avatars</h2>
+        <div class="bs-component mb-5">
+          <span class="avatar theme-primary">AB</span>
+          <span class="avatar theme-accent">CD</span>
+          <span class="avatar theme-secondary">EF</span>
+          <span class="avatar theme-success">GH</span>
+          <span class="avatar theme-info">IJ</span>
+          <span class="avatar theme-warning">KL</span>
+          <span class="avatar theme-danger">MN</span>
+          <span class="avatar theme-inverse">OP</span>
+        </div>
+        <div class="bs-component mb-5">
+          <span class="avatar avatar-subtle theme-primary">AB</span>
+          <span class="avatar avatar-subtle theme-accent">CD</span>
+          <span class="avatar avatar-subtle theme-secondary">EF</span>
+          <span class="avatar avatar-subtle theme-success">GH</span>
+          <span class="avatar avatar-subtle theme-info">IJ</span>
+          <span class="avatar avatar-subtle theme-warning">KL</span>
+          <span class="avatar avatar-subtle theme-danger">MN</span>
+          <span class="avatar avatar-subtle theme-inverse">OP</span>
+        </div>
+        <div class="bs-component hstack gap-5">
+          <span class="avatar avatar-sm theme-primary">
+            SM
+            <span class="avatar-status status-online" role="img" aria-label="Online"></span>
+          </span>
+          <span class="avatar theme-accent">
+            MD
+            <span class="avatar-status status-busy" role="img" aria-label="Busy"></span>
+          </span>
+          <span class="avatar avatar-lg theme-success">
+            LG
+            <span class="avatar-status status-away" role="img" aria-label="Away"></span>
+          </span>
+          <div class="avatar-stack">
+            <span class="avatar theme-secondary">+5</span>
+            <span class="avatar theme-danger">EF</span>
+            <span class="avatar theme-info">CD</span>
+            <span class="avatar theme-primary">AB</span>
+          </div>
         </div>
       </div>
 
@@ -1616,6 +1846,15 @@
       </footer>
     </div>
 
+    <script>
+      // Keep each example’s markup as written, before Bootstrap’s plugins (OTP
+      // inputs, comboboxes, nav overflow, …) add their generated elements, so
+      // "View source" shows the markup to copy. This classic script runs before
+      // the module scripts below.
+      window.bsComponentSources = new Map(
+        [...document.querySelectorAll(".bs-component")].map(element => [element, element.innerHTML])
+      );
+    </script>
     <script type="module">
       import * as bootstrap from '../_vendor/bootstrap-6/dist/js/bootstrap.bundle.min.js';
 
