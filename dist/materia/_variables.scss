@@ -119,6 +119,9 @@
     --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
 
     // Buttons and inputs
+    // Keep the height in step with the padding; Bootstrap derives combobox
+    // chip and OTP sizes from it.
+    --btn-input-min-height: calc(var(--btn-input-line-height) * var(--btn-input-font-size) + 2 * (var(--btn-input-padding-y) + var(--border-width))),
     --btn-input-padding-y: .625rem,
     --btn-input-padding-x: 1.5rem,
     --btn-input-font-weight: var(--font-weight-medium),

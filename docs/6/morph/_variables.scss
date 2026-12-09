@@ -133,6 +133,9 @@
 
     // Buttons and inputs
     --btn-input-bg: light-dark(var(--gray-100), color-mix(in srgb, var(--black) 10%, var(--gray-900))),
+    // Keep the height in step with the padding; Bootstrap derives combobox
+    // chip and OTP sizes from it.
+    --btn-input-min-height: calc(var(--btn-input-line-height) * var(--btn-input-font-size) + 2 * (var(--btn-input-padding-y) + var(--border-width))),
     --btn-input-padding-y: 1rem,
     --btn-input-padding-x: 1.5rem,
     --btn-input-lg-padding-y: 1.5rem,
