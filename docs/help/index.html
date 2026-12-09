@@ -170,10 +170,9 @@ function App() {
           <ol>
             <li><p>Download the repository: <code>git clone https://github.com/thomaspark/bootswatch.git</code></p></li>
             <li><p>Install dependencies: <code>npm install</code></p></li>
-            <li><p>Make sure that you have <code>grunt</code> available in the command line. You can install <code>grunt-cli</code> as described on the <a href="https://gruntjs.com/getting-started">Grunt Getting Started page</a>.</p></li>
             <li><p>In <code>/dist</code>, modify <code>_variables.scss</code> and <code>_bootswatch.scss</code> in one of the theme directories, or duplicate a theme directory to create a new one.</p></li>
-            <li><p>Type <code>grunt swatch:[theme]</code> to build the CSS for a theme, e.g., <code>grunt swatch:flatly</code> for Flatly. Or type <code>grunt swatch</code> to build them all at once.</p></li>
-            <li><p>You can run <code>grunt</code> to start a server, watch for any changes to the SASS files, and automatically build a theme and reload it on change. Run <code>grunt server</code> for just the server, and <code>grunt watch</code> for just the watcher.</p></li>
+            <li><p>Type <code>npm run build -- [theme]</code> to build the CSS for a theme, e.g., <code>npm run build -- flatly</code> for Flatly. Or type <code>npm run build</code> to build them all at once.</p></li>
+            <li><p>You can run <code>npm start</code> to start a server on <a href="http://localhost:3000/">localhost:3000</a>, watch for any changes to the SASS files, and automatically build a theme and reload it on change.</p></li>
           </ol>
           <p>Here are additional tips for <a href="https://www.smashingmagazine.com/2013/03/customizing-bootstrap/" rel="noopener" target="_blank">customizing Bootstrap</a>.</p>
           <p>If you prefer a web interface for customizing themes, check out <a href="https://bootstrap.build/">Bootstrap.build</a>. From within the builder, you can click the Import button to load the Bootswatch theme of your choice as a starting point.</p>
