@@ -13,33 +13,29 @@
     "url": "https://github.com/thomaspark/bootswatch/issues"
   },
   "scripts": {
-    "build": "grunt swatch",
-    "docs": "grunt docs",
-    "htmllint": "grunt htmllint",
+    "build": "node build/build.mjs swatch",
+    "docs": "node build/build.mjs docs",
+    "htmllint": "node build/htmllint.mjs",
     "stylelint": "stylelint \"dist/**/*.scss\"",
-    "release": "grunt release",
+    "release": "node build/build.mjs release",
+    "start": "node build/build.mjs serve",
     "test": "npm run stylelint"
   },
   "files": [
     "dist/**/*.{css,scss,map}"
   ],
   "devDependencies": {
-    "@lodder/grunt-postcss": "^3.1.1",
     "autoprefixer": "^10.4.17",
     "bootstrap": "^6.0.0-alpha.2",
     "bootstrap-icons": "^1.13.1",
-    "grunt": "^1.6.1",
-    "grunt-contrib-connect": "^5.0.1",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-html": "^17.0.0",
-    "grunt-shell": "^4.0.0",
     "lightningcss": "^1.33.0",
+    "lodash": "^4.18.1",
     "postcss": "^8.4.35",
     "postcss-prefix-custom-properties": "^0.1.0",
     "prismjs": "^1.29.0",
     "sass": "^1.108.2",
     "stylelint": "^16.26.1",
-    "stylelint-config-twbs-bootstrap": "^16.1.0"
+    "stylelint-config-twbs-bootstrap": "^16.1.0",
+    "vnu-jar": "^23.4.11"
   }
 }
