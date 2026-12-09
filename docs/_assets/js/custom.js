@@ -72,7 +72,12 @@
       }
 
       const sourceModal = SourceModal.getOrCreateInstance(sourceModalElement);
-      let html = event.target.parentNode.innerHTML;
+      // Use the markup as written when the page kept it (see preview.html). The
+      // snapshot has no source button; cleanSource drops its trailing
+      // whitespace line instead.
+      const component = event.target.closest('.bs-component');
+      const sources = window.bsComponentSources;
+      let html = (sources && sources.get(component)) || component.innerHTML;
 
       html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
 

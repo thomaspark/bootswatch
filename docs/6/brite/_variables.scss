@@ -136,6 +136,9 @@
     --focus-ring-color: light-dark(var(--black), var(--white)),
 
     // Buttons and inputs
+    // Keep the height in step with the padding; Bootstrap derives combobox
+    // chip and OTP sizes from it.
+    --btn-input-min-height: calc(var(--btn-input-line-height) * var(--btn-input-font-size) + 2 * (var(--btn-input-padding-y) + var(--border-width))),
     --btn-input-padding-y: .5rem,
     --btn-input-padding-x: 1rem,
     --btn-input-sm-padding-y: .25rem,

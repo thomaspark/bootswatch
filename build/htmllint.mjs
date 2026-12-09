@@ -18,7 +18,10 @@ const IGNORE = [
   'Attribute “autocomplete” is only allowed when the input type is.*',
   // Newer HTML that Bootstrap 6 uses and the validator doesn't know yet
   'Attribute “name” not allowed on element “details” at this point\\.',
-  'Attribute “switch” not allowed on element “input” at this point\\.'
+  'Attribute “switch” not allowed on element “input” at this point\\.',
+  // The OTP inputs ask for a numeric keyboard; browsers without
+  // support fall back to the default one
+  'The “inputmode” attribute is not supported in all browsers\\..*'
 ]
 
 function findHtml(dir) {
