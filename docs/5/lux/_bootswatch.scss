@@ -10,7 +10,7 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;3
 }
 
 :root {
-  --bs-border-width: 0;
+  --bs-border-width: 0px;
 }
 
 // Navbar
@@ -90,6 +90,8 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;3
   --bs-btn-hover-border-color: #{$gray-200};
   --bs-btn-active-bg: #{$gray-300};
   --bs-btn-active-border-color: #{$gray-300};
+  --bs-btn-disabled-color: #{$black};
+  --bs-btn-disabled-border-color: #{$gray-100};
   border-color: $gray-100;
 }
 
@@ -124,6 +126,7 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;3
     --bs-btn-hover-border-color: #{$gray-200};
     --bs-btn-active-bg: #{$gray-300};
     --bs-btn-active-border-color: #{$gray-300};
+    --bs-btn-disabled-color: #{$white};
   }
 
   .btn-outline-light {
