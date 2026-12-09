@@ -143,7 +143,9 @@ function copyDir(src, dest, filter = () => true) {
       copyDir(from, to, filter)
     } else if (filter(entry.name)) {
       fs.mkdirSync(resolve(dest), { recursive: true })
-      fs.copyFileSync(resolve(from), resolve(to))
+      // Copy the contents only, as Grunt did: copyFileSync would also copy the
+      // file mode, and some theme sources are executable
+      fs.writeFileSync(resolve(to), fs.readFileSync(resolve(from)))
     }
   }
 }
