@@ -338,7 +338,15 @@ function serve(port = 3000) {
   const clients = new Set()
 
   http.createServer((request, response) => {
-    const url = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+    let url
+
+    // A malformed escape such as %E0%A4%A would otherwise throw and stop the server
+    try {
+      url = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+    } catch {
+      response.writeHead(400).end('Bad request')
+      return
+    }
 
     if (url === '/__reload') {
       response.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' })
