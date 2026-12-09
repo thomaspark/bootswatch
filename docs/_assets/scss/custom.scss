@@ -166,6 +166,13 @@ iframe {
   }
   #social {
     margin: 2em 0 3em;
+
+    // The GitHub buttons' page is light only. An iframe whose color scheme
+    // differs from its document's is painted opaque, so match it to keep the
+    // buttons transparent in dark mode.
+    iframe {
+      color-scheme: light;
+    }
   }
   .alert {
     margin: 2em 0;
