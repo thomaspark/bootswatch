@@ -24,6 +24,34 @@ $color-scheme: light !default;
   }
 }
 
+// Only the bottom-left corner is circular. Keep these in the components layer
+// so Bootstrap can still square off the shared edges of grouped cards.
+@layer components {
+  .card-header:first-child,
+  .card-img-top,
+  .card-img-overlay {
+    border-top-left-radius: var(--card-inner-curve);
+    border-top-right-radius: var(--card-inner-curve);
+  }
+
+  .card-footer:last-child,
+  .card-img-bottom,
+  .card-img-overlay {
+    border-bottom-right-radius: var(--card-inner-curve);
+  }
+
+  .card-img-start:dir(ltr),
+  .card-img-end:dir(rtl) {
+    border-top-left-radius: var(--card-inner-curve);
+  }
+
+  .card-img-end:dir(ltr),
+  .card-img-start:dir(rtl) {
+    border-top-right-radius: var(--card-inner-curve);
+    border-bottom-right-radius: var(--card-inner-curve);
+  }
+}
+
 @layer custom {
   // Navbar
 
@@ -152,10 +180,6 @@ $color-scheme: light !default;
   }
 
   // Containers
-
-  .card {
-    border-radius: 5px / 25px 25px 25px 5px;
-  }
 
   .card-header {
     border-color: inherit;
