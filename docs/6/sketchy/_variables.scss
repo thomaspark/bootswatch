@@ -178,6 +178,9 @@
   $card-tokens: (
     --card-border-width: 2px,
     --card-border-color: light-dark(var(--gray-800), var(--gray-100)),
+    --card-border-radius: "5px / 25px 25px 25px 5px",
+    --card-inner-border-radius: calc(5px - var(--card-border-width)),
+    --card-inner-curve: var(--card-inner-border-radius) calc(25px - var(--card-border-width)),
   ) !default,
 
   // Popovers
