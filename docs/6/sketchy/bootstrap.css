@@ -4308,7 +4308,7 @@
     --bs-range-thumb-height: var(--bs-range-thumb-width);
     --bs-range-thumb-bg: var(--bs-theme-bg, var(--bs-primary-base));
     --bs-range-thumb-border: var(--bs-range-thumb-bg) solid var(--bs-border-color);
-    --bs-range-thumb-border-radius: var(--bs-radius-pill);
+    --bs-range-thumb-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
     --bs-range-thumb-box-shadow: 0 1px 2px rgb(0 0 0 / 7.5%), 0 2px 4px rgb(0 0 0 / 7.5%);
     --bs-range-thumb-active-bg: color-mix(in oklch, var(--bs-theme-bg, var(--bs-primary-base)) 70%, var(--bs-bg-body));
     --bs-range-thumb-disabled-bg: var(--bs-fg-3);
@@ -19436,6 +19436,9 @@
 @layer components {
   .accordion-sm {
     --bs-accordion-border-radius: 3px;
+  }
+  .combobox-control {
+    --bs-control-border-radius: var(--bs-btn-input-border-radius);
   }
   .combobox-control > .chip {
     --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
