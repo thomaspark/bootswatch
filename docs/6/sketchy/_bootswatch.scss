@@ -24,9 +24,21 @@ $color-scheme: light !default;
   }
 }
 
-// Only the bottom-left corner is circular. Keep these in the components layer
-// so Bootstrap can still square off the shared edges of grouped cards.
 @layer components {
+  .accordion-sm {
+    --accordion-border-radius: 3px;
+  }
+
+  .combobox-control {
+    --control-border-radius: var(--btn-input-border-radius);
+  }
+
+  .combobox-control > .chip {
+    --chip-border-radius: var(--btn-input-sm-border-radius);
+  }
+
+  // Only the bottom-left corner is circular. Keep these in the components layer
+  // so Bootstrap can still square off the shared edges of grouped cards.
   .card-header:first-child,
   .card-img-top,
   .card-img-overlay {
@@ -103,6 +115,19 @@ $color-scheme: light !default;
 
   // Forms
 
+  // Connected OTP slots accept a radius pair for each outer corner.
+  .otp-connected .otp-slot:first-child,
+  .otp-connected .otp-separator + .otp-slot {
+    border-start-start-radius: 255px 25px;
+    border-end-start-radius: 25px 255px;
+  }
+
+  .otp-connected .otp-slot:last-child,
+  .otp-connected .otp-slot:has(+ .otp-separator) {
+    border-start-end-radius: 25px 225px;
+    border-end-end-radius: 225px 25px;
+  }
+
   textarea.form-control,
   select.form-control {
     border-radius: 55px 225px 15px 25px / 25px 25px 35px 355px;
@@ -115,6 +140,10 @@ $color-scheme: light !default;
 
   .radio {
     border-color: var(--border-color);
+  }
+
+  .radio,
+  .stepper-item::before {
     border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
   }
 
@@ -169,6 +198,10 @@ $color-scheme: light !default;
   }
 
   // Indicators
+
+  :is(.badge, .chip).rounded-pill {
+    --radius-pill: 7rem 8rem 8rem 8rem / 4rem 5rem 6rem 6rem;
+  }
 
   .alert {
     border-radius: 255px 25px 225px / 25px 225px 25px 255px;
