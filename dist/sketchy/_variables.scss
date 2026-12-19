@@ -127,6 +127,22 @@
     --heading-font-family: "'Cabin Sketch', cursive",
   ) !default,
 
+  $button-tokens: (
+    --btn-border-radius: var(--btn-input-border-radius),
+  ) !default,
+
+  $accordion-tokens: (
+    --accordion-border-radius: var(--accordion-radius, 5px),
+  ) !default,
+
+  $chip-tokens: (
+    --chip-border-radius: var(--btn-input-sm-border-radius),
+  ) !default,
+
+  $avatar-tokens: (
+    --avatar-border-radius: "50% 45% 40% 50% / 40% 50% 50% 45%",
+  ) !default,
+
   // Tables
 
   $table-tokens: (
@@ -140,6 +156,19 @@
     --control-border-color: light-dark(var(--gray-800), var(--gray-100)),
     --control-disabled-border-color: var(--gray-600),
     --control-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px",
+  ) !default,
+
+  $otp-tokens: (
+    --otp-slot-border-radius: var(--btn-input-border-radius),
+  ) !default,
+
+  $range-tokens: (
+    --range-track-border-radius: "4px 2px 3px 1px / 1px 3px 1px 2px",
+    --range-thumb-border-radius: "35% 20% 30% 25% / 25% 35% 20% 30%",
+  ) !default,
+
+  $strength-tokens: (
+    --strength-border-radius: "4px 2px 3px 1px / 1px 3px 1px 2px",
   ) !default,
 
   // Menus
@@ -194,7 +223,7 @@
   $badge-tokens: (
     --badge-padding-y: .5em,
     --badge-padding-x: 1.2em,
-    --badge-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px",
+    --badge-border-radius: var(--btn-input-sm-border-radius),
   ) !default,
 
   // Toasts

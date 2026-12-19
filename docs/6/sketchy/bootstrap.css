@@ -4299,7 +4299,7 @@
     --bs-range-track-height: 0.5rem;
     --bs-range-track-cursor: pointer;
     --bs-range-track-bg: var(--bs-bg-3);
-    --bs-range-track-border-radius: var(--bs-radius-pill);
+    --bs-range-track-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
     --bs-range-track-box-shadow: var(--bs-box-shadow-inset);
     --bs-range-track-fill-bg: var(--bs-theme-bg, var(--bs-primary-base));
     --bs-range-track-fill-direction: to right;
@@ -4308,7 +4308,7 @@
     --bs-range-thumb-height: var(--bs-range-thumb-width);
     --bs-range-thumb-bg: var(--bs-theme-bg, var(--bs-primary-base));
     --bs-range-thumb-border: var(--bs-range-thumb-bg) solid var(--bs-border-color);
-    --bs-range-thumb-border-radius: var(--bs-radius-pill);
+    --bs-range-thumb-border-radius: 35% 20% 30% 25% / 25% 35% 20% 30%;
     --bs-range-thumb-box-shadow: 0 1px 2px rgb(0 0 0 / 7.5%), 0 2px 4px rgb(0 0 0 / 7.5%);
     --bs-range-thumb-active-bg: color-mix(in oklch, var(--bs-theme-bg, var(--bs-primary-base)) 70%, var(--bs-bg-body));
     --bs-range-thumb-disabled-bg: var(--bs-fg-3);
@@ -4762,7 +4762,7 @@
     --bs-strength-height: 0.375rem;
     --bs-strength-gap: 0.25rem;
     --bs-strength-margin-top: 0.25rem;
-    --bs-strength-border-radius: var(--bs-radius-pill);
+    --bs-strength-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
     --bs-strength-bg: var(--bs-bg-2);
     --bs-strength-color: var(--bs-bg-2);
     --bs-strength-weak-color: var(--bs-danger-bg);
@@ -4830,7 +4830,7 @@
     --bs-strength-height: 0.375rem;
     --bs-strength-gap: 0.25rem;
     --bs-strength-margin-top: 0.25rem;
-    --bs-strength-border-radius: var(--bs-radius-pill);
+    --bs-strength-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
     --bs-strength-bg: var(--bs-bg-2);
     --bs-strength-color: var(--bs-bg-2);
     --bs-strength-weak-color: var(--bs-danger-bg);
@@ -4885,7 +4885,7 @@
     --bs-otp-slot-bg: var(--bs-btn-input-bg);
     --bs-otp-slot-border-width: var(--bs-border-width);
     --bs-otp-slot-border-color: var(--bs-border-color);
-    --bs-otp-slot-border-radius: var(--bs-radius-5);
+    --bs-otp-slot-border-radius: var(--bs-btn-input-border-radius);
     position: relative;
     box-sizing: border-box;
     display: flex;
@@ -6257,7 +6257,7 @@
     --bs-btn-white-space: nowrap;
     --bs-btn-border-width: var(--bs-border-width);
     --bs-btn-border-color: transparent;
-    --bs-btn-border-radius: var(--bs-radius-5);
+    --bs-btn-border-radius: var(--bs-btn-input-border-radius);
     --bs-btn-hover-border-color: transparent;
     --bs-btn-disabled-opacity: 0.65;
     --bs-btn-transition-property: color, background-color, border-color, box-shadow;
@@ -6699,7 +6699,7 @@
     --bs-accordion-panel-transition-timing: ease;
     --bs-accordion-border-color: var(--bs-border-color);
     --bs-accordion-border-width: var(--bs-border-width);
-    --bs-accordion-border-radius: var(--bs-accordion-radius, var(--bs-radius-7));
+    --bs-accordion-border-radius: var(--bs-accordion-radius, 5px);
     --bs-accordion-gap: var(--bs-spacer-2);
     --bs-accordion-btn-color: var(--bs-fg-2);
     --bs-accordion-btn-bg: var(--bs-bg-body);
@@ -6916,7 +6916,7 @@
 @layer components {
   .avatar {
     --bs-avatar-size: 2.5rem;
-    --bs-avatar-border-radius: 50%;
+    --bs-avatar-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
     --bs-avatar-border-width: 2px;
     --bs-avatar-border-color: var(--bs-bg-body);
     --bs-avatar-bg: var(--bs-bg-2);
@@ -7042,7 +7042,7 @@
     --bs-badge-bg: var(--bs-bg-2);
     --bs-badge-border-width: var(--bs-border-width);
     --bs-badge-border-color: transparent;
-    --bs-badge-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-badge-border-radius: var(--bs-btn-input-sm-border-radius);
     display: inline-flex;
     gap: var(--bs-badge-gap);
     align-items: center;
@@ -7171,7 +7171,7 @@
     --bs-chip-height: 1.75rem;
     --bs-chip-padding-x: 0.625rem;
     --bs-chip-gap: 0.3125rem;
-    --bs-chip-border-radius: var(--bs-radius-pill);
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
     --bs-chip-img-size: 1.25rem;
     --bs-chip-icon-size: 1rem;
     --bs-chip-dismiss-size: 1rem;
@@ -19434,6 +19434,15 @@
 }
 
 @layer components {
+  .accordion-sm {
+    --bs-accordion-border-radius: 3px;
+  }
+  .combobox-control {
+    --bs-control-border-radius: var(--bs-btn-input-border-radius);
+  }
+  .combobox-control > .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
   .card-header:first-child,
   .card-img-top,
   .card-img-overlay {
@@ -19490,6 +19499,16 @@
     border: 2px solid var(--bs-border-color);
     border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
   }
+  .otp-connected .otp-slot:first-child,
+  .otp-connected .otp-separator + .otp-slot {
+    border-start-start-radius: 255px 25px;
+    border-end-start-radius: 25px 255px;
+  }
+  .otp-connected .otp-slot:last-child,
+  .otp-connected .otp-slot:has(+ .otp-separator) {
+    border-start-end-radius: 25px 225px;
+    border-end-end-radius: 225px 25px;
+  }
   textarea.form-control,
   select.form-control {
     border-radius: 55px 225px 15px 25px/25px 25px 35px 355px;
@@ -19500,6 +19519,9 @@
   }
   .radio {
     border-color: var(--bs-border-color);
+  }
+  .radio,
+  .stepper-item::before {
     border-radius: 50% 45% 40% 50%/40% 50% 50% 45%;
   }
   .switch {
@@ -19538,6 +19560,9 @@
   }
   .pagination .page-link {
     border-radius: 425px 255px 25px 25px/25px 25px 5px;
+  }
+  :is(.badge, .chip).rounded-pill {
+    --bs-radius-pill: 7rem 8rem 8rem 8rem / 4rem 5rem 6rem 6rem;
   }
   .alert {
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
