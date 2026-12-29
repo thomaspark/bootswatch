@@ -56,14 +56,29 @@
       return;
     }
 
-    sourceModalElement.querySelector('.btn-copy').addEventListener('click', (e) => {
-      if (navigator.clipboard) {
-        const code = sourceModalElement.querySelector('pre').innerText;
-        navigator.clipboard.writeText(code);
+    const button = sourceModalElement.querySelector('.btn-copy');
+    const pre = sourceModalElement.querySelector('pre');
+    const hint = document.createElement('span');
+    hint.setAttribute('role', 'status');
+    button.before(hint);
+    let attempt = 0;
+
+    button.addEventListener('click', async () => {
+      const current = ++attempt;
+      const stillOpen = () => current === attempt && sourceModalElement.matches('dialog[open]:not(.hiding), .modal.show');
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+      } catch {
+        if (stillOpen()) {
+          window.getSelection()?.selectAllChildren(pre);
+          hint.textContent = 'Copy unavailable. Copy the selected code manually.';
+        }
+        return;
       }
 
-      const sourceModal = SourceModal.getOrCreateInstance(sourceModalElement);
-      sourceModal.hide();
+      if (stillOpen()) {
+        SourceModal.getOrCreateInstance(sourceModalElement).hide();
+      }
     });
 
     document.body.addEventListener('click', event => {
@@ -81,6 +96,9 @@
 
       html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
 
+      // Ignore pending copies from a previous example.
+      attempt++;
+      hint.textContent = '';
       sourceModalElement.querySelector('code').innerHTML = html;
       sourceModal.show();
     }, false);
